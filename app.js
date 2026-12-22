@@ -1500,7 +1500,6 @@
     els.appMain.innerHTML = `
       <div class="page-topbar">
         <a href="${escapeHtml(backHref)}" class="text-link-arrow"><span aria-hidden="true">←</span> ${escapeHtml(backLabel)}</a>
-        <button type="button" class="btn-minimal" data-copy-url="${escapeHtml(shareUrl)}">URLをコピー</button>
       </div>
 
       <article class="detail-article" data-recipe-title="${escapeHtml(recipe.title)}" data-recipe-servings="${escapeHtml(recipe.servings || "")}">
@@ -1525,14 +1524,11 @@
 
         ${recipe.summary ? `<p class="detail-summary">${escapeHtml(recipe.summary)}</p>` : ""}
 
-        <div class="detail-cta-row">
-          <button type="button" class="btn-minimal btn-minimal--sm" data-copy-url="${escapeHtml(shareUrl)}">URLをコピー</button>
-          ${
-            hasReelUrl
-              ? `<a href="${escapeHtml(reelUrl)}" target="_blank" rel="noopener noreferrer" class="btn-minimal btn-minimal--accent btn-minimal--sm">リールを見る ↗</a>`
-              : ""
-          }
-        </div>
+        ${
+          hasReelUrl
+            ? `<div class="detail-cta-row"><a href="${escapeHtml(reelUrl)}" target="_blank" rel="noopener noreferrer" class="btn-minimal btn-minimal--accent btn-minimal--sm">リールを見る ↗</a></div>`
+            : ""
+        }
 
         ${renderClickableRecipeTags(recipe)}
 
