@@ -1081,22 +1081,22 @@ button {
 
 .recipe-thumb-kicker {
   font-family: var(--font-ui);
-  font-size: 8px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  line-height: 1.2;
-  color: var(--text-sub);
+  letter-spacing: 0.12em;
+  line-height: 1.25;
+  color: var(--text);
   white-space: nowrap;
 }
 
 .recipe-thumb-date {
   font-family: var(--font-ui);
-  font-size: 11px;
+  font-size: 9.5px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
   line-height: 1.2;
-  color: var(--text);
+  color: var(--text-sub);
   white-space: nowrap;
 }
 

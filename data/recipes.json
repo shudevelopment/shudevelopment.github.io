@@ -1,106 +1,5 @@
 [
   {
-    "id": "recipe-21",
-    "title": "ふわとろオムライス",
-    "date": "2026/12/18",
-    "instagramUrl": "https://www.instagram.com/reel/DhFwNZfIx5g/",
-    "servings": "2人前",
-    "time": "",
-    "summary": "パスタ・ご飯もの・トースト",
-    "tier1": [
-      "昼食",
-      "夕食",
-      "主食"
-    ],
-    "tier2": [
-      "ご飯もの",
-      "ピーマン"
-    ],
-    "usedGearIds": [],
-    "ingredients": [
-      {
-        "group": "材料（ケチャップライス）",
-        "name": "ごはん",
-        "amount": "400g",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "材料（ケチャップライス）",
-        "name": "ピーマン",
-        "amount": "3つ",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "材料（ケチャップライス）",
-        "name": "ウインナー",
-        "amount": "3本",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "材料（ケチャップライス）",
-        "name": "バター",
-        "amount": "10g（仕上げ用）",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "材料（ケチャップライス）",
-        "name": "卵",
-        "amount": "4個（オムレツ用）",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "調味料",
-        "name": "ケチャップ",
-        "amount": "大さじ5",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "調味料",
-        "name": "コンソメ",
-        "amount": "小さじ1",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "調味料",
-        "name": "ニンニクチューブ",
-        "amount": "小さじ1",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "調味料",
-        "name": "胡椒",
-        "amount": "小さじ1/3",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      }
-    ],
-    "steps": [
-      "ピーマンとウインナーを切って炒める。",
-      "［調味料］を加えて混ぜ合わせたら、ごはん（400g）を加えてケチャップが馴染むまで炒める。",
-      "仕上げにバターを入れて混ぜ合わせ、お皿に盛り付ける。",
-      "溶き卵を準備し、フライパンで箸を使って優しく動かしながら凹凸を作ってオムレツにする。ある程度固まったら余熱で固めると失敗しにくい。",
-      "ケチャップライスの上にオムレツを盛り付けたら完成。"
-    ],
-    "tips": ""
-  },
-  {
     "id": "recipe-41",
     "title": "カフェより美味しいふわとろオムライス",
     "date": "2026/12/18",
@@ -805,6 +704,66 @@
     "tips": ""
   },
   {
+    "id": "recipe-38",
+    "title": "キウイとヨーグルトのハニートースト",
+    "date": "2026/12/13",
+    "instagramUrl": "https://www.instagram.com/reel/Dg41EJbh-CH/",
+    "servings": "1人分",
+    "time": "",
+    "summary": "パスタ・ご飯もの・トースト / 朝食 / トースター調理",
+    "tier1": [
+      "朝食",
+      "昼食",
+      "主食",
+      "ダイエット"
+    ],
+    "tier2": [
+      "パン",
+      "キウイ"
+    ],
+    "usedGearIds": [],
+    "ingredients": [
+      {
+        "group": "材料（1人分）",
+        "name": "食パン",
+        "amount": "1枚",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料（1人分）",
+        "name": "キウイ",
+        "amount": "1/2個",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料（1人分）",
+        "name": "ヨーグルト",
+        "amount": "大さじ1（ベストプライス プレーンヨーグルト）",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料（1人分）",
+        "name": "はちみつ",
+        "amount": "大さじ1（ベストプライス 純粋はちみつ）",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      }
+    ],
+    "steps": [
+      "食パンを180℃のトースターで2分焼く。",
+      "キウイを薄い輪切りにして、焼き上がったトーストに盛り付ける。",
+      "ヨーグルト（大さじ1）とはちみつ（大さじ1）をかけたら完成。"
+    ],
+    "tips": ""
+  },
+  {
     "id": "recipe-03",
     "title": "定番の小松菜のおひたし",
     "date": "2026/12/13",
@@ -1124,8 +1083,8 @@
   {
     "id": "recipe-22",
     "title": "残ったサラダで絶品カプリ風サラダトースト（アレンジ版対応）",
-    "date": "2026/12/10",
-    "instagramUrl": "https://www.instagram.com/reel/Dgw48GYB42w/",
+    "date": "2026/12/11",
+    "instagramUrl": "https://www.instagram.com/reel/Dgzdst6hqdZ/",
     "servings": "1〜2人分",
     "time": "",
     "summary": "パスタ・ご飯もの・トースト / 朝食 / リメイク",
@@ -3516,7 +3475,7 @@
     "id": "recipe-06",
     "title": "とろける野菜のサムギョプサル",
     "date": "2026/11/09",
-    "instagramUrl": "https://www.instagram.com/reel/DfhSGHYBJyZ/",
+    "instagramUrl": "https://www.instagram.com/reel/DfhL5lgo57L/",
     "servings": "2人前",
     "time": "",
     "summary": "メイン料理（肉・魚） / トースター調理",
@@ -3761,6 +3720,136 @@
     "tips": ""
   },
   {
+    "id": "recipe-21",
+    "title": "ふわとろオムライス",
+    "date": "2026/11/07",
+    "instagramUrl": "https://www.instagram.com/reel/DfcIgJwhsTC/",
+    "servings": "2人前",
+    "time": "",
+    "summary": "パスタ・ご飯もの・トースト",
+    "tier1": [
+      "昼食",
+      "夕食",
+      "主食"
+    ],
+    "tier2": [
+      "ご飯もの",
+      "ピーマン"
+    ],
+    "usedGearIds": [],
+    "ingredients": [
+      {
+        "group": "材料（ケチャップライス）",
+        "name": "ごはん",
+        "amount": "400g",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料（ケチャップライス）",
+        "name": "ピーマン",
+        "amount": "3つ",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料（ケチャップライス）",
+        "name": "ウインナー",
+        "amount": "3本",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料（ケチャップライス）",
+        "name": "バター",
+        "amount": "10g（仕上げ用）",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料（ケチャップライス）",
+        "name": "卵",
+        "amount": "4個（オムレツ用）",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "調味料",
+        "name": "ケチャップ",
+        "amount": "大さじ5",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "調味料",
+        "name": "コンソメ",
+        "amount": "小さじ1",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "調味料",
+        "name": "ニンニクチューブ",
+        "amount": "小さじ1",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "調味料",
+        "name": "胡椒",
+        "amount": "小さじ1/3",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      }
+    ],
+    "steps": [
+      "ピーマンとウインナーを切って炒める。",
+      "［調味料］を加えて混ぜ合わせたら、ごはん（400g）を加えてケチャップが馴染むまで炒める。",
+      "仕上げにバターを入れて混ぜ合わせ、お皿に盛り付ける。",
+      "溶き卵を準備し、フライパンで箸を使って優しく動かしながら凹凸を作ってオムレツにする。ある程度固まったら余熱で固めると失敗しにくい。",
+      "ケチャップライスの上にオムレツを盛り付けたら完成。"
+    ],
+    "tips": ""
+  },
+  {
+    "id": "recipe-43",
+    "title": "カリカリシュガードーナツ",
+    "date": "2026/11/07",
+    "instagramUrl": "https://www.instagram.com/reel/DfcIgJwhsTC/",
+    "servings": "1〜2人分",
+    "time": "",
+    "summary": "スイーツ・おやつ / ノンフライヤー調理",
+    "tier1": [
+      "スイーツ"
+    ],
+    "tier2": [],
+    "usedGearIds": [],
+    "ingredients": [
+      {
+        "group": "材料",
+        "name": "シュガードーナツ",
+        "amount": "適量（Starbucks シュガードーナツ）",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      }
+    ],
+    "steps": [
+      "ノンフライヤー（200℃）で、表3分→裏3分の順に揚げ直す。",
+      "仕上げにもう1回、表を200℃で1分揚げてカリカリにしたら完成。"
+    ],
+    "tips": ""
+  },
+  {
     "id": "recipe-07",
     "title": "さつまいもと豚こま肉のコチュジャン炒め",
     "date": "2026/11/05",
@@ -3942,95 +4031,6 @@
     ],
     "steps": [
       "フライパンにごま油（大さじ2）をひき、餃子を並べて塩コショウを振り、カリッと揚げ焼きにする。"
-    ],
-    "tips": ""
-  },
-  {
-    "id": "recipe-38",
-    "title": "キウイとヨーグルトのハニートースト",
-    "date": "",
-    "instagramUrl": "",
-    "servings": "1人分",
-    "time": "",
-    "summary": "パスタ・ご飯もの・トースト / 朝食 / トースター調理",
-    "tier1": [
-      "朝食",
-      "昼食",
-      "主食",
-      "ダイエット"
-    ],
-    "tier2": [
-      "パン",
-      "キウイ"
-    ],
-    "usedGearIds": [],
-    "ingredients": [
-      {
-        "group": "材料（1人分）",
-        "name": "食パン",
-        "amount": "1枚",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "材料（1人分）",
-        "name": "キウイ",
-        "amount": "1/2個",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "材料（1人分）",
-        "name": "ヨーグルト",
-        "amount": "大さじ1（ベストプライス プレーンヨーグルト）",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "材料（1人分）",
-        "name": "はちみつ",
-        "amount": "大さじ1（ベストプライス 純粋はちみつ）",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      }
-    ],
-    "steps": [
-      "食パンを180℃のトースターで2分焼く。",
-      "キウイを薄い輪切りにして、焼き上がったトーストに盛り付ける。",
-      "ヨーグルト（大さじ1）とはちみつ（大さじ1）をかけたら完成。"
-    ],
-    "tips": ""
-  },
-  {
-    "id": "recipe-43",
-    "title": "カリカリシュガードーナツ",
-    "date": "",
-    "instagramUrl": "",
-    "servings": "1〜2人分",
-    "time": "",
-    "summary": "スイーツ・おやつ / ノンフライヤー調理",
-    "tier1": [
-      "スイーツ"
-    ],
-    "tier2": [],
-    "usedGearIds": [],
-    "ingredients": [
-      {
-        "group": "材料",
-        "name": "シュガードーナツ",
-        "amount": "適量（Starbucks シュガードーナツ）",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      }
-    ],
-    "steps": [
-      "ノンフライヤー（200℃）で、表3分→裏3分の順に揚げ直す。",
-      "仕上げにもう1回、表を200℃で1分揚げてカリカリにしたら完成。"
     ],
     "tips": ""
   }
