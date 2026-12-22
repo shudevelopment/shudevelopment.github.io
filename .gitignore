@@ -1,3 +1,4 @@
 .DS_Store
 *.xlsx
 Thumbs.db
+sync_from_sheets.py

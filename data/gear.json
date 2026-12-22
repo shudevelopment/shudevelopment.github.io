@@ -2,127 +2,55 @@
   {
     "id": "riverlight-frying-pan",
     "name": "リバーライト 極 JAPAN 鉄フライパン 26cm",
-    "brand": "RIVER LIGHT",
     "category": "調理器具",
+    "summary": "窒化処理でサビにくく、扱いやすい鉄フライパン。焼き目が香ばしく決まる。",
     "review": "窒化処理でサビにくく、扱いやすい鉄フライパン。焼き目が香ばしく決まる。",
-    "image": "",
-    "featured": true,
-    "links": [
-      {
-        "label": "Amazon",
-        "url": "https://www.amazon.co.jp/s?k=%E3%83%AA%E3%83%90%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%88+%E6%A5%B5+26cm",
-        "type": "amazon"
-      },
-      {
-        "label": "楽天",
-        "url": "https://search.rakuten.co.jp/search/mall/%E3%83%AA%E3%83%90%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%88+%E6%A5%B5+26cm/",
-        "type": "rakuten"
-      }
-    ]
+    "affiliateLinks": [],
+    "image": ""
   },
   {
     "id": "balmuda-toaster",
     "name": "BALMUDA The Toaster",
-    "brand": "BALMUDA",
     "category": "調理器具",
+    "summary": "外は香ばしく、中は水分を保つスチームトースター。朝のパンに欠かせない。",
     "review": "外は香ばしく、中は水分を保つスチームトースター。朝のパンに欠かせない。",
-    "image": "",
-    "featured": true,
-    "links": [
-      {
-        "label": "Amazon",
-        "url": "https://www.amazon.co.jp/s?k=BALMUDA+The+Toaster",
-        "type": "amazon"
-      },
-      {
-        "label": "楽天",
-        "url": "https://search.rakuten.co.jp/search/mall/BALMUDA+The+Toaster/",
-        "type": "rakuten"
-      }
-    ]
+    "affiliateLinks": [],
+    "image": ""
   },
   {
     "id": "sony-zv-e10",
     "name": "SONY VLOGCAM ZV-E10 レンズキット",
-    "brand": "SONY",
     "category": "撮影機材",
+    "summary": "キッチンでの取り回しが良い軽量Vlog機。料理の質感を自然に捉える。",
     "review": "キッチンでの取り回しが良い軽量Vlog機。料理の質感を自然に捉える。",
-    "image": "",
-    "featured": true,
-    "links": [
-      {
-        "label": "Amazon",
-        "url": "https://www.amazon.co.jp/s?k=SONY+ZV-E10",
-        "type": "amazon"
-      },
-      {
-        "label": "楽天",
-        "url": "https://search.rakuten.co.jp/search/mall/SONY+ZV-E10/",
-        "type": "rakuten"
-      }
-    ]
+    "affiliateLinks": [],
+    "image": ""
   },
   {
     "id": "ulanzi-light",
     "name": "Ulanzi VL120 RGB ポータブル撮影ライト",
-    "brand": "Ulanzi",
     "category": "撮影機材",
+    "summary": "夜の撮影に重宝する小型LED。色温度の調整幅が広く、料理の照りを補う。",
     "review": "夜の撮影に重宝する小型LED。色温度の調整幅が広く、料理の照りを補う。",
-    "image": "",
-    "featured": false,
-    "links": [
-      {
-        "label": "Amazon",
-        "url": "https://www.amazon.co.jp/s?k=Ulanzi+VL120",
-        "type": "amazon"
-      },
-      {
-        "label": "楽天",
-        "url": "https://search.rakuten.co.jp/search/mall/Ulanzi+VL120/",
-        "type": "rakuten"
-      }
-    ]
+    "affiliateLinks": [],
+    "image": ""
   },
   {
     "id": "yamazaki-ladle",
     "name": "山崎実業 tower シリコーン調理スプーン",
-    "brand": "山崎実業",
     "category": "育児・暮らし",
+    "summary": "炒める・すくう・盛るが一本で完結。先端が浮くため調理台を汚さない。",
     "review": "炒める・すくう・盛るが一本で完結。先端が浮くため調理台を汚さない。",
-    "image": "",
-    "featured": false,
-    "links": [
-      {
-        "label": "Amazon",
-        "url": "https://www.amazon.co.jp/s?k=%E5%B1%B1%E5%B4%8E%E5%AE%9F%E6%A5%AD+tower+%E3%82%B7%E3%83%AA%E3%82%B3%E3%83%BC%E3%83%B3%E8%AA%BF%E7%90%86%E3%82%B9%E3%83%97%E3%83%BC%E3%83%B3",
-        "type": "amazon"
-      },
-      {
-        "label": "楽天",
-        "url": "https://search.rakuten.co.jp/search/mall/%E5%B1%B1%E5%B4%8E%E5%AE%9F%E6%A5%AD+tower+%E3%82%B7%E3%83%AA%E3%82%B3%E3%83%BC%E3%83%B3%E8%AA%BF%E7%90%86%E3%82%B9%E3%83%97%E3%83%BC%E3%83%B3/",
-        "type": "rakuten"
-      }
-    ]
+    "affiliateLinks": [],
+    "image": ""
   },
   {
     "id": "macbook-desk-setup",
     "name": "MacBook Pro ＆ 省スペース開発デスク",
-    "brand": "Apple",
     "category": "デスク・PC",
+    "summary": "アプリ開発と映像編集の拠点。余計な物を置かず、すぐ集中できる構成に。",
     "review": "アプリ開発と映像編集の拠点。余計な物を置かず、すぐ集中できる構成に。",
-    "image": "",
-    "featured": false,
-    "links": [
-      {
-        "label": "Amazon",
-        "url": "https://www.amazon.co.jp/s?k=MacBook+Pro",
-        "type": "amazon"
-      },
-      {
-        "label": "楽天",
-        "url": "https://search.rakuten.co.jp/search/mall/MacBook+Pro/",
-        "type": "rakuten"
-      }
-    ]
+    "affiliateLinks": [],
+    "image": ""
   }
 ]
