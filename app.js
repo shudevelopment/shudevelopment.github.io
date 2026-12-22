@@ -1399,7 +1399,7 @@
       >
         <div class="ingredient-left">
           <label class="ingredient-check-wrap">
-            <input type="checkbox" class="ingredient-check" checked>
+            <input type="checkbox" class="ingredient-check">
             <span class="ingredient-text">
               <span class="ingredient-name">${escapeHtml(name)}</span>
               ${product ? `<span class="ingredient-product">（${escapeHtml(product)}）</span>` : ""}
@@ -1417,10 +1417,12 @@
   }
 
   function buildShoppingMemoText(recipeTitle, servings) {
-    const items = Array.from(document.querySelectorAll(".ingredient-item")).filter((li) => {
+    const allItems = Array.from(document.querySelectorAll(".ingredient-item"));
+    const checkedItems = allItems.filter((li) => {
       const cb = li.querySelector(".ingredient-check");
       return cb && cb.checked;
     });
+    const items = checkedItems.length > 0 ? checkedItems : allItems;
 
     if (items.length === 0) {
       return { count: 0, text: "" };
@@ -2346,7 +2348,7 @@
         if (checkbox) {
           const item = checkbox.closest(".ingredient-item");
           if (item) {
-            item.classList.toggle("is-excluded", !checkbox.checked);
+            item.classList.toggle("is-selected", checkbox.checked);
           }
         }
       });
