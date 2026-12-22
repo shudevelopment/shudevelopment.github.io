@@ -6,6 +6,15 @@
     { id: "gear", label: "Gear", ja: "使用している道具", visible: true, dataFile: "./data/gear.json", type: "gear" }
   ];
 
+  const DEFAULT_BIO = "日々の自炊レシピと、暮らしで使用している道具。";
+  const DEFAULT_BIO_DETAIL = [
+    "試行錯誤して辿り着いたこだわりの自炊レシピ。",
+    "安価でも長く使える高品質な料理道具。",
+    "日々試して入れ替えている撮影機材をまとめています。"
+  ].join("\n");
+  const DEFAULT_PR_NOTICE =
+    "※当サイトはアフィリエイト広告（Amazon・楽天等）を含みます。@shu_dailyvlog を応援していただける方は、こちらからご購入いただけるとコンテンツ制作の励みになります。";
+
   const state = {
     site: null,
     categories: [],
@@ -48,6 +57,14 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  function safeDecodeURIComponent(value) {
+    try {
+      return decodeURIComponent(value);
+    } catch (_) {
+      return String(value ?? "");
+    }
   }
 
   function safeUrl(url) {
@@ -358,38 +375,42 @@
       return { view: "home" };
     }
     if (parts[0] === "category" && parts[1]) {
-      return { view: "category", id: decodeURIComponent(parts[1]) };
+      return {
+        view: "category",
+        id: safeDecodeURIComponent(parts[1]),
+        subCategory: parts[2] ? safeDecodeURIComponent(parts[2]) : null
+      };
     }
     if (parts[0] === "recipes") {
-      return { view: "category", id: "recipes" };
+      return { view: "category", id: "recipes", subCategory: null };
     }
     if (parts[0] === "gear") {
       if (parts[1]) {
-        return { view: "recipeOrGearOrApp", type: "gear", id: decodeURIComponent(parts[1]) };
+        return { view: "recipeOrGearOrApp", type: "gear", id: safeDecodeURIComponent(parts[1]) };
       }
-      return { view: "category", id: "gear" };
+      return { view: "category", id: "gear", subCategory: null };
     }
     if (parts[0] === "apps") {
-      return { view: "category", id: "apps" };
+      return { view: "category", id: "apps", subCategory: null };
     }
     if (parts[0] === "recipe" && parts[1]) {
-      return { view: "recipeOrGearOrApp", type: "recipe", id: decodeURIComponent(parts[1]) };
+      return { view: "recipeOrGearOrApp", type: "recipe", id: safeDecodeURIComponent(parts[1]) };
     }
     if (parts[0] === "app" && parts[1]) {
-      return { view: "recipeOrGearOrApp", type: "app", id: decodeURIComponent(parts[1]) };
+      return { view: "recipeOrGearOrApp", type: "app", id: safeDecodeURIComponent(parts[1]) };
     }
     if (parts[0] === "item" && parts[1] && parts[2]) {
       return {
         view: "item",
-        catId: decodeURIComponent(parts[1]),
-        id: decodeURIComponent(parts[2])
+        catId: safeDecodeURIComponent(parts[1]),
+        id: safeDecodeURIComponent(parts[2])
       };
     }
     if (parts[0] === "links") {
       return { view: "links" };
     }
-    if (getCategoryById(decodeURIComponent(parts[0]))) {
-      return { view: "category", id: decodeURIComponent(parts[0]) };
+    if (getCategoryById(safeDecodeURIComponent(parts[0]))) {
+      return { view: "category", id: safeDecodeURIComponent(parts[0]), subCategory: null };
     }
     return { view: "home" };
   }
@@ -450,8 +471,9 @@
         els.footerInstagramLink.textContent = `Instagram (${state.site.handle})`;
       }
     }
-    if (els.prNotice && state.site.prNotice) {
-      els.prNotice.textContent = state.site.prNotice;
+    if (els.prNotice) {
+      const prNoticeText = (state.site.prNotice && state.site.prNotice.trim()) || DEFAULT_PR_NOTICE;
+      els.prNotice.textContent = prNoticeText;
     }
     if (els.siteCopyright && state.site.copyright) {
       els.siteCopyright.textContent = state.site.copyright;
@@ -575,13 +597,78 @@
 
   /* ---------- Home View (#/) ---------- */
 
+  function getLatestPicks() {
+    const picks = [];
+    const maxTotal = 5;
+
+    const recipes = getAllItemsByType("recipe");
+    const hasRecipeDates = recipes.some(({ item }) => parseDateValue(item.date) !== -Infinity);
+    const sortedRecipes = hasRecipeDates
+      ? [...recipes].sort((a, b) => compareItemsByDateDesc(a.item, b.item))
+      : [...recipes].reverse();
+
+    const gear = getAllItemsByType("gear");
+    const hasGearDates = gear.some(({ item }) => parseDateValue(item.date) !== -Infinity);
+    const sortedGear = hasGearDates
+      ? [...gear].sort((a, b) => compareItemsByDateDesc(a.item, b.item))
+      : [...gear.filter((g) => g.item.featured), ...gear.filter((g) => !g.item.featured)];
+
+    const recipeLimit = sortedGear.length > 0 ? 3 : maxTotal;
+    sortedRecipes.slice(0, recipeLimit).forEach(({ cat, item }) => {
+      const time = getRecipeTime(item);
+      picks.push({
+        cat,
+        item,
+        meta: [item.date, time, item.servings].filter(Boolean).join(" · ")
+      });
+    });
+
+    sortedGear.slice(0, maxTotal - picks.length).forEach(({ cat, item }) => {
+      picks.push({
+        cat,
+        item,
+        meta: [item.date, item.brand, item.category].filter(Boolean).join(" · ")
+      });
+    });
+
+    getVisibleCategories().forEach((cat) => {
+      if (picks.length >= maxTotal) return;
+      if (cat.type !== "recipe" && cat.type !== "gear") {
+        const items = getItems(cat.id);
+        if (items[0]) {
+          picks.push({
+            cat,
+            item: items[0],
+            meta: items[0].date || items[0].status || ""
+          });
+        }
+      }
+    });
+
+    return picks
+      .sort((a, b) => {
+        const hasA = parseDateValue(a.item?.date) !== -Infinity;
+        const hasB = parseDateValue(b.item?.date) !== -Infinity;
+        if (hasA && hasB) return compareItemsByDateDesc(a.item, b.item);
+        if (hasA !== hasB) return hasA ? -1 : 1;
+        return 0;
+      })
+      .slice(0, maxTotal);
+  }
+
   function renderHomeView() {
     const site = state.site || {};
     const avatarSrc = safeUrl(site.avatarPath || "./assets/avatar.svg");
     const instagramUrl = safeUrl(site.instagramUrl || "https://www.instagram.com/shu_dailyvlog/");
     const handle = site.handle || "@shu_dailyvlog";
     const title = site.siteTitle || "Shu Daily Note";
-    const bio = site.bio || "日々の自炊レシピと、キッチンや撮影で使っている道具の記録。";
+    const bio = (site.bio && site.bio.trim()) || DEFAULT_BIO;
+    const bioDetailRaw = (site.bioDetail && site.bioDetail.trim()) || DEFAULT_BIO_DETAIL;
+    const bioDetailLines = bioDetailRaw
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean);
+    const prNotice = (site.prNotice && site.prNotice.trim()) || DEFAULT_PR_NOTICE;
 
     const categoriesHtml = getVisibleCategories()
       .map((cat) => {
@@ -604,22 +691,60 @@
       })
       .join("");
 
+    const latestPicks = getLatestPicks();
+    const latestHtml = latestPicks
+      .map(({ cat, item, meta }) => {
+        const href = getItemUrlHash(cat, item);
+        const sub = getItemSubtitle(item);
+        return `
+          <li class="latest-item">
+            <a href="${escapeHtml(href)}" class="latest-row">
+              <div class="latest-main">
+                <div class="latest-meta">
+                  <span class="latest-cat">${escapeHtml(cat.label)}</span>
+                  ${meta ? `<span>${escapeHtml(meta)}</span>` : ""}
+                </div>
+                <div class="latest-title">${escapeHtml(getItemTitle(item))}</div>
+                ${sub ? `<div class="latest-sub">${escapeHtml(sub)}</div>` : ""}
+              </div>
+              <span class="latest-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        `;
+      })
+      .join("");
+
     els.appMain.innerHTML = `
       <section class="home-profile" aria-label="プロフィール">
         <div class="home-profile-top">
-          <img src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(title)}" class="avatar-img" width="52" height="52">
+          <img src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(title)}" class="avatar-img" width="56" height="56">
           <div class="home-title-wrap">
             <h1 class="home-title">${escapeHtml(title)}</h1>
-            <a href="${escapeHtml(instagramUrl)}" target="_blank" rel="noopener noreferrer" class="home-handle">${escapeHtml(handle)}</a>
           </div>
         </div>
         <p class="home-bio">${escapeHtml(bio)}</p>
+        ${
+          bioDetailLines.length > 0
+            ? `<div class="home-bio-detail">${bioDetailLines.map((line) => `<p class="home-bio-detail-line">${escapeHtml(line)}</p>`).join("")}</div>`
+            : ""
+        }
+        <p class="home-pr-notice">${escapeHtml(prNotice)}</p>
+        <div class="home-handle-wrap">
+          <a href="${escapeHtml(instagramUrl)}" target="_blank" rel="noopener noreferrer" class="home-handle">${escapeHtml(handle)} <span aria-hidden="true">↗</span></a>
+        </div>
       </section>
 
       <section class="home-section" aria-labelledby="heading-categories">
         <h2 id="heading-categories" class="section-heading">Categories</h2>
         <ul class="category-list">
           ${categoriesHtml}
+        </ul>
+      </section>
+
+      <section class="home-section" aria-labelledby="heading-latest">
+        <h2 id="heading-latest" class="section-heading">Latest</h2>
+        <ul class="latest-list">
+          ${latestHtml}
         </ul>
       </section>
     `;
@@ -892,7 +1017,95 @@
     `;
   }
 
-  function renderCategoryView(catId) {
+  function getGearCategoryName(item) {
+    return item && item.category && String(item.category).trim()
+      ? String(item.category).trim()
+      : "その他";
+  }
+
+  function getGearCategoryGroups(items) {
+    const counts = new Map();
+    (items || []).forEach((item) => {
+      const name = getGearCategoryName(item);
+      counts.set(name, (counts.get(name) || 0) + 1);
+    });
+    return Array.from(counts.entries()).map(([name, count]) => ({ name, count }));
+  }
+
+  function getGearScopedItems(items, subCategory) {
+    if (!subCategory || subCategory === "all") {
+      return items || [];
+    }
+    return (items || []).filter((item) => getGearCategoryName(item) === subCategory);
+  }
+
+  function renderGearCategoryIndexView(cat) {
+    const allItems = getItems(cat.id);
+    const groups = getGearCategoryGroups(allItems);
+
+    const rowsHtml = groups
+      .map((grp) => {
+        const href = `#/category/${encodeURIComponent(cat.id)}/${encodeURIComponent(grp.name)}`;
+        return `
+          <li class="category-list-item">
+            <a href="${escapeHtml(href)}" class="category-row">
+              <span class="category-row-left">
+                <span class="selvedge-dot" aria-hidden="true"></span>
+                <span class="category-name-ja">${escapeHtml(grp.name)}</span>
+              </span>
+              <span class="category-row-right">
+                <span>${grp.count}件</span>
+                <span class="category-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </li>
+        `;
+      })
+      .join("");
+
+    const allRowHtml =
+      allItems.length > 0
+        ? `
+          <li class="category-list-item category-list-item--all">
+            <a href="#/category/${encodeURIComponent(cat.id)}/all" class="category-row">
+              <span class="category-row-left">
+                <span class="selvedge-dot" aria-hidden="true"></span>
+                <span class="category-name-ja">すべて表示</span>
+              </span>
+              <span class="category-row-right">
+                <span>全${allItems.length}件</span>
+                <span class="category-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </li>
+        `
+        : "";
+
+    els.appMain.innerHTML = `
+      <div class="page-topbar">
+        <a href="#/" class="text-link-arrow"><span aria-hidden="true">←</span> Home</a>
+      </div>
+
+      <header class="page-header">
+        <div class="page-title-row">
+          <h1 class="page-title">${escapeHtml(cat.label)}</h1>
+          <span class="page-count">${allItems.length}件</span>
+        </div>
+        ${cat.ja ? `<p class="page-subtitle">${escapeHtml(cat.ja)}</p>` : ""}
+      </header>
+
+      <section aria-labelledby="gear-cat-heading">
+        <h2 id="gear-cat-heading" class="section-heading">Categories</h2>
+        ${
+          allItems.length > 0
+            ? `<ul class="category-list">${rowsHtml}${allRowHtml}</ul>`
+            : `<div class="empty-state">登録されている道具はまだありません。</div>`
+        }
+      </section>
+    `;
+  }
+
+  function renderCategoryView(catId, subCategory = null) {
     const cat = getCategoryById(catId);
     if (!cat) {
       renderNotFound("指定されたカテゴリーが見つかりませんでした。");
@@ -903,7 +1116,73 @@
       return;
     }
 
+    if (cat.type === "gear" && !subCategory) {
+      renderGearCategoryIndexView(cat);
+      return;
+    }
+
     const allItems = getItems(cat.id);
+
+    if (cat.type === "gear") {
+      const isAll = subCategory === "all";
+      const scopedItems = getGearScopedItems(allItems, subCategory);
+      const filtered = filterCategoryItems(cat, scopedItems);
+      const displayTitle = isAll ? "すべて表示" : subCategory;
+      const countLabel = `${filtered.length} / ${scopedItems.length}件`;
+
+      const cardsHtml =
+        scopedItems.length === 0
+          ? `<div class="empty-state"><p>該当するカテゴリーの道具がありません。</p><a href="#/category/${encodeURIComponent(cat.id)}" class="btn-minimal">カテゴリー一覧へ戻る →</a></div>`
+          : filtered.length > 0
+            ? `<div class="item-list">${filtered.map((item) => renderCategoryItemCard(cat, item)).join("")}</div>`
+            : `<div class="empty-state">該当する項目がありません。検索条件を変更してお試しください。</div>`;
+
+      const searchControlsHtml =
+        scopedItems.length > 0
+          ? `
+            <section class="filter-controls" aria-label="検索">
+              <div class="search-wrap">
+                <input
+                  type="search"
+                  id="cat-search-input"
+                  class="search-input"
+                  placeholder="道具名・キーワードで絞り込む"
+                  value="${escapeHtml(state.searchQuery)}"
+                  autocomplete="off"
+                  aria-label="キーワード検索"
+                >
+                <button type="button" id="cat-search-clear" class="search-clear" aria-label="検索をクリア" ${state.searchQuery ? "" : "hidden"}>×</button>
+              </div>
+            </section>
+          `
+          : "";
+
+      els.appMain.innerHTML = `
+        <div class="page-topbar">
+          <a href="#/category/${encodeURIComponent(cat.id)}" class="text-link-arrow"><span aria-hidden="true">←</span> カテゴリー一覧へ戻る</a>
+        </div>
+
+        <header class="page-header">
+          <div class="detail-kicker">
+            <span class="selvedge-dot" aria-hidden="true"></span>
+            <span>${escapeHtml(cat.label)}</span>
+          </div>
+          <div class="page-title-row">
+            <h1 class="page-title page-title--ja">${escapeHtml(displayTitle)}</h1>
+            <span class="page-count">${escapeHtml(countLabel)}</span>
+          </div>
+          ${cat.ja ? `<p class="page-subtitle">${escapeHtml(cat.ja)}</p>` : ""}
+        </header>
+
+        ${searchControlsHtml}
+
+        <div id="cat-results">
+          ${cardsHtml}
+        </div>
+      `;
+      return;
+    }
+
     const filtered = filterCategoryItems(cat, allItems);
     const listClass = cat.type === "recipe" ? "recipe-list" : "item-list";
 
@@ -974,11 +1253,12 @@
     `;
   }
 
-  function updateCategoryResultsInPlace(catId) {
+  function updateCategoryResultsInPlace(catId, subCategory = null) {
     const cat = getCategoryById(catId);
     if (!cat || !isCategoryVisible(cat)) return;
     const allItems = getItems(cat.id);
-    const filtered = filterCategoryItems(cat, allItems);
+    const scopedItems = cat.type === "gear" ? getGearScopedItems(allItems, subCategory) : allItems;
+    const filtered = filterCategoryItems(cat, scopedItems);
 
     const resultsEl = document.getElementById("cat-results");
     const countEl = document.querySelector(".page-count");
@@ -1048,7 +1328,7 @@
     }
 
     if (countEl) {
-      countEl.textContent = `${filtered.length} / ${allItems.length}件`;
+      countEl.textContent = `${filtered.length} / ${scopedItems.length}件`;
     }
     const subtagBarEl = document.getElementById("cat-subtag-bar");
     if (subtagBarEl) {
@@ -1277,8 +1557,11 @@
 
   function renderGearDetail(cat, item) {
     const shareUrl = buildFullUrl(getItemUrlHash(cat, item));
-    const backHref = `#/category/${encodeURIComponent(cat.id)}`;
-    const backLabel = cat.ja || cat.label;
+    const gearCatName = item.category && String(item.category).trim() ? String(item.category).trim() : "";
+    const backHref = gearCatName
+      ? `#/category/${encodeURIComponent(cat.id)}/${encodeURIComponent(gearCatName)}`
+      : `#/category/${encodeURIComponent(cat.id)}`;
+    const backLabel = gearCatName || cat.ja || cat.label;
     const links = getItemLinks(item);
 
     const relatedRecipes = getAllItemsByType("recipe").filter(
@@ -1526,6 +1809,32 @@
     }
 
     targetCategories.forEach((cat) => {
+      if (cat.type === "gear") {
+        const allGearItems = getItems(cat.id);
+        const gearGroups = getGearCategoryGroups(allGearItems);
+        const gearCategoryUrls = [
+          {
+            title: `${cat.label} — カテゴリー選択`,
+            hash: `#/category/${encodeURIComponent(cat.id)}`,
+            date: ""
+          },
+          {
+            title: `${cat.label} — すべて表示（全${allGearItems.length}件）`,
+            hash: `#/category/${encodeURIComponent(cat.id)}/all`,
+            date: ""
+          },
+          ...gearGroups.map((grp) => ({
+            title: `${cat.label} — ${grp.name}（${grp.count}件）`,
+            hash: `#/category/${encodeURIComponent(cat.id)}/${encodeURIComponent(grp.name)}`,
+            date: ""
+          }))
+        ];
+        groups.push({
+          title: `${cat.label} カテゴリー別 URL`,
+          items: gearCategoryUrls
+        });
+      }
+
       let items = [...getItems(cat.id)];
 
       if (cat.type === "recipe" && isRecipeCategorySelected && state.linksRecipeTag !== "すべて") {
@@ -1728,7 +2037,7 @@
     if (route.view === "home") {
       renderHomeView();
     } else if (route.view === "category") {
-      renderCategoryView(route.id);
+      renderCategoryView(route.id, route.subCategory);
     } else if (route.view === "recipeOrGearOrApp") {
       const visibleEntries = getAllItemsByType(route.type);
       const foundVisible = visibleEntries.find((e) => e.item.id === route.id);
@@ -1763,7 +2072,7 @@
 
     renderDrawerNav(activeMeta);
 
-    const routeKey = `${route.view}:${route.type || ""}:${route.catId || ""}:${route.id || ""}`;
+    const routeKey = `${route.view}:${route.type || ""}:${route.catId || ""}:${route.id || ""}:${route.subCategory || ""}`;
     if (routeKey !== lastRouteKey) {
       lastRouteKey = routeKey;
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1830,7 +2139,7 @@
           state.searchQuery = event.target.value || "";
           const route = parseRoute();
           if (route.view === "category") {
-            updateCategoryResultsInPlace(route.id);
+            updateCategoryResultsInPlace(route.id, route.subCategory);
           }
         }
       });
@@ -1846,7 +2155,7 @@
           }
           const route = parseRoute();
           if (route.view === "category") {
-            updateCategoryResultsInPlace(route.id);
+            updateCategoryResultsInPlace(route.id, route.subCategory);
           }
           return;
         }
@@ -1858,7 +2167,7 @@
           if (inputEl) inputEl.value = "";
           const route = parseRoute();
           if (route.view === "category") {
-            updateCategoryResultsInPlace(route.id);
+            updateCategoryResultsInPlace(route.id, route.subCategory);
           }
           return;
         }
@@ -1869,7 +2178,7 @@
           state.selectedTier2.clear();
           const route = parseRoute();
           if (route.view === "category") {
-            updateCategoryResultsInPlace(route.id);
+            updateCategoryResultsInPlace(route.id, route.subCategory);
           }
           return;
         }
@@ -1885,7 +2194,7 @@
             }
             const route = parseRoute();
             if (route.view === "category") {
-              updateCategoryResultsInPlace(route.id);
+              updateCategoryResultsInPlace(route.id, route.subCategory);
             }
           }
           return;
@@ -1896,7 +2205,7 @@
           state.tier2Open = !state.tier2Open;
           const route = parseRoute();
           if (route.view === "category") {
-            updateCategoryResultsInPlace(route.id);
+            updateCategoryResultsInPlace(route.id, route.subCategory);
           }
           return;
         }
@@ -1912,7 +2221,7 @@
             }
             const route = parseRoute();
             if (route.view === "category") {
-              updateCategoryResultsInPlace(route.id);
+              updateCategoryResultsInPlace(route.id, route.subCategory);
             }
           }
           return;
@@ -1925,7 +2234,7 @@
             state.recipeSortOrder = order;
             const route = parseRoute();
             if (route.view === "category") {
-              updateCategoryResultsInPlace(route.id);
+              updateCategoryResultsInPlace(route.id, route.subCategory);
             }
           }
           return;
@@ -1965,7 +2274,7 @@
           state.activeSubTag = chip.getAttribute("data-subtag") || "すべて";
           const route = parseRoute();
           if (route.view === "category") {
-            updateCategoryResultsInPlace(route.id);
+            updateCategoryResultsInPlace(route.id, route.subCategory);
           }
           return;
         }
