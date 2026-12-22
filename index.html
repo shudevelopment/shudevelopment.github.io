@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Shu Daily Note｜@shu_dailyvlog</title>
+  <meta name="description" content="Shu Daily Note（@shu_dailyvlog）— 日々の自炊レシピ、愛用の道具、Androidアプリ開発の記録。">
+  <meta name="theme-color" content="#7C8E96">
+  <link rel="icon" type="image/svg+xml" href="./assets/avatar.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <button
+        type="button"
+        id="menu-toggle"
+        class="menu-toggle"
+        aria-label="メニューを開く"
+        aria-expanded="false"
+        aria-controls="nav-drawer"
+      >
+        <span class="menu-lines" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+      <a href="#/" id="topbar-title" class="top-bar-title">Shu Daily Note</a>
+      <span class="top-bar-spacer" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="nav-drawer" class="nav-drawer" aria-label="サイトメニュー" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="drawer-brand">Menu</span>
+      <button type="button" id="drawer-close" class="drawer-close" aria-label="メニューを閉じる">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+    <nav id="drawer-nav" class="drawer-nav"></nav>
+  </aside>
+
+  <div class="page-shell">
+    <main id="app-main" class="app-main" tabindex="-1">
+      <div class="loading-state">読み込み中...</div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a id="footer-instagram-link" href="https://www.instagram.com/shu_dailyvlog/" target="_blank" rel="noopener noreferrer" class="footer-link">Instagram (@shu_dailyvlog)</a>
+        <span class="footer-sep" aria-hidden="true">/</span>
+        <a href="#/links" class="footer-link">Story Links</a>
+      </div>
+      <p id="pr-notice" class="footer-pr">※当サイトはアフィリエイト広告（Amazon・楽天等）を含みます</p>
+      <p id="site-copyright" class="footer-copy">© 2026 Shu Daily Note</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>コピーしました</div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

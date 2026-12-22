@@ -1,0 +1,94 @@
+[
+  {
+    "id": "honey-banana-toast",
+    "title": "いちごとヨーグルトのハニートースト",
+    "subtitle": "5分で仕上がる、朝の甘酸っぱいご褒美トースト。",
+    "categoryTags": ["朝ごはん", "パン", "時短"],
+    "timeText": "5分",
+    "servings": "1人分",
+    "date": "2026-04-10",
+    "instagramUrl": "https://www.instagram.com/shu_dailyvlog/",
+    "image": "",
+    "accentColor": "warm-berry",
+    "summary": "厚切りパンに水切りヨーグルトとはちみつ、季節の果実をのせて。",
+    "ingredients": [
+      { "name": "厚切り食パン（4〜5枚切り）", "amount": "1枚" },
+      { "name": "無糖ヨーグルト（水切り）", "amount": "大さじ3" },
+      { "name": "いちご", "amount": "3〜4粒" },
+      { "name": "バナナ", "amount": "1/2本" },
+      { "name": "はちみつ", "amount": "大さじ1" },
+      { "name": "無塩バター", "amount": "10g" },
+      { "name": "ミント（好みで）", "amount": "少々" }
+    ],
+    "steps": [
+      "いちごは薄切り、バナナは斜め切りにする。",
+      "パン表面に浅く切り込みを入れ、バターをのせて3〜4分焼く。",
+      "ヨーグルトを塗り広げ、果物をのせる。",
+      "はちみつをかけ、好みでミントを添える。"
+    ],
+    "usedGearIds": ["balmuda-toaster", "yamazaki-ladle", "sony-zv-e10"]
+  },
+  {
+    "id": "nira-nameko-don",
+    "title": "ご飯が進むにらなめこ丼",
+    "subtitle": "なめこのとろみと香味だれが絡む、10分の手軽な丼。",
+    "categoryTags": ["丼もの", "時短", "夜ごはん"],
+    "timeText": "10分",
+    "servings": "1人分",
+    "date": "2026-04-04",
+    "instagramUrl": "https://www.instagram.com/shu_dailyvlog/",
+    "image": "",
+    "accentColor": "savory-amber",
+    "summary": "フライパンひとつで炒め合わせるだけ。卵黄を落としていただく。",
+    "ingredients": [
+      { "name": "温かいごはん", "amount": "200g" },
+      { "name": "にら", "amount": "1/2束" },
+      { "name": "なめこ", "amount": "1袋（100g）" },
+      { "name": "豚ひき肉", "amount": "100g" },
+      { "name": "ごま油", "amount": "大さじ1/2" },
+      { "name": "醤油", "amount": "大さじ1.5" },
+      { "name": "みりん", "amount": "大さじ1" },
+      { "name": "しょうが・にんにく（すりおろし）", "amount": "各小さじ1/2" },
+      { "name": "卵黄", "amount": "1個分" }
+    ],
+    "steps": [
+      "にらは3〜4cm幅に切り、なめこは軽く水洗いする。",
+      "フライパンにごま油と香味野菜を熱し、豚ひき肉を炒める。",
+      "肉の色が変わったらなめこ、醤油、みりんを加え1分ほど炒める。",
+      "火を止める直前ににらを混ぜ、ごはんに盛り卵黄をのせる。"
+    ],
+    "usedGearIds": ["riverlight-frying-pan", "yamazaki-ladle", "sony-zv-e10"]
+  },
+  {
+    "id": "mushroom-chicken-carbonara",
+    "title": "キノコと鶏肉の濃厚カルボナーラ",
+    "subtitle": "生クリームを使わず、ワンパンで仕上げる濃厚パスタ。",
+    "categoryTags": ["パスタ", "夜ごはん", "鶏肉"],
+    "timeText": "20分",
+    "servings": "1人分",
+    "date": "2026-03-28",
+    "instagramUrl": "https://www.instagram.com/shu_dailyvlog/",
+    "image": "",
+    "accentColor": "creamy-gold",
+    "summary": "鶏肉とキノコの旨みに全卵と粉チーズを合わせた、失敗しない一皿。",
+    "ingredients": [
+      { "name": "スパゲッティ（1.6mm）", "amount": "100g" },
+      { "name": "鶏もも肉", "amount": "120g" },
+      { "name": "しめじ・エリンギ", "amount": "合わせて100g" },
+      { "name": "にんにく（みじん切り）", "amount": "1かけ" },
+      { "name": "オリーブオイル", "amount": "大さじ1" },
+      { "name": "全卵", "amount": "1個" },
+      { "name": "粉チーズ", "amount": "大さじ3" },
+      { "name": "牛乳", "amount": "100ml" },
+      { "name": "黒胡椒・塩", "amount": "適量" }
+    ],
+    "steps": [
+      "ボウルに全卵、粉チーズ、黒胡椒を混ぜておく。",
+      "鶏肉は一口大、キノコは食べやすい大きさにほぐす。",
+      "フライパンにオリーブオイルとにんにくを熱し、鶏肉とキノコを焼く。",
+      "水280mlと塩を加え沸かし、半分に折ったパスタを茹でる。",
+      "牛乳を加えて火を止め、余熱で卵液を素早く絡める。"
+    ],
+    "usedGearIds": ["riverlight-frying-pan", "ulanzi-light", "sony-zv-e10"]
+  }
+]
