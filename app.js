@@ -213,9 +213,25 @@
     return [];
   }
 
-  function getRecipeNumberLabel(recipe) {
-    const match = String(recipe.id || "").match(/(\d+)/);
-    return match ? match[1].padStart(2, "0") : "";
+  function parseDateValue(dateStr) {
+    if (!dateStr || typeof dateStr !== "string") return -Infinity;
+    const trimmed = dateStr.trim();
+    if (!trimmed) return -Infinity;
+    const match = trimmed.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+    if (match) {
+      return Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+    }
+    const parsed = Date.parse(trimmed);
+    return Number.isNaN(parsed) ? -Infinity : parsed;
+  }
+
+  function compareItemsByDateDesc(a, b) {
+    const timeA = parseDateValue(a?.date);
+    const timeB = parseDateValue(b?.date);
+    if (timeA === timeB) return 0;
+    if (timeA === -Infinity) return 1;
+    if (timeB === -Infinity) return -1;
+    return timeB - timeA;
   }
 
   function isTier1Tag(tag) {
@@ -411,7 +427,8 @@
         }
         try {
           const data = await fetchJson(safeUrl(cat.dataFile));
-          return [cat.id, Array.isArray(data) ? data : []];
+          const list = Array.isArray(data) ? data : [];
+          return [cat.id, cat.type === "recipe" ? [...list].sort(compareItemsByDateDesc) : list];
         } catch (err) {
           console.error(`Failed to load category ${cat.id}:`, err);
           return [cat.id, []];
@@ -461,31 +478,13 @@
     `;
   }
 
-  function renderRecipeThumb(recipe) {
-    const src = resolveImageSrc(recipe.image, "recipes");
-    const num = getRecipeNumberLabel(recipe);
-    const placeholderHtml = `
-      <div class="recipe-thumb-placeholder">
-        <span class="recipe-thumb-kicker">RECIPE</span>
-        ${num ? `<span class="recipe-thumb-num">${escapeHtml(num)}</span>` : ""}
-      </div>
-    `;
-
-    if (!src) {
-      return `<div class="recipe-thumb">${placeholderHtml}</div>`;
-    }
-
+  function renderRecipeDatePlate(recipe) {
+    const dateLabel = (recipe.date && String(recipe.date).trim()) || "—";
     return `
       <div class="recipe-thumb">
-        <img
-          src="${escapeHtml(src)}"
-          alt="${escapeHtml(getItemTitle(recipe))}"
-          loading="lazy"
-          onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;"
-        >
-        <div class="recipe-thumb-placeholder" hidden>
+        <div class="recipe-thumb-placeholder">
           <span class="recipe-thumb-kicker">RECIPE</span>
-          ${num ? `<span class="recipe-thumb-num">${escapeHtml(num)}</span>` : ""}
+          <span class="recipe-thumb-date">${escapeHtml(dateLabel)}</span>
         </div>
       </div>
     `;
@@ -582,9 +581,9 @@
 
     // Pick newest recipes from visible recipe categories (date desc if present, else newest items from tail)
     const recipes = getAllItemsByType("recipe");
-    const hasDates = recipes.some(({ item }) => Boolean(item.date));
+    const hasDates = recipes.some(({ item }) => parseDateValue(item.date) !== -Infinity);
     const sortedRecipes = hasDates
-      ? [...recipes].sort((a, b) => String(b.item.date || "").localeCompare(String(a.item.date || "")))
+      ? [...recipes].sort((a, b) => compareItemsByDateDesc(a.item, b.item))
       : [...recipes].reverse();
 
     const gear = getAllItemsByType("gear");
@@ -721,7 +720,7 @@
 
   function filterRecipeItems(items) {
     const q = state.searchQuery.trim().toLowerCase();
-    return items.filter((item) => {
+    const filtered = items.filter((item) => {
       const itemTagSet = new Set([
         ...(Array.isArray(item.tier1) ? item.tier1 : []),
         ...(Array.isArray(item.tier2) ? item.tier2 : []),
@@ -750,6 +749,7 @@
       ];
       return fields.some((f) => String(f || "").toLowerCase().includes(q));
     });
+    return [...filtered].sort(compareItemsByDateDesc);
   }
 
   function getSubTagsForCategory(cat, items) {
@@ -790,7 +790,7 @@
     const href = getItemUrlHash(cat, item);
     const title = getItemTitle(item);
     const time = getRecipeTime(item);
-    const metaParts = [item.servings, time, item.date].filter(Boolean);
+    const metaParts = [item.servings, time].filter(Boolean);
     const displayTags = [
       ...(Array.isArray(item.tier1) ? item.tier1 : []),
       ...(Array.isArray(item.tier2) ? item.tier2 : [])
@@ -799,7 +799,7 @@
     return `
       <article class="recipe-row-card">
         <a href="${escapeHtml(href)}" class="recipe-row-link">
-          ${renderRecipeThumb(item)}
+          ${renderRecipeDatePlate(item)}
           <div class="recipe-row-body">
             <h2 class="recipe-row-title">${escapeHtml(title)}</h2>
             ${
@@ -1274,7 +1274,8 @@
         `
         : "";
 
-    const heroHtml = renderOptionalImage(recipe, recipe.title, "detail-hero detail-hero--16x10", "recipes");
+    const reelUrl = recipe.instagramUrl ? safeUrl(recipe.instagramUrl) : "#";
+    const hasReelUrl = reelUrl !== "#";
 
     els.appMain.innerHTML = `
       <div class="page-topbar">
@@ -1289,8 +1290,6 @@
         </div>
         <h1 class="detail-title">${escapeHtml(recipe.title)}</h1>
         ${recipe.subtitle ? `<p class="detail-subtitle">${escapeHtml(recipe.subtitle)}</p>` : ""}
-
-        ${heroHtml}
 
         ${
           time || recipe.servings || recipe.date
@@ -1307,12 +1306,12 @@
         ${recipe.summary ? `<p class="detail-summary">${escapeHtml(recipe.summary)}</p>` : ""}
 
         <div class="detail-cta-row">
+          <button type="button" class="btn-minimal btn-minimal--sm" data-copy-url="${escapeHtml(shareUrl)}">URLをコピー</button>
           ${
-            recipe.instagramUrl
-              ? `<a href="${escapeHtml(safeUrl(recipe.instagramUrl))}" target="_blank" rel="noopener noreferrer" class="btn-minimal btn-minimal--accent">Instagram リールを見る ↗</a>`
+            hasReelUrl
+              ? `<a href="${escapeHtml(reelUrl)}" target="_blank" rel="noopener noreferrer" class="btn-minimal btn-minimal--accent btn-minimal--sm">リールを見る ↗</a>`
               : ""
           }
-          <button type="button" class="btn-minimal" data-copy-url="${escapeHtml(shareUrl)}">URLをコピー</button>
         </div>
 
         ${renderClickableRecipeTags(recipe)}
