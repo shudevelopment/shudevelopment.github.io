@@ -3,11 +3,11 @@
   "handle": "@shu_dailyvlog",
   "tagline": "日々の自炊レシピと、暮らしで使用している道具",
   "bio": "日々の自炊レシピと、暮らしで使用している道具。",
-  "bioDetail": "自炊レシピは、本当に美味しいと思ったこだわりのレシピのみを掲載しています。\n料理道具は、安価でありながら品質の高いものを選んで使用しています。\n撮影機材は、毎日の撮影での発見や試行錯誤にあわせて日々入れ替えています。",
+  "bioDetail": "・自炊レシピは、本当に美味しいと思ったこだわりのレシピのみを掲載しています。\n　・料理道具は、安価でありながら品質の高いものを選んで使用しています。\n　・撮影機材は、毎日の撮影での発見や試行錯誤にあわせて日々入れ替えています。",
   "instagramUrl": "https://www.instagram.com/shu_dailyvlog/",
   "githubUrl": "https://github.com/shudevelopment",
   "siteUrl": "https://shudevelopment.github.io/",
-  "prNotice": "※当サイトはアフィリエイト広告（Amazon・楽天等）を含みます。@shu_dailyvlog を応援していただける方は、こちらからご購入いただけるとコンテンツ制作の励みになります。",
+  "prNotice": "※@shu_dailyvlog を応援していただける方は、こちらからご購入いただけるとコンテンツ制作の励みになります。\n当サイトはアフィリエイト広告（Amazon・楽天等）を含みます。",
   "avatarPath": "./assets/avatar.svg",
   "copyright": "© 2026 Shu Daily Note",
   "categories": [
@@ -22,7 +22,7 @@
     {
       "id": "gear",
       "label": "Gear",
-      "ja": "使用している道具",
+      "ja": "使用している道具（近日公開）",
       "visible": true,
       "dataFile": "./data/gear.json",
       "type": "gear"

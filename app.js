@@ -667,7 +667,8 @@
     const bioDetailLines = bioDetailRaw
       .split(/\r?\n/)
       .map((line) => line.trim())
-      .filter(Boolean);
+      .filter(Boolean)
+      .map((line) => (line.startsWith("　") ? line : `　${line}`));
     const prNotice = (site.prNotice && site.prNotice.trim()) || DEFAULT_PR_NOTICE;
 
     const categoriesHtml = getVisibleCategories()
@@ -682,7 +683,7 @@
                 ${cat.ja ? `<span class="category-ja">${escapeHtml(cat.ja)}</span>` : ""}
               </span>
               <span class="category-row-right">
-                <span>${count}件</span>
+                ${count > 0 ? `<span>${count}件</span>` : ""}
                 <span class="category-arrow" aria-hidden="true">→</span>
               </span>
             </a>
@@ -1099,7 +1100,7 @@
         ${
           allItems.length > 0
             ? `<ul class="category-list">${rowsHtml}${allRowHtml}</ul>`
-            : `<div class="empty-state">登録されている道具はまだありません。</div>`
+            : `<div class="empty-state">近日公開予定です。準備が整い次第、使用している道具を掲載します。</div>`
         }
       </section>
     `;

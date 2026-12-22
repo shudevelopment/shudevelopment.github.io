@@ -567,22 +567,24 @@ button {
 
 .home-bio {
   margin: 0;
-  font-size: 13.5px;
-  font-weight: 300;
-  line-height: 2.0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.9;
   color: var(--text);
 }
 
 .home-bio-detail {
-  margin-top: 10px;
+  margin-top: 14px;
 }
 
 .home-bio-detail-line {
-  margin: 0 0 2px;
-  font-size: 12.5px;
-  font-weight: 300;
+  margin: 0 0 10px;
+  padding-left: 1.8em;
+  text-indent: -1.8em;
+  font-size: 13px;
+  font-weight: 400;
   line-height: 1.9;
-  color: var(--text-sub);
+  color: var(--text);
 }
 
 .home-bio-detail-line:last-child {
@@ -590,10 +592,11 @@ button {
 }
 
 .home-pr-notice {
-  margin: 18px 0 0;
+  margin: 22px 0 0;
   font-size: 11px;
   font-weight: 400;
-  line-height: 1.8;
+  line-height: 1.85;
+  white-space: pre-line;
   color: var(--text-sub);
 }
 
@@ -1857,9 +1860,11 @@ button {
 }
 
 .footer-pr {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   font-size: 11px;
   font-weight: 400;
+  line-height: 1.8;
+  white-space: pre-line;
   color: var(--text-sub);
 }
 
