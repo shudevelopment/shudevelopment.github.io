@@ -16,6 +16,10 @@
     selectedTier1: new Set(),
     selectedTier2: new Set(),
     tier2Open: false,
+    recipeSortOrder: "desc",
+    linksCategory: "all",
+    linksRecipeTag: "すべて",
+    linksSortOrder: "desc",
     preserveFiltersOnce: false,
     toastTimer: null,
     drawerOpen: false
@@ -225,13 +229,17 @@
     return Number.isNaN(parsed) ? -Infinity : parsed;
   }
 
-  function compareItemsByDateDesc(a, b) {
+  function compareItemsByDate(a, b, order = "desc") {
     const timeA = parseDateValue(a?.date);
     const timeB = parseDateValue(b?.date);
     if (timeA === timeB) return 0;
     if (timeA === -Infinity) return 1;
     if (timeB === -Infinity) return -1;
-    return timeB - timeA;
+    return order === "asc" ? timeA - timeB : timeB - timeA;
+  }
+
+  function compareItemsByDateDesc(a, b) {
+    return compareItemsByDate(a, b, "desc");
   }
 
   function isTier1Tag(tag) {
@@ -294,7 +302,6 @@
         : activeRoute && activeRoute.catId
           ? activeRoute.catId
           : null;
-    const isLinks = activeRoute && activeRoute.view === "links";
 
     const categoryLinksHtml = getVisibleCategories()
       .map((cat) => {
@@ -329,13 +336,6 @@
       ${categoryLinksHtml}
 
       <hr class="drawer-sep">
-
-      <a href="#/links" class="drawer-link ${isLinks ? "is-active" : ""}" data-drawer-close>
-        <span class="drawer-link-left">
-          <span class="drawer-link-en">Story Links</span>
-        </span>
-        <span class="drawer-link-arrow" aria-hidden="true">→</span>
-      </a>
 
       <a href="${escapeHtml(instagramUrl)}" target="_blank" rel="noopener noreferrer" class="drawer-link" data-drawer-close>
         <span class="drawer-link-left">
@@ -575,59 +575,6 @@
 
   /* ---------- Home View (#/) ---------- */
 
-  function getLatestPicks() {
-    const picks = [];
-    const maxTotal = 5;
-
-    // Pick newest recipes from visible recipe categories (date desc if present, else newest items from tail)
-    const recipes = getAllItemsByType("recipe");
-    const hasDates = recipes.some(({ item }) => parseDateValue(item.date) !== -Infinity);
-    const sortedRecipes = hasDates
-      ? [...recipes].sort((a, b) => compareItemsByDateDesc(a.item, b.item))
-      : [...recipes].reverse();
-
-    const gear = getAllItemsByType("gear");
-    const sortedGear = [
-      ...gear.filter((g) => g.item.featured),
-      ...gear.filter((g) => !g.item.featured)
-    ];
-
-    const recipeLimit = sortedGear.length > 0 ? 3 : maxTotal;
-    sortedRecipes.slice(0, recipeLimit).forEach(({ cat, item }) => {
-      const time = getRecipeTime(item);
-      picks.push({
-        cat,
-        item,
-        meta: [item.date, time, item.servings].filter(Boolean).join(" · ")
-      });
-    });
-
-    sortedGear.slice(0, maxTotal - picks.length).forEach(({ cat, item }) => {
-      picks.push({
-        cat,
-        item,
-        meta: [item.brand, item.category].filter(Boolean).join(" · ")
-      });
-    });
-
-    // Include visible additional custom categories if slots remain
-    getVisibleCategories().forEach((cat) => {
-      if (picks.length >= maxTotal) return;
-      if (cat.type !== "recipe" && cat.type !== "gear") {
-        const items = getItems(cat.id);
-        if (items[0]) {
-          picks.push({
-            cat,
-            item: items[0],
-            meta: items[0].date || items[0].status || ""
-          });
-        }
-      }
-    });
-
-    return picks.slice(0, maxTotal);
-  }
-
   function renderHomeView() {
     const site = state.site || {};
     const avatarSrc = safeUrl(site.avatarPath || "./assets/avatar.svg");
@@ -657,29 +604,6 @@
       })
       .join("");
 
-    const latestPicks = getLatestPicks();
-    const latestHtml = latestPicks
-      .map(({ cat, item, meta }) => {
-        const href = getItemUrlHash(cat, item);
-        const sub = getItemSubtitle(item);
-        return `
-          <li class="latest-item">
-            <a href="${escapeHtml(href)}" class="latest-row">
-              <div class="latest-main">
-                <div class="latest-meta">
-                  <span class="latest-cat">${escapeHtml(cat.label)}</span>
-                  ${meta ? `<span>${escapeHtml(meta)}</span>` : ""}
-                </div>
-                <div class="latest-title">${escapeHtml(getItemTitle(item))}</div>
-                ${sub ? `<div class="latest-sub">${escapeHtml(sub)}</div>` : ""}
-              </div>
-              <span class="latest-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-        `;
-      })
-      .join("");
-
     els.appMain.innerHTML = `
       <section class="home-profile" aria-label="プロフィール">
         <div class="home-profile-top">
@@ -696,13 +620,6 @@
         <h2 id="heading-categories" class="section-heading">Categories</h2>
         <ul class="category-list">
           ${categoriesHtml}
-        </ul>
-      </section>
-
-      <section class="home-section" aria-labelledby="heading-latest">
-        <h2 id="heading-latest" class="section-heading">Latest</h2>
-        <ul class="latest-list">
-          ${latestHtml}
         </ul>
       </section>
     `;
@@ -749,7 +666,7 @@
       ];
       return fields.some((f) => String(f || "").toLowerCase().includes(q));
     });
-    return [...filtered].sort(compareItemsByDateDesc);
+    return [...filtered].sort((a, b) => compareItemsByDate(a, b, state.recipeSortOrder));
   }
 
   function getSubTagsForCategory(cat, items) {
@@ -952,7 +869,23 @@
         }
 
         <div class="filter-status-row">
-          <span id="filter-count-text" class="filter-count-text">${allCount}品中 ${filteredCount}件</span>
+          <div class="filter-status-left">
+            <span id="filter-count-text" class="filter-count-text">${allCount}品中 ${filteredCount}件</span>
+            <div class="sort-toggle" role="group" aria-label="投稿日付の並び順">
+              <button
+                type="button"
+                class="sort-btn ${state.recipeSortOrder === "desc" ? "is-active" : ""}"
+                data-recipe-sort="desc"
+                aria-pressed="${state.recipeSortOrder === "desc" ? "true" : "false"}"
+              >新しい順</button>
+              <button
+                type="button"
+                class="sort-btn ${state.recipeSortOrder === "asc" ? "is-active" : ""}"
+                data-recipe-sort="asc"
+                aria-pressed="${state.recipeSortOrder === "asc" ? "true" : "false"}"
+              >古い順</button>
+            </div>
+          </div>
           <button type="button" id="filter-reset-btn" class="btn-minimal btn-minimal--sm" ${hasFilter ? "" : "hidden"}>条件をクリア</button>
         </div>
       </section>
@@ -1064,6 +997,12 @@
 
       const resetBtn = document.getElementById("filter-reset-btn");
       if (resetBtn) resetBtn.hidden = !hasActiveRecipeFilters();
+
+      document.querySelectorAll("[data-recipe-sort]").forEach((btn) => {
+        const active = btn.getAttribute("data-recipe-sort") === state.recipeSortOrder;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
 
       const isAllSelected = state.selectedTier1.size === 0 && state.selectedTier2.size === 0;
       const allBtn = document.querySelector("[data-recipe-clear-all]");
@@ -1558,30 +1497,143 @@
 
   /* ---------- Story Links View (#/links) ---------- */
 
-  function renderLinksView() {
+  function buildLinksViewState() {
     const visibleCategories = getVisibleCategories();
-    const groups = [
-      {
+    const selectedCat =
+      state.linksCategory === "all"
+        ? null
+        : visibleCategories.find((c) => c.id === state.linksCategory) || null;
+    if (state.linksCategory !== "all" && !selectedCat) {
+      state.linksCategory = "all";
+    }
+
+    const isRecipeCategorySelected = Boolean(selectedCat && selectedCat.type === "recipe");
+    const targetCategories = selectedCat ? [selectedCat] : visibleCategories;
+
+    const groups = [];
+    if (!selectedCat) {
+      groups.push({
         title: "Home & Categories",
         items: [
-          { title: "Home", hash: "#/" },
+          { title: "Home", hash: "#/", date: "" },
           ...visibleCategories.map((cat) => ({
             title: `${cat.label}${cat.ja ? `（${cat.ja}）` : ""}`,
-            hash: `#/category/${encodeURIComponent(cat.id)}`
+            hash: `#/category/${encodeURIComponent(cat.id)}`,
+            date: ""
           }))
         ]
-      },
-      ...visibleCategories.map((cat) => ({
-        title: `${cat.label}${cat.ja ? ` — ${cat.ja}` : ""}`,
-        items: getItems(cat.id).map((item) => ({
-          title: getItemTitle(item),
-          hash: getItemUrlHash(cat, item)
-        }))
-      }))
-    ];
+      });
+    }
 
-    const groupsHtml = groups
-      .filter((g) => g.items.length > 0)
+    targetCategories.forEach((cat) => {
+      let items = [...getItems(cat.id)];
+
+      if (cat.type === "recipe" && isRecipeCategorySelected && state.linksRecipeTag !== "すべて") {
+        items = items.filter((item) => {
+          const tagSet = new Set([
+            ...(Array.isArray(item.tier1) ? item.tier1 : []),
+            ...(Array.isArray(item.categoryTags) ? item.categoryTags : [])
+          ]);
+          return tagSet.has(state.linksRecipeTag);
+        });
+      }
+
+      const hasDatedItems = items.some((it) => parseDateValue(it?.date) !== -Infinity);
+      if (cat.type === "recipe" || hasDatedItems) {
+        items.sort((a, b) => compareItemsByDate(a, b, state.linksSortOrder));
+      }
+
+      groups.push({
+        title: `${cat.label}${cat.ja ? ` — ${cat.ja}` : ""}`,
+        items: items.map((item) => ({
+          title: getItemTitle(item),
+          hash: getItemUrlHash(cat, item),
+          date: item.date ? String(item.date).trim() : ""
+        }))
+      });
+    });
+
+    const visibleGroups = groups.filter((g) => g.items.length > 0);
+    const totalCount = visibleGroups.reduce((sum, g) => sum + g.items.length, 0);
+    const showSortToggle =
+      !selectedCat ||
+      isRecipeCategorySelected ||
+      visibleGroups.some((g) => g.items.some((it) => it.date));
+
+    return {
+      visibleCategories,
+      isRecipeCategorySelected,
+      visibleGroups,
+      totalCount,
+      showSortToggle
+    };
+  }
+
+  function renderLinksControlsHtml(viewState) {
+    const { visibleCategories, isRecipeCategorySelected, totalCount, showSortToggle } = viewState;
+    const categoryChipsHtml = [
+      `<button type="button" class="chip ${state.linksCategory === "all" ? "is-active" : ""}" data-links-category="all">すべて</button>`,
+      ...visibleCategories.map((cat) => {
+        const activeClass = state.linksCategory === cat.id ? "is-active" : "";
+        return `<button type="button" class="chip ${activeClass}" data-links-category="${escapeHtml(cat.id)}">${escapeHtml(cat.label)}</button>`;
+      })
+    ].join("");
+
+    const tier1List = state.filters.tier1 || [];
+    const tier1BarHtml =
+      isRecipeCategorySelected && tier1List.length > 0
+        ? `
+          <div id="links-tier1-bar" class="subtag-bar links-subtag-bar" aria-label="レシピタグで絞り込み">
+            ${[
+              `<button type="button" class="chip chip--sm ${state.linksRecipeTag === "すべて" ? "is-active" : ""}" data-links-tier1="すべて">すべて</button>`,
+              ...tier1List.map((tag) => {
+                const activeClass = state.linksRecipeTag === tag ? "is-active" : "";
+                return `<button type="button" class="chip chip--sm ${activeClass}" data-links-tier1="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`;
+              })
+            ].join("")}
+          </div>
+        `
+        : "";
+
+    const sortToggleHtml = showSortToggle
+      ? `
+        <div class="sort-toggle" role="group" aria-label="投稿日付の並び順">
+          <button
+            type="button"
+            class="sort-btn ${state.linksSortOrder === "desc" ? "is-active" : ""}"
+            data-links-sort="desc"
+            aria-pressed="${state.linksSortOrder === "desc" ? "true" : "false"}"
+          >新しい順</button>
+          <button
+            type="button"
+            class="sort-btn ${state.linksSortOrder === "asc" ? "is-active" : ""}"
+            data-links-sort="asc"
+            aria-pressed="${state.linksSortOrder === "asc" ? "true" : "false"}"
+          >古い順</button>
+        </div>
+      `
+      : "";
+
+    return `
+      <div id="links-category-bar" class="subtag-bar" aria-label="カテゴリー選択">
+        ${categoryChipsHtml}
+      </div>
+      ${tier1BarHtml}
+      <div class="filter-status-row">
+        <div class="filter-status-left">
+          <span id="links-count-text" class="filter-count-text">${totalCount}件</span>
+          ${sortToggleHtml}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderLinksGroupsHtml(visibleGroups) {
+    if (visibleGroups.length === 0) {
+      return `<div class="empty-state">該当するリンクがありません。条件を変更してお試しください。</div>`;
+    }
+
+    return visibleGroups
       .map((group) => {
         const rowsHtml = group.items
           .map((item) => {
@@ -1589,7 +1641,10 @@
             return `
               <div class="link-row">
                 <div class="link-row-meta">
-                  <div class="link-row-title">${escapeHtml(item.title)}</div>
+                  <div class="link-row-head">
+                    ${item.date ? `<span class="link-row-date">${escapeHtml(item.date)}</span>` : ""}
+                    <span class="link-row-title">${escapeHtml(item.title)}</span>
+                  </div>
                   <div class="link-row-url">${escapeHtml(fullUrl)}</div>
                 </div>
                 <div class="link-row-actions">
@@ -1603,12 +1658,19 @@
 
         return `
           <section class="links-group">
-            <h2 class="links-group-title">${escapeHtml(group.title)}</h2>
+            <div class="links-group-head">
+              <h2 class="links-group-title">${escapeHtml(group.title)}</h2>
+              <span class="links-group-count">${group.items.length}件</span>
+            </div>
             <div class="link-list">${rowsHtml}</div>
           </section>
         `;
       })
       .join("");
+  }
+
+  function renderLinksView() {
+    const viewState = buildLinksViewState();
 
     els.appMain.innerHTML = `
       <div class="page-topbar">
@@ -1624,8 +1686,26 @@
         各ページの直リンクを 1 タップでコピーできます。現在の公開 URL に合わせて自動生成されます。
       </p>
 
-      ${groupsHtml}
+      <section id="links-controls" class="links-controls" aria-label="カテゴリー選択と並び順">
+        ${renderLinksControlsHtml(viewState)}
+      </section>
+
+      <div id="links-results">
+        ${renderLinksGroupsHtml(viewState.visibleGroups)}
+      </div>
     `;
+  }
+
+  function updateLinksViewInPlace() {
+    const controlsEl = document.getElementById("links-controls");
+    const resultsEl = document.getElementById("links-results");
+    if (!controlsEl || !resultsEl) {
+      renderLinksView();
+      return;
+    }
+    const viewState = buildLinksViewState();
+    controlsEl.innerHTML = renderLinksControlsHtml(viewState);
+    resultsEl.innerHTML = renderLinksGroupsHtml(viewState.visibleGroups);
   }
 
   function renderNotFound(message) {
@@ -1706,6 +1786,10 @@
       } else {
         resetAllFilters();
         state.tier2Open = false;
+        state.recipeSortOrder = "desc";
+        state.linksCategory = "all";
+        state.linksRecipeTag = "すべて";
+        state.linksSortOrder = "desc";
       }
       closeDrawer();
       render();
@@ -1830,6 +1914,48 @@
             if (route.view === "category") {
               updateCategoryResultsInPlace(route.id);
             }
+          }
+          return;
+        }
+
+        const recipeSortBtn = event.target.closest("[data-recipe-sort]");
+        if (recipeSortBtn) {
+          const order = recipeSortBtn.getAttribute("data-recipe-sort");
+          if (order === "asc" || order === "desc") {
+            state.recipeSortOrder = order;
+            const route = parseRoute();
+            if (route.view === "category") {
+              updateCategoryResultsInPlace(route.id);
+            }
+          }
+          return;
+        }
+
+        const linksCatBtn = event.target.closest("[data-links-category]");
+        if (linksCatBtn) {
+          const catId = linksCatBtn.getAttribute("data-links-category") || "all";
+          if (state.linksCategory !== catId) {
+            state.linksCategory = catId;
+            state.linksRecipeTag = "すべて";
+          }
+          updateLinksViewInPlace();
+          return;
+        }
+
+        const linksTier1Btn = event.target.closest("[data-links-tier1]");
+        if (linksTier1Btn) {
+          const tag = linksTier1Btn.getAttribute("data-links-tier1") || "すべて";
+          state.linksRecipeTag = state.linksRecipeTag === tag ? "すべて" : tag;
+          updateLinksViewInPlace();
+          return;
+        }
+
+        const linksSortBtn = event.target.closest("[data-links-sort]");
+        if (linksSortBtn) {
+          const order = linksSortBtn.getAttribute("data-links-sort");
+          if (order === "asc" || order === "desc") {
+            state.linksSortOrder = order;
+            updateLinksViewInPlace();
           }
           return;
         }
