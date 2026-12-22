@@ -502,6 +502,24 @@
 
   function renderRecipeDatePlate(recipe) {
     const dateLabel = (recipe.date && String(recipe.date).trim()) || "—";
+    const imgSrc = resolveImageSrc(recipe.image, "recipes");
+    if (imgSrc) {
+      return `
+        <div class="recipe-thumb recipe-thumb--photo">
+          <img
+            src="${escapeHtml(imgSrc)}"
+            alt="${escapeHtml(recipe.title || "レシピ写真")}"
+            class="recipe-thumb-img"
+            loading="lazy"
+            onerror="this.hidden=true;if(this.nextElementSibling){this.nextElementSibling.hidden=false;}"
+          >
+          <div class="recipe-thumb-placeholder" hidden>
+            <span class="recipe-thumb-kicker">RECIPE</span>
+            <span class="recipe-thumb-date">${escapeHtml(dateLabel)}</span>
+          </div>
+        </div>
+      `;
+    }
     return `
       <div class="recipe-thumb">
         <div class="recipe-thumb-placeholder">
@@ -833,7 +851,8 @@
     const href = getItemUrlHash(cat, item);
     const title = getItemTitle(item);
     const time = getRecipeTime(item);
-    const metaParts = [item.servings, time].filter(Boolean);
+    const hasPhoto = Boolean(resolveImageSrc(item.image, "recipes"));
+    const metaParts = [hasPhoto ? item.date : "", item.servings, time].filter(Boolean);
     const displayTags = [
       ...(Array.isArray(item.tier1) ? item.tier1 : []),
       ...(Array.isArray(item.tier2) ? item.tier2 : [])
@@ -1523,6 +1542,12 @@
         }
 
         ${recipe.summary ? `<p class="detail-summary">${escapeHtml(recipe.summary)}</p>` : ""}
+
+        ${
+          resolveImageSrc(recipe.image, "recipes")
+            ? `<div class="recipe-detail-photo"><img src="${escapeHtml(resolveImageSrc(recipe.image, "recipes"))}" alt="${escapeHtml(recipe.title)}" loading="lazy" onerror="this.parentElement.hidden=true;"></div>`
+            : ""
+        }
 
         ${
           hasReelUrl

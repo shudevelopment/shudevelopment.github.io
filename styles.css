@@ -1162,6 +1162,34 @@ button {
   background-color: var(--surface);
 }
 
+.recipe-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.recipe-thumb-img[hidden],
+.recipe-thumb-placeholder[hidden] {
+  display: none;
+}
+
+.recipe-detail-photo {
+  margin: 20px 0 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-color: var(--surface);
+}
+
+.recipe-detail-photo img {
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  object-fit: cover;
+  display: block;
+}
+
 .recipe-thumb-placeholder {
   width: 100%;
   height: 100%;
