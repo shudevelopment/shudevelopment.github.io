@@ -888,8 +888,28 @@ button {
   font-size: 13px;
   font-weight: 400;
   line-height: 1.95;
-  white-space: pre-line;
   color: var(--text);
+}
+
+.concept-para {
+  margin: 0;
+  color: var(--text);
+}
+
+.concept-gap {
+  height: 12px;
+}
+
+.concept-bullet {
+  margin: 10px 0 0;
+  padding-left: 1em;
+  text-indent: -1em;
+  color: var(--text);
+}
+
+.concept-bullet:first-child,
+.concept-gap + .concept-bullet {
+  margin-top: 0;
 }
 
 /* Filter Bar */
@@ -1119,6 +1139,101 @@ button {
   color: var(--text);
   font-weight: 600;
   box-shadow: inset 0 -2px 0 var(--selvedge);
+}
+
+/* Ingredients 2-Tier Filter & Minimal List Cards */
+
+.ing-filter-tiers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ing-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ing-filter-label {
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-sub);
+}
+
+.ing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ing-card {
+  padding: 16px 18px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--selvedge);
+  border-radius: var(--radius);
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.ing-card:hover {
+  background-color: var(--surface-hover);
+  border-color: rgba(124, 142, 150, 0.55);
+  border-left-color: var(--selvedge);
+}
+
+.ing-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.ing-card-main {
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.ing-card-title {
+  margin: 0 0 6px;
+  font-family: var(--font-article);
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.ing-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.ing-card-meta-sep {
+  font-size: 11px;
+  color: var(--text-sub);
+  line-height: 1;
+}
+
+.ing-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ing-card-summary {
+  margin: 10px 0 0;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--text-sub);
 }
 
 /* Recipe Horizontal Row List */

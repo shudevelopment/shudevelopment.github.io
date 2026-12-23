@@ -15,6 +15,27 @@
   const DEFAULT_PR_NOTICE =
     "※当サイトはアフィリエイト広告（Amazon・楽天等）を含みます。@shu_dailyvlog を応援していただける方は、こちらからご購入いただけるとコンテンツ制作の励みになります。";
 
+  const INGREDIENT_STORE_ORDER = [
+    "イオン",
+    "ザ・ビッグ",
+    "ラ・ムー",
+    "地産地消のスーパー",
+    "その他"
+  ];
+
+  const INGREDIENT_CATEGORY_ORDER = [
+    "調味料・スパイス",
+    "肉・加工肉",
+    "乳製品・卵",
+    "パン・麺・穀物",
+    "加工食品",
+    "納豆・豆腐・大豆",
+    "冷凍食品",
+    "お菓子",
+    "野菜・果物",
+    "その他"
+  ];
+
   const state = {
     site: null,
     categories: [],
@@ -24,6 +45,8 @@
     activeSubTag: "すべて",
     selectedTier1: new Set(),
     selectedTier2: new Set(),
+    selectedIngredientStores: new Set(),
+    selectedIngredientCategories: new Set(),
     tier2Open: false,
     recipeSortOrder: "desc",
     linksCategory: "all",
@@ -449,7 +472,14 @@
         try {
           const data = await fetchJson(safeUrl(cat.dataFile));
           const list = Array.isArray(data) ? data : [];
-          return [cat.id, cat.type === "recipe" ? [...list].sort(compareItemsByDateDesc) : list];
+          return [
+            cat.id,
+            cat.type === "recipe"
+              ? [...list].sort(compareItemsByDateDesc)
+              : cat.type === "ingredients"
+                ? [...list].sort(compareIngredientItems)
+                : list
+          ];
         } catch (err) {
           console.error(`Failed to load category ${cat.id}:`, err);
           return [cat.id, []];
@@ -530,8 +560,9 @@
     `;
   }
 
-  function renderAffiliateButtons(links) {
+  function renderAffiliateButtons(links, compact = false) {
     if (!Array.isArray(links) || links.length === 0) return "";
+    const btnClass = compact ? "btn-minimal btn-minimal--sm" : "btn-minimal";
     return links
       .map((link) => {
         const url = safeUrl(link.url);
@@ -544,7 +575,7 @@
           <a
             href="${escapeHtml(url)}"
             ${isExternal ? `target="_blank" rel="${rel}"` : ""}
-            class="btn-minimal"
+            class="${btnClass}"
           >
             <span>${escapeHtml(link.label || "詳しく見る")}</span>
             <span aria-hidden="true">${isExternal ? "↗" : "→"}</span>
@@ -552,6 +583,39 @@
         `;
       })
       .join("");
+  }
+
+  function renderCategoryConcept(conceptText) {
+    if (!conceptText || typeof conceptText !== "string" || conceptText.trim() === "") {
+      return "";
+    }
+    const rawLines = conceptText.split(/\r?\n/);
+    let start = 0;
+    let end = rawLines.length - 1;
+    while (start <= end && rawLines[start].trim() === "") start += 1;
+    while (end >= start && rawLines[end].trim() === "") end -= 1;
+    if (start > end) return "";
+
+    const blocks = [];
+    let prevWasGap = false;
+    for (let i = start; i <= end; i += 1) {
+      const line = rawLines[i];
+      if (line.trim() === "") {
+        if (!prevWasGap) {
+          blocks.push('<div class="concept-gap" aria-hidden="true"></div>');
+          prevWasGap = true;
+        }
+        continue;
+      }
+      prevWasGap = false;
+      if (line.startsWith("・")) {
+        blocks.push(`<p class="concept-bullet">${escapeHtml(line)}</p>`);
+      } else {
+        blocks.push(`<p class="concept-para">${escapeHtml(line)}</p>`);
+      }
+    }
+
+    return `<div class="category-concept">${blocks.join("")}</div>`;
   }
 
   function renderTagsRow(tags, compact = false) {
@@ -821,9 +885,103 @@
     return Array.from(tags);
   }
 
+  function getIngredientStore(item) {
+    return item && item.store && String(item.store).trim()
+      ? String(item.store).trim()
+      : "その他";
+  }
+
+  function getIngredientFoodCategory(item) {
+    if (item && item.foodCategory && String(item.foodCategory).trim()) {
+      return String(item.foodCategory).trim();
+    }
+    if (item && item.category && String(item.category).trim()) {
+      return String(item.category).trim();
+    }
+    return "その他";
+  }
+
+  function getPriorityRank(value, priorityOrder) {
+    if (value === "その他") return priorityOrder.length;
+    const idx = priorityOrder.indexOf(value);
+    return idx !== -1 ? idx : priorityOrder.length - 1;
+  }
+
+  function compareByPriority(a, b, priorityOrder) {
+    const rankDiff = getPriorityRank(a, priorityOrder) - getPriorityRank(b, priorityOrder);
+    if (rankDiff !== 0) return rankDiff;
+    if (a === b) return 0;
+    return String(a).localeCompare(String(b), "ja");
+  }
+
+  function compareIngredientItems(a, b) {
+    const storeDiff = compareByPriority(
+      getIngredientStore(a),
+      getIngredientStore(b),
+      INGREDIENT_STORE_ORDER
+    );
+    if (storeDiff !== 0) return storeDiff;
+    return compareByPriority(
+      getIngredientFoodCategory(a),
+      getIngredientFoodCategory(b),
+      INGREDIENT_CATEGORY_ORDER
+    );
+  }
+
+  function getRegisteredIngredientStores(items) {
+    const set = new Set();
+    (items || []).forEach((item) => {
+      set.add(getIngredientStore(item));
+    });
+    return Array.from(set).sort((a, b) => compareByPriority(a, b, INGREDIENT_STORE_ORDER));
+  }
+
+  function getRegisteredIngredientCategories(items) {
+    const set = new Set();
+    (items || []).forEach((item) => {
+      set.add(getIngredientFoodCategory(item));
+    });
+    return Array.from(set).sort((a, b) => compareByPriority(a, b, INGREDIENT_CATEGORY_ORDER));
+  }
+
+  function hasActiveIngredientFilters() {
+    return (
+      state.selectedIngredientStores.size > 0 ||
+      state.selectedIngredientCategories.size > 0 ||
+      state.searchQuery.trim().length > 0
+    );
+  }
+
+  function filterIngredientItems(items) {
+    const q = state.searchQuery.trim().toLowerCase();
+    const filtered = (items || []).filter((item) => {
+      const store = getIngredientStore(item);
+      const foodCategory = getIngredientFoodCategory(item);
+
+      if (state.selectedIngredientStores.size > 0 && !state.selectedIngredientStores.has(store)) {
+        return false;
+      }
+      if (
+        state.selectedIngredientCategories.size > 0 &&
+        !state.selectedIngredientCategories.has(foodCategory)
+      ) {
+        return false;
+      }
+      if (!q) return true;
+
+      const fields = [item.title, item.name, store, foodCategory, item.summary];
+      return fields.some((f) => String(f || "").toLowerCase().includes(q));
+    });
+
+    return [...filtered].sort(compareIngredientItems);
+  }
+
   function filterCategoryItems(cat, items) {
     if (cat.type === "recipe") {
       return filterRecipeItems(items);
+    }
+    if (cat.type === "ingredients") {
+      return filterIngredientItems(items);
     }
     const q = state.searchQuery.trim().toLowerCase();
     return items.filter((item) => {
@@ -878,9 +1036,37 @@
     `;
   }
 
+  function renderIngredientCard(item) {
+    const title = getItemTitle(item);
+    const store = getIngredientStore(item);
+    const foodCategory = getIngredientFoodCategory(item);
+    const summary = (item.summary && String(item.summary).trim()) || "";
+    const links = getItemLinks(item);
+
+    return `
+      <article class="ing-card">
+        <div class="ing-card-head">
+          <div class="ing-card-main">
+            <h2 class="ing-card-title">${escapeHtml(title)}</h2>
+            <div class="ing-card-meta">
+              <span class="tag-label tag-label--sm">${escapeHtml(store)}</span>
+              <span class="ing-card-meta-sep" aria-hidden="true">·</span>
+              <span class="tag-label tag-label--sm">${escapeHtml(foodCategory)}</span>
+            </div>
+          </div>
+          ${links.length > 0 ? `<div class="ing-card-actions">${renderAffiliateButtons(links, true)}</div>` : ""}
+        </div>
+        ${summary ? `<p class="ing-card-summary">${escapeHtml(summary)}</p>` : ""}
+      </article>
+    `;
+  }
+
   function renderCategoryItemCard(cat, item) {
     if (cat.type === "recipe") {
       return renderRecipeListCard(cat, item);
+    }
+    if (cat.type === "ingredients") {
+      return renderIngredientCard(item);
     }
 
     const href = getItemUrlHash(cat, item);
@@ -1038,6 +1224,70 @@
     `;
   }
 
+  function buildIngredientFilterControlsHtml(allItems, filteredCount) {
+    const stores = getRegisteredIngredientStores(allItems);
+    const categories = getRegisteredIngredientCategories(allItems);
+    const isAllSelected =
+      state.selectedIngredientStores.size === 0 && state.selectedIngredientCategories.size === 0;
+    const hasFilter = hasActiveIngredientFilters();
+
+    const storeChipsHtml = [
+      `<button type="button" class="chip ${isAllSelected ? "is-active" : ""}" data-ing-clear-all aria-pressed="${isAllSelected ? "true" : "false"}">すべて</button>`,
+      ...stores.map((store) => {
+        const isActive = state.selectedIngredientStores.has(store);
+        return `<button type="button" class="chip ${isActive ? "is-active" : ""}" data-ing-store="${escapeHtml(store)}" aria-pressed="${isActive ? "true" : "false"}">${escapeHtml(store)}</button>`;
+      })
+    ].join("");
+
+    const categoryChipsHtml = categories
+      .map((catName) => {
+        const isActive = state.selectedIngredientCategories.has(catName);
+        return `<button type="button" class="chip chip--sm ${isActive ? "is-active" : ""}" data-ing-category="${escapeHtml(catName)}" aria-pressed="${isActive ? "true" : "false"}">${escapeHtml(catName)}</button>`;
+      })
+      .join("");
+
+    return `
+      <section class="filter-controls" aria-label="検索と絞り込み">
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="cat-search-input"
+            class="search-input"
+            placeholder="食材名・スーパー・カテゴリー・メモで絞り込む"
+            value="${escapeHtml(state.searchQuery)}"
+            autocomplete="off"
+            aria-label="キーワード検索"
+          >
+          <button type="button" id="cat-search-clear" class="search-clear" aria-label="検索をクリア" ${state.searchQuery ? "" : "hidden"}>×</button>
+        </div>
+
+        <div class="ing-filter-tiers">
+          <div class="ing-filter-group">
+            <div class="ing-filter-label">スーパー</div>
+            <div id="ing-store-bar" class="subtag-bar">${storeChipsHtml}</div>
+          </div>
+          ${
+            categories.length > 0
+              ? `
+                <div class="ing-filter-group">
+                  <div class="ing-filter-label">カテゴリー</div>
+                  <div id="ing-category-bar" class="subtag-bar">${categoryChipsHtml}</div>
+                </div>
+              `
+              : ""
+          }
+        </div>
+
+        <div class="filter-status-row">
+          <div class="filter-status-left">
+            <span id="filter-count-text" class="filter-count-text">全${allItems.length}件中 ${filteredCount}件</span>
+          </div>
+          <button type="button" id="filter-reset-btn" class="btn-minimal btn-minimal--sm" ${hasFilter ? "" : "hidden"}>条件をクリア</button>
+        </div>
+      </section>
+    `;
+  }
+
   function getGearCategoryName(item) {
     return item && item.category && String(item.category).trim()
       ? String(item.category).trim()
@@ -1113,7 +1363,7 @@
           <span class="page-count">${allItems.length}件</span>
         </div>
         ${cat.ja ? `<p class="page-subtitle">${escapeHtml(cat.ja)}</p>` : ""}
-        ${cat.concept ? `<div class="category-concept">${escapeHtml(cat.concept)}</div>` : ""}
+        ${renderCategoryConcept(cat.concept)}
       </header>
 
       <section aria-labelledby="gear-cat-heading">
@@ -1206,16 +1456,19 @@
     }
 
     const filtered = filterCategoryItems(cat, allItems);
-    const listClass = cat.type === "recipe" ? "recipe-list" : "item-list";
+    const listClass =
+      cat.type === "recipe" ? "recipe-list" : cat.type === "ingredients" ? "ing-list" : "item-list";
 
     const cardsHtml =
       filtered.length > 0
         ? `<div class="${listClass}">${filtered.map((item) => renderCategoryItemCard(cat, item)).join("")}</div>`
-        : `<div class="empty-state">該当する項目がありません。条件を変更してお試しください。</div>`;
+        : `<div class="empty-state">${cat.type === "ingredients" ? "該当する食材がありません。条件を変更してお試しください。" : "該当する項目がありません。条件を変更してお試しください。"}</div>`;
 
     let filterControlsHtml = "";
     if (cat.type === "recipe") {
       filterControlsHtml = buildRecipeFilterControlsHtml(allItems.length, filtered.length);
+    } else if (cat.type === "ingredients") {
+      filterControlsHtml = buildIngredientFilterControlsHtml(allItems, filtered.length);
     } else {
       const subTags = getSubTagsForCategory(cat, allItems);
       if (!subTags.includes(state.activeSubTag)) {
@@ -1252,7 +1505,9 @@
     const countLabel =
       cat.type === "recipe"
         ? `${allItems.length}品中 ${filtered.length}件`
-        : `${filtered.length} / ${allItems.length}件`;
+        : cat.type === "ingredients"
+          ? `全${allItems.length}件中 ${filtered.length}件`
+          : `${filtered.length} / ${allItems.length}件`;
 
     els.appMain.innerHTML = `
       <div class="page-topbar">
@@ -1265,7 +1520,7 @@
           <span class="page-count">${escapeHtml(countLabel)}</span>
         </div>
         ${cat.ja ? `<p class="page-subtitle">${escapeHtml(cat.ja)}</p>` : ""}
-        ${cat.concept ? `<div class="category-concept">${escapeHtml(cat.concept)}</div>` : ""}
+        ${renderCategoryConcept(cat.concept)}
       </header>
 
       ${filterControlsHtml}
@@ -1346,6 +1601,45 @@
           filtered.length > 0
             ? `<div class="recipe-list">${filtered.map((item) => renderCategoryItemCard(cat, item)).join("")}</div>`
             : `<div class="empty-state">該当するレシピがありません。条件を変更してお試しください。</div>`;
+      }
+      return;
+    }
+
+    if (cat.type === "ingredients") {
+      const countLabel = `全${allItems.length}件中 ${filtered.length}件`;
+      if (countEl) countEl.textContent = countLabel;
+
+      const filterCountEl = document.getElementById("filter-count-text");
+      if (filterCountEl) filterCountEl.textContent = countLabel;
+
+      const resetBtn = document.getElementById("filter-reset-btn");
+      if (resetBtn) resetBtn.hidden = !hasActiveIngredientFilters();
+
+      const isAllSelected =
+        state.selectedIngredientStores.size === 0 && state.selectedIngredientCategories.size === 0;
+      const allBtn = document.querySelector("[data-ing-clear-all]");
+      if (allBtn) {
+        allBtn.classList.toggle("is-active", isAllSelected);
+        allBtn.setAttribute("aria-pressed", isAllSelected ? "true" : "false");
+      }
+
+      document.querySelectorAll("[data-ing-store]").forEach((btn) => {
+        const active = state.selectedIngredientStores.has(btn.getAttribute("data-ing-store"));
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      document.querySelectorAll("[data-ing-category]").forEach((btn) => {
+        const active = state.selectedIngredientCategories.has(btn.getAttribute("data-ing-category"));
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      if (resultsEl) {
+        resultsEl.innerHTML =
+          filtered.length > 0
+            ? `<div class="ing-list">${filtered.map((item) => renderCategoryItemCard(cat, item)).join("")}</div>`
+            : `<div class="empty-state">該当する食材がありません。条件を変更してお試しください。</div>`;
       }
       return;
     }
@@ -2114,6 +2408,8 @@
     state.activeSubTag = "すべて";
     state.selectedTier1.clear();
     state.selectedTier2.clear();
+    state.selectedIngredientStores.clear();
+    state.selectedIngredientCategories.clear();
   }
 
   function bindEvents() {
@@ -2246,6 +2542,51 @@
               state.selectedTier2.delete(tag);
             } else {
               state.selectedTier2.add(tag);
+            }
+            const route = parseRoute();
+            if (route.view === "category") {
+              updateCategoryResultsInPlace(route.id, route.subCategory);
+            }
+          }
+          return;
+        }
+
+        const ingClearAllChip = event.target.closest("[data-ing-clear-all]");
+        if (ingClearAllChip) {
+          state.selectedIngredientStores.clear();
+          state.selectedIngredientCategories.clear();
+          const route = parseRoute();
+          if (route.view === "category") {
+            updateCategoryResultsInPlace(route.id, route.subCategory);
+          }
+          return;
+        }
+
+        const ingStoreChip = event.target.closest("[data-ing-store]");
+        if (ingStoreChip) {
+          const store = ingStoreChip.getAttribute("data-ing-store");
+          if (store) {
+            if (state.selectedIngredientStores.has(store)) {
+              state.selectedIngredientStores.delete(store);
+            } else {
+              state.selectedIngredientStores.add(store);
+            }
+            const route = parseRoute();
+            if (route.view === "category") {
+              updateCategoryResultsInPlace(route.id, route.subCategory);
+            }
+          }
+          return;
+        }
+
+        const ingCategoryChip = event.target.closest("[data-ing-category]");
+        if (ingCategoryChip) {
+          const catName = ingCategoryChip.getAttribute("data-ing-category");
+          if (catName) {
+            if (state.selectedIngredientCategories.has(catName)) {
+              state.selectedIngredientCategories.delete(catName);
+            } else {
+              state.selectedIngredientCategories.add(catName);
             }
             const route = parseRoute();
             if (route.view === "category") {

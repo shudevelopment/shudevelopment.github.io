@@ -1,30 +1,170 @@
 [
   {
-    "id": "shop-aeon",
-    "title": "イオン",
-    "category": "スーパー使い分け（株主優待クロス 3%OFF）",
-    "summary": "ビッグには置いていないスパイスや加工食品、お肉などを中心に購入しています。",
+    "id": "ing-01",
+    "title": "スパイス類（ホールクミン・ターメリック等）",
+    "store": "イオン",
+    "foodCategory": "調味料・スパイス",
+    "summary": "ビッグには置いていない本格スパイスを株主優待3%OFFで購入。",
     "affiliateLinks": []
   },
   {
-    "id": "shop-big",
-    "title": "ザ・ビッグ",
-    "category": "スーパー使い分け（優待3%OFF＋水曜5%OFF）",
-    "summary": "水曜日にほぼ毎週発行される5%OFFクーポンを活用し、カレー粉・パスタ・冷凍食品・お菓子・卵などの日常食材を購入しています。",
+    "id": "ing-02",
+    "title": "加工食品",
+    "store": "イオン",
+    "foodCategory": "加工食品",
+    "summary": "ビッグにない定番外の加工食品を中心に購入。",
     "affiliateLinks": []
   },
   {
-    "id": "shop-lamu",
-    "title": "ラ・ムー",
-    "category": "スーパー使い分け（高コスパ定番）",
-    "summary": "お肉（豚肉・鶏肉）・納豆・ウインナー・食パン・お菓子・即席麺など、毎日使う高コスパ定番品を購入しています。",
+    "id": "ing-03",
+    "title": "お肉（ステーキ肉など）",
+    "store": "イオン",
+    "foodCategory": "肉・加工肉",
+    "summary": "特別なお肉やビッグにない部位を株主優待3%OFFで購入。",
     "affiliateLinks": []
   },
   {
-    "id": "shop-local",
-    "title": "地産地消のスーパー",
-    "category": "スーパー使い分け（旬の地元食材）",
-    "summary": "旬の野菜や新鮮な地元食材を中心に、季節感のある食材を購入しています。",
+    "id": "ing-04",
+    "title": "ベストプライス 純粋はちみつ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・スパイス",
+    "summary": "ハニートーストの定番。水曜5%OFF＋優待3%OFFでお得に常備。",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-05",
+    "title": "カレー粉",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・スパイス",
+    "summary": "水曜5%OFFクーポンを活用して購入。",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-06",
+    "title": "ハイミー",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・スパイス",
+    "summary": "我が家のレシピで旨みの決め手にしている定番うま味調味料。",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-07",
+    "title": "ベストプライス パスタ（1.7mm・9分茹で）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "パン・麺・穀物",
+    "summary": "ワンパンパスタ各種で愛用しているコスパ抜群のパスタ。",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-08",
+    "title": "ベストプライス プレーンヨーグルト",
+    "store": "ザ・ビッグ",
+    "foodCategory": "乳製品・卵",
+    "summary": "朝のフルーツヨーグルトトーストに毎日使用。",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-09",
+    "title": "ベストプライス ミックスチーズ（モッツァレラ60%・ゴーダ39%）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "乳製品・卵",
+    "summary": "パスタやラピュタパン・ピザトーストでたっぷり使う定番チーズ。",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-10",
+    "title": "卵",
+    "store": "ザ・ビッグ",
+    "foodCategory": "乳製品・卵",
+    "summary": "水曜5%OFFクーポンでまとめ買いする日常定番。",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-11",
+    "title": "ベストプライス 麻婆春雨",
+    "store": "ザ・ビッグ",
+    "foodCategory": "加工食品",
+    "summary": "野菜をたっぷり足してメインおかずにアレンジ。",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-12",
+    "title": "ベストプライス チルド肉餃子",
+    "store": "ザ・ビッグ",
+    "foodCategory": "加工食品",
+    "summary": "ごま油でカリッと揚げ焼きにする定番の一品。",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-13",
+    "title": "冷凍食品",
+    "store": "ザ・ビッグ",
+    "foodCategory": "冷凍食品",
+    "summary": "時短ごはん用に水曜5%OFFクーポンを活用して常備。",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-14",
+    "title": "お菓子",
+    "store": "ザ・ビッグ",
+    "foodCategory": "お菓子",
+    "summary": "水曜5%OFFクーポンで日常のおやつを購入。",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-15",
+    "title": "豚肉・鶏肉",
+    "store": "ラ・ムー",
+    "foodCategory": "肉・加工肉",
+    "summary": "圧倒的なコスパで毎日のメイン料理に大活躍。",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-16",
+    "title": "ウインナー",
+    "store": "ラ・ムー",
+    "foodCategory": "肉・加工肉",
+    "summary": "オムライス・ナポリタン・ピザトーストなど幅広く使用。",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-17",
+    "title": "食パン（6枚切り）",
+    "store": "ラ・ムー",
+    "foodCategory": "パン・麺・穀物",
+    "summary": "朝のトーストレシピ全般で愛用している高コスパ食パン。",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-18",
+    "title": "即席麺",
+    "store": "ラ・ムー",
+    "foodCategory": "パン・麺・穀物",
+    "summary": "ランチ用にコスパ良く常備。",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-19",
+    "title": "納豆",
+    "store": "ラ・ムー",
+    "foodCategory": "納豆・豆腐・大豆",
+    "summary": "毎日の定番としてまとめ買い。",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-20",
+    "title": "お菓子",
+    "store": "ラ・ムー",
+    "foodCategory": "お菓子",
+    "summary": "コスパの良いおやつを購入。",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-21",
+    "title": "旬の野菜・地元食材",
+    "store": "地産地消のスーパー",
+    "foodCategory": "野菜・果物",
+    "summary": "春菊・小松菜・水菜・ナス・季節の果物など新鮮な地元食材を購入。",
     "affiliateLinks": []
   }
 ]
