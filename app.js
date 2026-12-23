@@ -1058,10 +1058,13 @@
   function renderRecipeListCard(cat, item) {
     const href = getItemUrlHash(cat, item);
     const title = getItemTitle(item);
-    const time = getRecipeTime(item);
-    const vlogDateLabel = item.vlogDate ? `Vlog ${item.vlogDate}` : "";
-    const postDateLabel = item.date ? `投稿 ${item.date}` : "";
-    const metaParts = [vlogDateLabel, postDateLabel, item.servings, time].filter(Boolean);
+    const cleanVlogDate =
+      item.vlogDate && !/^https?:\/\//i.test(String(item.vlogDate).trim())
+        ? String(item.vlogDate).trim()
+        : "";
+    const postDateLabel = item.date ? `投稿日：${item.date}` : "";
+    const vlogDateLabel = cleanVlogDate ? `Vlog撮影日：${cleanVlogDate}` : "";
+    const metaParts = [postDateLabel, vlogDateLabel].filter(Boolean);
     const displayTags = [
       ...(Array.isArray(item.tier1) ? item.tier1 : []),
       ...(Array.isArray(item.tier2) ? item.tier2 : [])
@@ -2038,13 +2041,15 @@
         ${recipe.subtitle ? `<p class="detail-subtitle">${escapeHtml(recipe.subtitle)}</p>` : ""}
 
         ${
-          time || recipe.servings || recipe.date || recipe.vlogDate
+          recipe.date || (recipe.vlogDate && !/^https?:\/\//i.test(String(recipe.vlogDate).trim()))
             ? `
               <div class="detail-meta-strip">
-                ${recipe.vlogDate ? `<span>Vlog(撮影日)：${escapeHtml(recipe.vlogDate)}</span>` : ""}
                 ${recipe.date ? `<span>投稿日：${escapeHtml(recipe.date)}</span>` : ""}
-                ${recipe.servings ? `<span>分量：${escapeHtml(recipe.servings)}</span>` : ""}
-                ${time ? `<span>所要時間：${escapeHtml(time)}</span>` : ""}
+                ${
+                  recipe.vlogDate && !/^https?:\/\//i.test(String(recipe.vlogDate).trim())
+                    ? `<span>Vlog撮影日：${escapeHtml(recipe.vlogDate)}</span>`
+                    : ""
+                }
               </div>
             `
             : ""
