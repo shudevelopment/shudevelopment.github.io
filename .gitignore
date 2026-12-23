@@ -2,3 +2,4 @@
 *.xlsx
 Thumbs.db
 sync_from_sheets.py
+gas/
