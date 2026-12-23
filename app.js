@@ -49,6 +49,7 @@
     selectedIngredientCategories: new Set(),
     tier2Open: false,
     recipeSortOrder: "desc",
+    haulSortOrder: "desc",
     linksCategory: "all",
     linksRecipeTag: "すべて",
     linksSortOrder: "desc",
@@ -231,9 +232,16 @@
 
   function getItemUrlHash(cat, item) {
     if (cat.type === "recipe") return `#/recipe/${encodeURIComponent(item.id)}`;
+    if (cat.type === "haul") return `#/haul/${encodeURIComponent(item.id)}`;
     if (cat.type === "gear") return `#/gear/${encodeURIComponent(item.id)}`;
     if (cat.type === "app") return `#/app/${encodeURIComponent(item.id)}`;
     return `#/item/${encodeURIComponent(cat.id)}/${encodeURIComponent(item.id)}`;
+  }
+
+  function formatYen(amount) {
+    const num = Number(amount);
+    if (!Number.isFinite(num)) return "";
+    return `¥${num.toLocaleString("ja-JP")}`;
   }
 
   function getItemCategoryTags(item, cat) {
@@ -407,6 +415,12 @@
     if (parts[0] === "recipes") {
       return { view: "category", id: "recipes", subCategory: null };
     }
+    if (parts[0] === "hauls") {
+      return { view: "category", id: "hauls", subCategory: null };
+    }
+    if (parts[0] === "haul" && parts[1]) {
+      return { view: "recipeOrGearOrApp", type: "haul", id: safeDecodeURIComponent(parts[1]) };
+    }
     if (parts[0] === "gear") {
       if (parts[1]) {
         return { view: "recipeOrGearOrApp", type: "gear", id: safeDecodeURIComponent(parts[1]) };
@@ -474,7 +488,7 @@
           const list = Array.isArray(data) ? data : [];
           return [
             cat.id,
-            cat.type === "recipe"
+            cat.type === "recipe" || cat.type === "haul"
               ? [...list].sort(compareItemsByDateDesc)
               : cat.type === "ingredients"
                 ? [...list].sort(compareIngredientItems)
@@ -718,10 +732,17 @@
       if (cat.type !== "recipe" && cat.type !== "gear") {
         const items = getItems(cat.id);
         if (items[0]) {
+          const first = items[0];
+          const meta =
+            cat.type === "haul"
+              ? [first.date, first.store, typeof first.totalPrice === "number" ? formatYen(first.totalPrice) : ""]
+                  .filter(Boolean)
+                  .join(" · ")
+              : first.date || first.status || "";
           picks.push({
             cat,
-            item: items[0],
-            meta: items[0].date || items[0].status || ""
+            item: first,
+            meta
           });
         }
       }
@@ -976,12 +997,41 @@
     return [...filtered].sort(compareIngredientItems);
   }
 
+  function filterHaulItems(items) {
+    const q = state.searchQuery.trim().toLowerCase();
+    const filtered = (items || []).filter((item) => {
+      if (!q) return true;
+      const sectionText = (Array.isArray(item.sections) ? item.sections : [])
+        .map((sec) => {
+          const productsText = (Array.isArray(sec.items) ? sec.items : [])
+            .map((p) => `${p.brand || ""} ${p.name || ""} ${p.memo || ""}`)
+            .join(" ");
+          return `${sec.heading || ""} ${sec.note || ""} ${productsText}`;
+        })
+        .join(" ");
+      const fields = [
+        item.title,
+        item.subtitle,
+        item.store,
+        item.intro,
+        item.summaryNote,
+        Array.isArray(item.tags) ? item.tags.join(" ") : "",
+        sectionText
+      ];
+      return fields.some((f) => String(f || "").toLowerCase().includes(q));
+    });
+    return [...filtered].sort((a, b) => compareItemsByDate(a, b, state.haulSortOrder));
+  }
+
   function filterCategoryItems(cat, items) {
     if (cat.type === "recipe") {
       return filterRecipeItems(items);
     }
     if (cat.type === "ingredients") {
       return filterIngredientItems(items);
+    }
+    if (cat.type === "haul") {
+      return filterHaulItems(items);
     }
     const q = state.searchQuery.trim().toLowerCase();
     return items.filter((item) => {
@@ -1061,12 +1111,91 @@
     `;
   }
 
+  function getHaulPreviewItems(haul, limit = 4) {
+    const items = [];
+    (Array.isArray(haul?.sections) ? haul.sections : []).forEach((sec) => {
+      (Array.isArray(sec?.items) ? sec.items : []).forEach((p) => {
+        const src = resolveImageSrc(p?.image, "ingredients");
+        if (src && items.length < limit) {
+          items.push({ src, alt: p.name || "" });
+        }
+      });
+    });
+    return items;
+  }
+
+  function getHaulCounts(haul) {
+    const sectionItems = (Array.isArray(haul?.sections) ? haul.sections : []).flatMap((sec) =>
+      Array.isArray(sec?.items) ? sec.items : []
+    );
+    const uniqueCount = Number.isFinite(Number(haul?.uniqueCount))
+      ? Number(haul.uniqueCount)
+      : sectionItems.length;
+    const itemCount = Number.isFinite(Number(haul?.itemCount))
+      ? Number(haul.itemCount)
+      : uniqueCount;
+    return { uniqueCount, itemCount };
+  }
+
+  function formatHaulCountLabel(haul) {
+    const { uniqueCount, itemCount } = getHaulCounts(haul);
+    if (itemCount !== uniqueCount) {
+      return `${uniqueCount}品目（${itemCount}点）`;
+    }
+    return `${uniqueCount}品目`;
+  }
+
+  function renderHaulListCard(cat, item) {
+    const href = getItemUrlHash(cat, item);
+    const title = getItemTitle(item);
+    const dateLabel = (item.date && String(item.date).trim()) || "—";
+    const previewItems = getHaulPreviewItems(item, 4);
+    const countText = formatHaulCountLabel(item);
+    const totalText = typeof item.totalPrice === "number" ? `合計 ${formatYen(item.totalPrice)}` : "";
+    const metaParts = [item.store, countText, totalText].filter(Boolean);
+
+    return `
+      <article class="haul-list-card">
+        <a href="${escapeHtml(href)}" class="haul-list-link">
+          <div class="haul-date-plate" aria-hidden="true">
+            <span class="haul-date-kicker">SHOPPING</span>
+            <span class="haul-date-value">${escapeHtml(dateLabel)}</span>
+          </div>
+          <div class="haul-list-body">
+            <h2 class="haul-list-title">${escapeHtml(title)}</h2>
+            ${item.subtitle ? `<p class="haul-list-subtitle">${escapeHtml(item.subtitle)}</p>` : ""}
+            ${
+              metaParts.length > 0
+                ? `<div class="haul-list-meta">${metaParts.map((m) => `<span>${escapeHtml(m)}</span>`).join("")}</div>`
+                : ""
+            }
+            ${
+              previewItems.length > 0
+                ? `<div class="haul-preview-strip" aria-label="購入商品のプレビュー">${previewItems
+                    .map(
+                      (p) =>
+                        `<span class="haul-preview-thumb"><img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.alt)}" loading="lazy" onerror="this.parentElement.style.display='none';"></span>`
+                    )
+                    .join("")}</div>`
+                : ""
+            }
+            ${renderTagsRow(item.tags, true)}
+          </div>
+          <span class="haul-list-arrow" aria-hidden="true">→</span>
+        </a>
+      </article>
+    `;
+  }
+
   function renderCategoryItemCard(cat, item) {
     if (cat.type === "recipe") {
       return renderRecipeListCard(cat, item);
     }
     if (cat.type === "ingredients") {
       return renderIngredientCard(item);
+    }
+    if (cat.type === "haul") {
+      return renderHaulListCard(cat, item);
     }
 
     const href = getItemUrlHash(cat, item);
@@ -1288,6 +1417,47 @@
     `;
   }
 
+  function buildHaulFilterControlsHtml(allCount, filteredCount) {
+    const hasFilter = state.searchQuery.trim().length > 0;
+    return `
+      <section class="filter-controls" aria-label="検索と並び替え">
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="cat-search-input"
+            class="search-input"
+            placeholder="店舗・商品名・キーワードで絞り込む"
+            value="${escapeHtml(state.searchQuery)}"
+            autocomplete="off"
+            aria-label="キーワード検索"
+          >
+          <button type="button" id="cat-search-clear" class="search-clear" aria-label="検索をクリア" ${state.searchQuery ? "" : "hidden"}>×</button>
+        </div>
+
+        <div class="filter-status-row">
+          <div class="filter-status-left">
+            <span id="filter-count-text" class="filter-count-text">全${allCount}件中 ${filteredCount}件</span>
+            <div class="sort-toggle" role="group" aria-label="購入日付の並び順">
+              <button
+                type="button"
+                class="sort-btn ${state.haulSortOrder === "desc" ? "is-active" : ""}"
+                data-haul-sort="desc"
+                aria-pressed="${state.haulSortOrder === "desc" ? "true" : "false"}"
+              >新しい順</button>
+              <button
+                type="button"
+                class="sort-btn ${state.haulSortOrder === "asc" ? "is-active" : ""}"
+                data-haul-sort="asc"
+                aria-pressed="${state.haulSortOrder === "asc" ? "true" : "false"}"
+              >古い順</button>
+            </div>
+          </div>
+          <button type="button" id="filter-reset-btn" class="btn-minimal btn-minimal--sm" ${hasFilter ? "" : "hidden"}>条件をクリア</button>
+        </div>
+      </section>
+    `;
+  }
+
   function getGearCategoryName(item) {
     return item && item.category && String(item.category).trim()
       ? String(item.category).trim()
@@ -1457,18 +1627,32 @@
 
     const filtered = filterCategoryItems(cat, allItems);
     const listClass =
-      cat.type === "recipe" ? "recipe-list" : cat.type === "ingredients" ? "ing-list" : "item-list";
+      cat.type === "recipe"
+        ? "recipe-list"
+        : cat.type === "ingredients"
+          ? "ing-list"
+          : cat.type === "haul"
+            ? "haul-list"
+            : "item-list";
 
     const cardsHtml =
       filtered.length > 0
         ? `<div class="${listClass}">${filtered.map((item) => renderCategoryItemCard(cat, item)).join("")}</div>`
-        : `<div class="empty-state">${cat.type === "ingredients" ? "該当する食材がありません。条件を変更してお試しください。" : "該当する項目がありません。条件を変更してお試しください。"}</div>`;
+        : `<div class="empty-state">${
+            cat.type === "ingredients"
+              ? "該当する食材がありません。条件を変更してお試しください。"
+              : cat.type === "haul"
+                ? "該当する購入品記事がありません。条件を変更してお試しください。"
+                : "該当する項目がありません。条件を変更してお試しください。"
+          }</div>`;
 
     let filterControlsHtml = "";
     if (cat.type === "recipe") {
       filterControlsHtml = buildRecipeFilterControlsHtml(allItems.length, filtered.length);
     } else if (cat.type === "ingredients") {
       filterControlsHtml = buildIngredientFilterControlsHtml(allItems, filtered.length);
+    } else if (cat.type === "haul") {
+      filterControlsHtml = buildHaulFilterControlsHtml(allItems.length, filtered.length);
     } else {
       const subTags = getSubTagsForCategory(cat, allItems);
       if (!subTags.includes(state.activeSubTag)) {
@@ -1505,7 +1689,7 @@
     const countLabel =
       cat.type === "recipe"
         ? `${allItems.length}品中 ${filtered.length}件`
-        : cat.type === "ingredients"
+        : cat.type === "ingredients" || cat.type === "haul"
           ? `全${allItems.length}件中 ${filtered.length}件`
           : `${filtered.length} / ${allItems.length}件`;
 
@@ -1640,6 +1824,31 @@
           filtered.length > 0
             ? `<div class="ing-list">${filtered.map((item) => renderCategoryItemCard(cat, item)).join("")}</div>`
             : `<div class="empty-state">該当する食材がありません。条件を変更してお試しください。</div>`;
+      }
+      return;
+    }
+
+    if (cat.type === "haul") {
+      const countLabel = `全${allItems.length}件中 ${filtered.length}件`;
+      if (countEl) countEl.textContent = countLabel;
+
+      const filterCountEl = document.getElementById("filter-count-text");
+      if (filterCountEl) filterCountEl.textContent = countLabel;
+
+      const resetBtn = document.getElementById("filter-reset-btn");
+      if (resetBtn) resetBtn.hidden = state.searchQuery.trim().length === 0;
+
+      document.querySelectorAll("[data-haul-sort]").forEach((btn) => {
+        const active = btn.getAttribute("data-haul-sort") === state.haulSortOrder;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      if (resultsEl) {
+        resultsEl.innerHTML =
+          filtered.length > 0
+            ? `<div class="haul-list">${filtered.map((item) => renderCategoryItemCard(cat, item)).join("")}</div>`
+            : `<div class="empty-state">該当する購入品記事がありません。条件を変更してお試しください。</div>`;
       }
       return;
     }
@@ -2088,9 +2297,137 @@
     `;
   }
 
+  function renderHaulItemCard(p) {
+    const imgSrc = resolveImageSrc(p.image, "ingredients");
+    const linkUrl = p.link ? safeUrl(p.link) : "#";
+    const hasLink = Boolean(p.link && linkUrl !== "#");
+    const linkLabel = (p.linkLabel && String(p.linkLabel).trim()) || "商品を見る";
+    const priceText = typeof p.price === "number" ? formatYen(p.price) : "";
+    const qtyParts = [p.quantity, p.unitPriceNote ? `（${p.unitPriceNote}）` : ""].filter(Boolean).join(" ");
+
+    return `
+      <article class="haul-item-card ${imgSrc ? "has-thumb" : "is-text-only"}">
+        ${
+          imgSrc
+            ? `<div class="haul-item-thumb"><img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.name || "")}" loading="lazy" onerror="const card=this.closest('.haul-item-card');this.parentElement.remove();if(card){card.classList.remove('has-thumb');card.classList.add('is-text-only');}"></div>`
+            : ""
+        }
+        <div class="haul-item-body">
+          ${p.brand ? `<div class="haul-item-brand">${escapeHtml(p.brand)}</div>` : ""}
+          <div class="haul-item-head">
+            <h3 class="haul-item-name">${escapeHtml(p.name || "")}</h3>
+            ${priceText ? `<span class="haul-item-price">${escapeHtml(priceText)}</span>` : ""}
+          </div>
+          ${qtyParts ? `<div class="haul-item-qty">${escapeHtml(qtyParts)}</div>` : ""}
+          ${p.memo ? `<p class="haul-item-memo">${escapeHtml(p.memo)}</p>` : ""}
+          ${
+            hasLink
+              ? `<div class="haul-item-actions"><a href="${escapeHtml(linkUrl)}" target="_blank" rel="noopener noreferrer" class="btn-minimal btn-minimal--sm"><span>${escapeHtml(linkLabel)}</span><span aria-hidden="true">↗</span></a></div>`
+              : ""
+          }
+        </div>
+      </article>
+    `;
+  }
+
+  function renderHaulDetail(cat, haul) {
+    const shareUrl = buildFullUrl(getItemUrlHash(cat, haul));
+    const backHref = `#/category/${encodeURIComponent(cat.id)}`;
+    const backLabel = cat.ja || cat.label;
+    const countText = formatHaulCountLabel(haul);
+
+    const summaryStats = [
+      typeof haul.subtotal === "number" ? { label: "小計（税抜）", value: formatYen(haul.subtotal) } : null,
+      typeof haul.tax === "number" ? { label: "消費税", value: formatYen(haul.tax) } : null,
+      haul.store ? { label: "購入店舗", value: haul.store } : null
+    ].filter(Boolean);
+
+    const sectionsHtml = (Array.isArray(haul.sections) ? haul.sections : [])
+      .map((sec) => {
+        const itemsHtml = (Array.isArray(sec.items) ? sec.items : []).map(renderHaulItemCard).join("");
+        return `
+          <section class="detail-section">
+            <h2 class="detail-subheading">${escapeHtml(sec.heading || "")}</h2>
+            ${sec.note ? `<p class="haul-section-note">${escapeHtml(sec.note)}</p>` : ""}
+            <div class="haul-items-list">${itemsHtml}</div>
+          </section>
+        `;
+      })
+      .join("");
+
+    els.appMain.innerHTML = `
+      <div class="page-topbar">
+        <a href="${escapeHtml(backHref)}" class="text-link-arrow"><span aria-hidden="true">←</span> ${escapeHtml(backLabel)}</a>
+        <button type="button" class="btn-minimal btn-minimal--sm" data-copy-url="${escapeHtml(shareUrl)}">URLをコピー</button>
+      </div>
+
+      <article class="detail-article">
+        <div class="detail-kicker">
+          <span class="selvedge-dot" aria-hidden="true"></span>
+          <span>${escapeHtml(cat.label)}</span>
+          ${haul.date ? `<span class="haul-detail-date">${escapeHtml(haul.date)}</span>` : ""}
+          ${haul.store ? `<span class="tag-label tag-label--sm">${escapeHtml(haul.store)}</span>` : ""}
+        </div>
+
+        <h1 class="detail-title">${escapeHtml(haul.title || "")}</h1>
+        ${haul.subtitle ? `<p class="detail-subtitle">${escapeHtml(haul.subtitle)}</p>` : ""}
+        ${renderTagsRow(haul.tags, true)}
+
+        <section class="haul-receipt-card" aria-label="お会計サマリー">
+          <div class="haul-receipt-top">
+            <div>
+              <div class="haul-receipt-label">お会計合計（税込）</div>
+              <div class="haul-receipt-total">${escapeHtml(typeof haul.totalPrice === "number" ? formatYen(haul.totalPrice) : "—")}</div>
+            </div>
+            <div class="haul-receipt-count">
+              <div class="haul-receipt-label">購入点数</div>
+              <div class="haul-receipt-count-val">${escapeHtml(countText)}</div>
+            </div>
+          </div>
+          ${
+            summaryStats.length > 0
+              ? `<div class="haul-receipt-grid">${summaryStats
+                  .map(
+                    (s) => `
+                      <div class="haul-receipt-stat">
+                        <span class="haul-receipt-stat-label">${escapeHtml(s.label)}</span>
+                        <span class="haul-receipt-stat-val">${escapeHtml(s.value)}</span>
+                      </div>
+                    `
+                  )
+                  .join("")}</div>`
+              : ""
+          }
+          ${
+            haul.discountText
+              ? `<div class="haul-receipt-discount"><span class="haul-receipt-discount-kicker">割引・特典</span><span>${escapeHtml(haul.discountText)}</span></div>`
+              : ""
+          }
+        </section>
+
+        ${haul.intro ? `<p class="detail-summary haul-intro">${escapeHtml(haul.intro)}</p>` : ""}
+
+        ${sectionsHtml}
+
+        ${
+          haul.summaryNote
+            ? `
+              <section class="detail-section" aria-labelledby="haul-summary-heading">
+                <h2 id="haul-summary-heading" class="detail-subheading">まとめ</h2>
+                <div class="tips-box">${escapeHtml(haul.summaryNote)}</div>
+              </section>
+            `
+            : ""
+        }
+      </article>
+    `;
+  }
+
   function renderDetailByCategoryAndItem(cat, item) {
     if (cat.type === "recipe") {
       renderRecipeDetail(cat, item);
+    } else if (cat.type === "haul") {
+      renderHaulDetail(cat, item);
     } else if (cat.type === "gear") {
       renderGearDetail(cat, item);
     } else if (cat.type === "app") {
@@ -2420,6 +2757,7 @@
         resetAllFilters();
         state.tier2Open = false;
         state.recipeSortOrder = "desc";
+        state.haulSortOrder = "desc";
         state.linksCategory = "all";
         state.linksRecipeTag = "すべて";
         state.linksSortOrder = "desc";
@@ -2601,6 +2939,19 @@
           const order = recipeSortBtn.getAttribute("data-recipe-sort");
           if (order === "asc" || order === "desc") {
             state.recipeSortOrder = order;
+            const route = parseRoute();
+            if (route.view === "category") {
+              updateCategoryResultsInPlace(route.id, route.subCategory);
+            }
+          }
+          return;
+        }
+
+        const haulSortBtn = event.target.closest("[data-haul-sort]");
+        if (haulSortBtn) {
+          const order = haulSortBtn.getAttribute("data-haul-sort");
+          if (order === "asc" || order === "desc") {
+            state.haulSortOrder = order;
             const route = parseRoute();
             if (route.view === "category") {
               updateCategoryResultsInPlace(route.id, route.subCategory);
