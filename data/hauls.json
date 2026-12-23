@@ -3,172 +3,183 @@
     "id": "haul-20261223-xmas",
     "date": "2026/12/23",
     "title": "クリスマスパーティー用に購入した食材まとめ",
-    "subtitle": "イオンで揃えた、手作りケーキ・ピザ・チキン・乾杯ドリンクの全11品（合計 ¥5,079）",
-    "store": "イオン",
-    "totalPrice": 5079,
-    "subtotal": 4743,
-    "discountText": "iAEONアプリクーポン -¥40（さらに株主優待3%キャッシュバック対象）",
-    "tax": 376,
-    "itemCount": 12,
-    "uniqueCount": 11,
+    "subtitle": "作るのを簡単にしてお家で手軽に楽しむ、イオン＆ザ・ビッグの買い出し全12品（合計 ¥6,367）",
+    "store": "イオン / ザ・ビッグ",
+    "totalPrice": 6367,
+    "discountText": "内訳：イオン ¥5,079（iAEONアプリクーポン -¥40・株主優待3%キャッシュバック対象）／ ザ・ビッグ ¥1,288（いちごさん 税込¥644 × 2パック）",
+    "itemCount": 14,
+    "uniqueCount": 12,
     "tags": [
       "イオン",
+      "ザ・ビッグ",
       "クリスマス",
       "パーティー食材"
     ],
-    "intro": "古民家暮らしのクリスマスパーティーに向けて、イオンで食材を買い出ししました。\nスポンジと純生クリーム・マスカルポーネで手作りケーキを用意しつつ、石窯工房EXのピザや純輝鶏の骨付きもも、カニ甲羅グラタンなど、手間をかけすぎずにしっかり楽しめるバランスで選んでいます。",
+    "intro": "今回のクリスマスパーティーは、作るのを簡単にして、お家でも手軽に楽しめるのをコンセプトに食材を考えてみました。\nあまり作る時間も取れないので、無理なく準備できてしっかり美味しいラインナップにしています。",
     "sections": [
       {
-        "heading": "手作りケーキ＆デザート用",
-        "note": "市販のスポンジ台に純生クリームとマスカルポーネを合わせて、手軽に本格的な味わいに。",
+        "heading": "カプレーゼ＆ピザ・メインディッシュ",
+        "note": "ミニトマトとモッツァレラチーズ、バジルソースで手軽にカプレーゼを作ります。ピザは石窯工房EXを2種類購入しました。初めて買いましたが、ピザの耳まで本格的な石窯で焼いたような感じで、とてもふっくらして焦げ目がついて美味しそうでした。マルゲリータには、カプレーゼで余ったジェノベーゼソースを追いがけして食べる予定です。骨付きもも肉は照り焼きにします。",
         "items": [
-          {
-            "id": "ing-04",
-            "brand": "トップバリュ ベストプライス",
-            "name": "スポンジケーキ台 プレーン 4号",
-            "quantity": "2個（1個 税込¥365）",
-            "price": 730,
-            "unitPriceNote": "税抜¥338 × 2個",
-            "image": "./assets/ingredients/ing-04.jpg",
-            "memo": "クリスマスケーキの土台に2個購入。価格を抑えつつデコレーションを楽しめます。",
-            "link": "https://shop.aeon.com/netsuper/01050000052540/010500000525404549414700343.html",
-            "linkLabel": "イオンネットスーパーで見る"
-          },
-          {
-            "id": "ing-05",
-            "brand": "タカナシ乳業",
-            "name": "特選北海道純生クリーム35（200ml）",
-            "quantity": "1個",
-            "price": 386,
-            "unitPriceNote": "税抜¥358",
-            "image": "./assets/ingredients/ing-05.jpg",
-            "memo": "軽やかでコクのある乳脂肪分35%。ケーキのホイップにぴったりです。",
-            "link": "https://aeonfoodstyle.netsuper.aeon.com/0000808980/products/1502659712?type=NORMAL&skuId=1403705313",
-            "linkLabel": "イオンネットスーパーで見る"
-          },
-          {
-            "id": "ing-06",
-            "brand": "雪印メグミルク",
-            "name": "雪印北海道100 マスカルポーネ 100g",
-            "quantity": "1個",
-            "price": 386,
-            "unitPriceNote": "税抜¥358",
-            "image": "./assets/ingredients/ing-06.jpg",
-            "memo": "生クリームと合わせたりティラミス風アレンジにも使える定番チーズ。",
-            "link": "https://ec.aeon-hokkaido.jp/rakutaku/item/detail.aspx?tcd=6348&no=49838718",
-            "linkLabel": "イオンネットスーパーで見る"
-          }
-        ]
-      },
-      {
-        "heading": "メインディッシュ＆ピザ・サイド",
-        "note": "焼くだけ・温めるだけで食卓が一気に華やぐメインと、彩りを添えるチーズ＆トマト。",
-        "items": [
-          {
-            "id": "ing-11",
-            "brand": "トップバリュ グリーンアイナチュラル",
-            "name": "純輝鶏 骨付きもも",
-            "quantity": "1パック",
-            "price": 1077,
-            "unitPriceNote": "税抜¥998",
-            "image": "./assets/ingredients/ing-11.jpg",
-            "memo": "クリスマスディナーの主役。しっかり旨みのある純輝鶏の骨付きもも肉です。",
-            "link": "https://ec.aeon-hokkaido.jp/rakutaku/item/detail.aspx?tcd=6348&no=0446571000300",
-            "linkLabel": "イオンネットスーパーで見る"
-          },
-          {
-            "id": "ing-08",
-            "brand": "日本ハム",
-            "name": "石窯工房EX トリュフ薫る5種のフォルマッジ 1枚",
-            "quantity": "1枚",
-            "price": 429,
-            "unitPriceNote": "税抜¥398",
-            "image": "./assets/ingredients/ing-08.jpg",
-            "memo": "トリュフの香りと濃厚なチーズ感がパーティーに合う1枚。",
-            "link": "https://shop.aeon.com/netsuper/01050000052540/010500000525404902115709396.html",
-            "linkLabel": "イオンネットスーパーで見る"
-          },
-          {
-            "id": "ing-09",
-            "brand": "日本ハム",
-            "name": "石窯工房EX マルゲリータピザ 1枚",
-            "quantity": "1枚",
-            "price": 429,
-            "unitPriceNote": "税抜¥398",
-            "image": "./assets/ingredients/ing-09.jpg",
-            "memo": "定番のマルゲリータ。モッツァレラやジェノベーゼソースを追い足ししても美味しいです。",
-            "link": "https://shop.aeon.com/netsuper/01050000052540/010500000525404902115709389.html",
-            "linkLabel": "イオンネットスーパーで見る"
-          },
-          {
-            "id": "ing-10",
-            "brand": "イオン（冷凍・惣菜）",
-            "name": "カニ甲羅グラタン（加熱用）",
-            "quantity": "1個",
-            "price": 432,
-            "unitPriceNote": "税抜¥400",
-            "image": "",
-            "memo": "オーブンで焼き上げるだけで食卓が華やぐ一品。",
-            "link": "",
-            "linkLabel": ""
-          },
           {
             "id": "ing-02",
-            "brand": "トップバリュ",
+            "maker": "トップバリュ",
             "name": "ひとくちモッツァレラチーズ（フレッシュ）",
             "quantity": "1個",
             "price": 321,
-            "unitPriceNote": "税抜¥298",
+            "unitPriceNote": "イオン購入・税抜¥298",
             "image": "./assets/ingredients/ing-02.jpg",
-            "memo": "ミニトマトと合わせてカプレーゼに。ひとくちサイズで盛り付けも簡単です。",
+            "memo": "ミニトマトとジェノベーゼソースを合わせてカプレーゼにします。",
             "link": "https://www.topvalu.net/items/detail/4549414285505/",
             "linkLabel": "トップバリュで見る"
           },
           {
             "id": "ing-03",
-            "brand": "イオン（生鮮）",
+            "maker": "イオン（生鮮）",
             "name": "ミニトマト",
             "quantity": "1パック",
             "price": 321,
-            "unitPriceNote": "税抜¥298",
+            "unitPriceNote": "イオン購入・税抜¥298",
             "image": "",
-            "memo": "カプレーゼやプレートの彩りに。",
+            "memo": "モッツァレラチーズとバジルソースに合わせてカプレーゼに。",
             "link": "",
             "linkLabel": ""
           },
           {
             "id": "ing-07",
-            "brand": "ダミーゴ（D'Amico）",
+            "maker": "ダミーゴ（D'Amico）",
             "name": "ジェノベーゼソース 130g",
             "quantity": "1瓶",
             "price": 386,
-            "unitPriceNote": "税抜¥358",
+            "unitPriceNote": "イオン購入・税抜¥358",
             "image": "./assets/ingredients/ing-07.jpg",
-            "memo": "カプレーゼやチキン・ピザのアクセントに大活躍するイタリア産バジルソース。",
+            "memo": "カプレーゼに使い、余った分はマルゲリータピザに追いがけして食べる予定です。",
             "link": "https://shop.aeon.com/netsuper/01050000052540/010500000525408005695004755.html",
             "linkLabel": "イオンネットスーパーで見る"
+          },
+          {
+            "id": "ing-08",
+            "maker": "日本ハム",
+            "name": "石窯工房EX トリュフ薫る5種のフォルマッジ 1枚",
+            "quantity": "1枚",
+            "price": 429,
+            "unitPriceNote": "イオン購入・税抜¥398",
+            "image": "./assets/ingredients/ing-08.jpg",
+            "memo": "初めて購入。耳まで本格的な石窯で焼いたようにふっくらとして焦げ目が美味しそうでした。",
+            "link": "https://shop.aeon.com/netsuper/01050000052540/010500000525404902115709396.html",
+            "linkLabel": "イオンネットスーパーで見る"
+          },
+          {
+            "id": "ing-09",
+            "maker": "日本ハム",
+            "name": "石窯工房EX マルゲリータピザ 1枚",
+            "quantity": "1枚",
+            "price": 429,
+            "unitPriceNote": "イオン購入・税抜¥398",
+            "image": "./assets/ingredients/ing-09.jpg",
+            "memo": "こちらも初めて購入。カプレーゼで余ったジェノベーゼソースを追いがけして楽しむ予定です。",
+            "link": "https://shop.aeon.com/netsuper/01050000052540/010500000525404902115709389.html",
+            "linkLabel": "イオンネットスーパーで見る"
+          },
+          {
+            "id": "ing-11",
+            "maker": "トップバリュ グリーンアイナチュラル",
+            "name": "純輝鶏 骨付きもも",
+            "quantity": "1パック",
+            "price": 1077,
+            "unitPriceNote": "イオン購入・税抜¥998",
+            "image": "./assets/ingredients/ing-11.jpg",
+            "memo": "骨付きもも肉は照り焼きに仕上げます。",
+            "link": "https://ec.aeon-hokkaido.jp/rakutaku/item/detail.aspx?tcd=6348&no=0446571000300",
+            "linkLabel": "イオンネットスーパーで見る"
+          },
+          {
+            "id": "ing-10",
+            "maker": "イオン（冷凍・惣菜）",
+            "name": "カニ甲羅グラタン（加熱用）",
+            "quantity": "1個",
+            "price": 432,
+            "unitPriceNote": "イオン購入・税抜¥400",
+            "image": "",
+            "memo": "温めるだけで手軽に食卓が華やぐ一品です。",
+            "link": "",
+            "linkLabel": ""
+          }
+        ]
+      },
+      {
+        "heading": "食後の手作りクリスマスケーキ",
+        "note": "食後にケーキを食べます。スポンジケーキを3段にして、間にいちごを挟み、トッピングにもいちごをふんだんにのせて食べる予定です。クリームは生クリーム2に対してマスカルポーネを1加え、クリームが苦手な妻でも美味しく食べられるように、すっきりとした味わいのクリームで仕上げます。",
+        "items": [
+          {
+            "id": "ing-04",
+            "maker": "トップバリュ ベストプライス",
+            "name": "スポンジケーキ台 プレーン 4号",
+            "quantity": "2個（1個 税込¥365）",
+            "price": 730,
+            "unitPriceNote": "イオン購入・税抜¥338 × 2個",
+            "image": "./assets/ingredients/ing-04.jpg",
+            "memo": "スポンジケーキを3段にして、間にいちごをたっぷり挟んで仕上げます。",
+            "link": "https://shop.aeon.com/netsuper/01050000052540/010500000525404549414700343.html",
+            "linkLabel": "イオンネットスーパーで見る"
+          },
+          {
+            "id": "ing-05",
+            "maker": "タカナシ乳業",
+            "name": "特選北海道純生クリーム35（200ml）",
+            "quantity": "1個",
+            "price": 386,
+            "unitPriceNote": "イオン購入・税抜¥358",
+            "image": "./assets/ingredients/ing-05.jpg",
+            "memo": "生クリーム2に対してマスカルポーネ1を加えて、すっきりとした味わいに仕上げます。",
+            "link": "https://aeonfoodstyle.netsuper.aeon.com/0000808980/products/1502659712?type=NORMAL&skuId=1403705313",
+            "linkLabel": "イオンネットスーパーで見る"
+          },
+          {
+            "id": "ing-06",
+            "maker": "雪印メグミルク",
+            "name": "雪印北海道100 マスカルポーネ 100g",
+            "quantity": "1個",
+            "price": 386,
+            "unitPriceNote": "イオン購入・税抜¥358",
+            "image": "./assets/ingredients/ing-06.jpg",
+            "memo": "クリームが苦手な妻のために、生クリームへ加えてさっぱり軽やかなクリームにします。",
+            "link": "https://ec.aeon-hokkaido.jp/rakutaku/item/detail.aspx?tcd=6348&no=49838718",
+            "linkLabel": "イオンネットスーパーで見る"
+          },
+          {
+            "id": "ing-12",
+            "maker": "ザ・ビッグ（生鮮）",
+            "name": "いちご（品種：いちごさん）",
+            "quantity": "2パック（1パック 税込¥644）",
+            "price": 1288,
+            "unitPriceNote": "ザ・ビッグ購入・税込¥644 × 2パック",
+            "image": "",
+            "memo": "ザ・ビッグで2パック購入。3段スポンジの間にも、トッピングにもふんだんにのせて食べます。",
+            "link": "",
+            "linkLabel": ""
           }
         ]
       },
       {
         "heading": "乾杯ドリンク",
-        "note": "家族みんなで楽しめるノンアルコールの定番シャンメリー。",
+        "note": "料理やケーキと一緒に、定番のシャンメリーで乾杯します。",
         "items": [
           {
             "id": "ing-01",
-            "brand": "ハタ鉱泉",
+            "maker": "ハタ鉱泉",
             "name": "シャンメリー ホワイト 360ml",
             "quantity": "1本",
             "price": 213,
-            "unitPriceNote": "税抜¥198",
+            "unitPriceNote": "イオン購入・税抜¥198",
             "image": "./assets/ingredients/ing-01.jpg",
-            "memo": "クリスマスパーティーの乾杯に欠かせない1本。",
+            "memo": "シャンメリーと一緒にクリスマスパーティーをいただきます。",
             "link": "https://greenbeans.com/products/14902494100200/details",
             "linkLabel": "Green Beans（イオン）で見る"
           }
         ]
       }
     ],
-    "summaryNote": "今回は計11品目（12点）で税込 ¥5,079 でした。イオンの株主優待（3%キャッシュバック）とiAEONアプリクーポン（40円引き）も併用して、クリスマスでも無理なく楽しめる内容にまとまりました。"
+    "summaryNote": "イオンで11品目（12点・税込 ¥5,079／iAEONアプリクーポン -¥40 ＆ 株主優待3%キャッシュバック対象）、ザ・ビッグでいちごさん2パック（税込 ¥1,288）を購入し、合計12品目（14点）で税込 ¥6,367 でした。調理の手間を抑えつつ、お家でゆっくり楽しめるクリスマスパーティーの買い出しになりました。"
   }
 ]
