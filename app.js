@@ -1113,6 +1113,7 @@
           <span class="page-count">${allItems.length}件</span>
         </div>
         ${cat.ja ? `<p class="page-subtitle">${escapeHtml(cat.ja)}</p>` : ""}
+        ${cat.concept ? `<div class="category-concept">${escapeHtml(cat.concept)}</div>` : ""}
       </header>
 
       <section aria-labelledby="gear-cat-heading">
@@ -1264,6 +1265,7 @@
           <span class="page-count">${escapeHtml(countLabel)}</span>
         </div>
         ${cat.ja ? `<p class="page-subtitle">${escapeHtml(cat.ja)}</p>` : ""}
+        ${cat.concept ? `<div class="category-concept">${escapeHtml(cat.concept)}</div>` : ""}
       </header>
 
       ${filterControlsHtml}

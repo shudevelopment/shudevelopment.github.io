@@ -878,6 +878,20 @@ button {
   color: var(--text-sub);
 }
 
+.category-concept {
+  margin: 18px 0 0;
+  padding: 16px 18px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--selvedge);
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.95;
+  white-space: pre-line;
+  color: var(--text);
+}
+
 /* Filter Bar */
 
 .filter-controls {
