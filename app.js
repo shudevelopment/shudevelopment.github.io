@@ -851,8 +851,9 @@
     const href = getItemUrlHash(cat, item);
     const title = getItemTitle(item);
     const time = getRecipeTime(item);
-    const hasPhoto = Boolean(resolveImageSrc(item.image, "recipes"));
-    const metaParts = [hasPhoto ? item.date : "", item.servings, time].filter(Boolean);
+    const vlogDateLabel = item.vlogDate ? `Vlog ${item.vlogDate}` : "";
+    const postDateLabel = item.date ? `投稿 ${item.date}` : "";
+    const metaParts = [vlogDateLabel, postDateLabel, item.servings, time].filter(Boolean);
     const displayTags = [
       ...(Array.isArray(item.tier1) ? item.tier1 : []),
       ...(Array.isArray(item.tier2) ? item.tier2 : [])
@@ -1532,12 +1533,13 @@
         ${recipe.subtitle ? `<p class="detail-subtitle">${escapeHtml(recipe.subtitle)}</p>` : ""}
 
         ${
-          time || recipe.servings || recipe.date
+          time || recipe.servings || recipe.date || recipe.vlogDate
             ? `
               <div class="detail-meta-strip">
-                ${time ? `<span>所要時間：${escapeHtml(time)}</span>` : ""}
+                ${recipe.vlogDate ? `<span>Vlog(撮影日)：${escapeHtml(recipe.vlogDate)}</span>` : ""}
+                ${recipe.date ? `<span>投稿日：${escapeHtml(recipe.date)}</span>` : ""}
                 ${recipe.servings ? `<span>分量：${escapeHtml(recipe.servings)}</span>` : ""}
-                ${recipe.date ? `<span>${escapeHtml(recipe.date)}</span>` : ""}
+                ${time ? `<span>所要時間：${escapeHtml(time)}</span>` : ""}
               </div>
             `
             : ""
