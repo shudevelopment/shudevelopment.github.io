@@ -2245,10 +2245,10 @@ button {
 
 .haul-section-note {
   margin: -8px 0 18px;
-  font-size: 13px;
-  font-weight: 300;
-  line-height: 1.85;
-  color: var(--text-sub);
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.9;
+  color: var(--text);
 }
 
 .haul-items-list {
@@ -2344,7 +2344,7 @@ button {
 .haul-item-memo {
   margin: 8px 0 0;
   font-size: 13px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.85;
   color: var(--text);
 }
