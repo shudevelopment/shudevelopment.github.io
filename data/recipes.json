@@ -1,5 +1,227 @@
 [
   {
+    "id": "recipe-31",
+    "title": "卵黄からめて極上トロナス豚丼",
+    "image": "",
+    "date": "2026/12/3",
+    "vlogDate": "2026/11/30",
+    "instagramUrl": "https://www.instagram.com/reel/DgfArfQIsAp/",
+    "servings": "1〜2人分",
+    "time": "",
+    "summary": "パスタ・ご飯もの・トースト / 丼もの / 時短",
+    "tier1": [
+      "昼食",
+      "夕食",
+      "主食"
+    ],
+    "tier2": [
+      "丼もの",
+      "豚肉",
+      "なす"
+    ],
+    "usedGearIds": [],
+    "ingredients": [
+      {
+        "group": "材料",
+        "name": "ナス",
+        "amount": "2本",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料",
+        "name": "豚肉",
+        "amount": "適量",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料",
+        "name": "ごま油",
+        "amount": "大さじ2",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料",
+        "name": "塩コショウ",
+        "amount": "適量",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料",
+        "name": "水",
+        "amount": "150ml",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料",
+        "name": "ご飯・卵黄・刻みネギ",
+        "amount": "適量",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "調味料",
+        "name": "醤油・みりん",
+        "amount": "各大さじ2",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "調味料",
+        "name": "砂糖",
+        "amount": "大さじ1",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "調味料",
+        "name": "味の素",
+        "amount": "5振り",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      }
+    ],
+    "steps": [
+      "ナスの皮に4方向から満遍なく切り込みを入れ、乱切りにする。",
+      "フライパンにナスを入れ、塩コショウを振って下味をつけつつ水分を抜く。",
+      "ごま油を加え、強火でナスがトロトロになるまで炒める。",
+      "豚肉を加えて中火で炒め、合わせた［調味料］を入れて味を馴染ませる。",
+      "味が染み込んだら水を加え、中火で軽く煮込んで火を止める。",
+      "ご飯に盛り、卵黄と刻みネギを添えて完成。",
+      "*ポイント：* ナスの皮に必ず切り込みを入れることで、皮がキシキシせずトロトロに仕上がります。"
+    ],
+    "tips": ""
+  },
+  {
+    "id": "recipe-45",
+    "title": "ナスと鶏肉の簡単ヤンニョム炒め",
+    "image": "",
+    "date": "2026/12/24",
+    "vlogDate": "2026/12/22",
+    "instagramUrl": "",
+    "servings": "",
+    "time": "",
+    "summary": "メイン料理（肉・魚）",
+    "tier1": [
+      "夕食"
+    ],
+    "tier2": [
+      "鶏肉",
+      "なす"
+    ],
+    "usedGearIds": [],
+    "ingredients": [
+      {
+        "group": "材料",
+        "name": "ナス",
+        "amount": "適量",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料",
+        "name": "鶏肉",
+        "amount": "適量",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料",
+        "name": "小麦粉",
+        "amount": "適量",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料",
+        "name": "油",
+        "amount": "大さじ2",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "ヤンニョムソース",
+        "name": "ケチャップ",
+        "amount": "大さじ2",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "ヤンニョムソース",
+        "name": "コチュジャン",
+        "amount": "小さじ1",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "ヤンニョムソース",
+        "name": "豆板醤",
+        "amount": "小さじ1",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "ヤンニョムソース",
+        "name": "醤油",
+        "amount": "大さじ1",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "ヤンニョムソース",
+        "name": "みりん",
+        "amount": "大さじ1",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "ヤンニョムソース",
+        "name": "砂糖",
+        "amount": "大さじ1",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "ヤンニョムソース",
+        "name": "にんにくチューブ",
+        "amount": "3cm",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      }
+    ],
+    "steps": [
+      "ナスの皮に細かく切り込みを入れ、食べやすい大きさに切る。",
+      "フライパンに油（大さじ2）をひき、小麦粉をまぶしながらナスを強火で炒める。炒まったら一度別の皿に取り出しておく。",
+      "鶏肉の両面に小麦粉を振り、皮目から焼く。両面こんがり焼けたらキッチンバサミで食べやすい大きさに切る。",
+      "取り出しておいたナスをフライパンに戻し、［ヤンニョムソース］の材料をすべて加えて中火で絡め合わせたら完成。"
+    ],
+    "tips": "ナスの皮に細かく切り込みを入れることで、歯切れと食感が良くなり、ソースもしっかり染み込むので必ず行ってください。"
+  },
+  {
     "id": "recipe-44",
     "title": "カプリ風サラダチーズトースト",
     "image": "./assets/recipes/recipe-44.jpg?v=1798073595",
@@ -1453,7 +1675,7 @@
   {
     "id": "recipe-22",
     "title": "残ったサラダで絶品カプリ風サラダトースト",
-    "image": "./assets/recipes/recipe-22.jpg?v=1798073775",
+    "image": "./assets/recipes/recipe-22.jpg?v=1798073828",
     "date": "2026/12/11",
     "vlogDate": "2026/12/08",
     "instagramUrl": "https://www.instagram.com/reel/Dgzdst6hqdZ/",
@@ -2237,7 +2459,7 @@
     "title": "干物のようなホッケの塩焼き",
     "image": "",
     "date": "2026/12/05",
-    "vlogDate": "2026/12/02",
+    "vlogDate": "2026/12/2",
     "instagramUrl": "https://www.instagram.com/reel/DgkHz8jhvZy/",
     "servings": "1〜2人分",
     "time": "",
@@ -2376,39 +2598,26 @@
     "tips": ""
   },
   {
-    "id": "recipe-31",
-    "title": "卵黄からめて極上トロナス豚丼",
+    "id": "recipe-08",
+    "title": "カリッと揚げ焼き餃子",
     "image": "",
-    "date": "2026/12/03",
-    "vlogDate": "2026/11/30",
-    "instagramUrl": "https://www.instagram.com/reel/DgfArfQIsAp/",
+    "date": "2026/11/5",
+    "vlogDate": "2026/11/3",
+    "instagramUrl": "https://www.instagram.com/reel/DfWjV3vhhoA/",
     "servings": "1〜2人分",
     "time": "",
-    "summary": "パスタ・ご飯もの・トースト / 丼もの / 時短",
+    "summary": "メイン料理（肉・魚） / 副菜・おつまみ",
     "tier1": [
-      "昼食",
       "夕食",
       "主食"
     ],
-    "tier2": [
-      "丼もの",
-      "豚肉",
-      "なす"
-    ],
+    "tier2": [],
     "usedGearIds": [],
     "ingredients": [
       {
         "group": "材料",
-        "name": "ナス",
-        "amount": "2本",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "材料",
-        "name": "豚肉",
-        "amount": "適量",
+        "name": "チルド肉餃子",
+        "amount": "1パック（ベストプライス チルド肉餃子）",
         "product": "",
         "link": "",
         "linkLabel": ""
@@ -2428,56 +2637,10 @@
         "product": "",
         "link": "",
         "linkLabel": ""
-      },
-      {
-        "group": "材料",
-        "name": "水",
-        "amount": "150ml",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "材料",
-        "name": "ご飯・卵黄・刻みネギ",
-        "amount": "適量",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "調味料",
-        "name": "醤油・みりん",
-        "amount": "各大さじ2",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "調味料",
-        "name": "砂糖",
-        "amount": "大さじ1",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "調味料",
-        "name": "味の素",
-        "amount": "5振り",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
       }
     ],
     "steps": [
-      "ナスの皮に4方向から満遍なく切り込みを入れ、乱切りにする。",
-      "フライパンにナスを入れ、塩コショウを振って下味をつけつつ水分を抜く。",
-      "ごま油を加え、強火でナスがトロトロになるまで炒める。",
-      "豚肉を加えて中火で炒め、合わせた［調味料］を入れて味を馴染ませる。",
-      "味が染み込んだら水を加え、中火で軽く煮込んで火を止める。",
-      "ご飯に盛り、卵黄と刻みネギを添えて完成。",
-      "*ポイント：* ナスの皮に必ず切り込みを入れることで、皮がキシキシせずトロトロに仕上がります。"
+      "フライパンにごま油（大さじ2）をひき、餃子を並べて塩コショウを振り、カリッと揚げ焼きにする。"
     ],
     "tips": ""
   },
@@ -4423,53 +4586,6 @@
       "フライパンにごま油を中火で熱し、豚肉を広げて焼く。",
       "肉の色が変わったらさつまいもを加えて炒め、焼き色がついたら［タレ］を入れて絡め合わせる。",
       "器に盛り付け、小ねぎをちらして完成。"
-    ],
-    "tips": ""
-  },
-  {
-    "id": "recipe-08",
-    "title": "カリッと揚げ焼き餃子",
-    "image": "",
-    "date": "2026/11/05",
-    "vlogDate": "2026/11/03",
-    "instagramUrl": "https://www.instagram.com/reel/DfWjV3vhhoA/",
-    "servings": "1〜2人分",
-    "time": "",
-    "summary": "メイン料理（肉・魚） / 副菜・おつまみ",
-    "tier1": [
-      "夕食",
-      "主食"
-    ],
-    "tier2": [],
-    "usedGearIds": [],
-    "ingredients": [
-      {
-        "group": "材料",
-        "name": "チルド肉餃子",
-        "amount": "1パック（ベストプライス チルド肉餃子）",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "材料",
-        "name": "ごま油",
-        "amount": "大さじ2",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "材料",
-        "name": "塩コショウ",
-        "amount": "適量",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      }
-    ],
-    "steps": [
-      "フライパンにごま油（大さじ2）をひき、餃子を並べて塩コショウを振り、カリッと揚げ焼きにする。"
     ],
     "tips": ""
   }
