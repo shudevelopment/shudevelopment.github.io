@@ -8,7 +8,7 @@
     "instagramUrl": "https://www.instagram.com/reel/DhSeKIRo-gW/",
     "servings": "1人分",
     "time": "",
-    "summary": "トースト / 朝食 / 時短",
+    "summary": "パスタ・ご飯もの・トースト / 朝食 / 時短",
     "tier1": [
       "朝食",
       "主食"
@@ -18,6 +18,86 @@
     ],
     "usedGearIds": [],
     "ingredients": [
+      {
+        "group": "材料（1人分）",
+        "name": "食パン",
+        "amount": "1枚",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料（1人分）",
+        "name": "ベビーリーフ",
+        "amount": "適量",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料（1人分）",
+        "name": "ハム",
+        "amount": "1枚",
+        "product": "※生ハムでも代用可",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料（1人分）",
+        "name": "ミックスチーズ",
+        "amount": "適量",
+        "product": "ベストプライス モッツァレラ60%・ゴーダ39%",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料（1人分）",
+        "name": "黒胡椒",
+        "amount": "適量",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "カプリ風ドレッシング",
+        "name": "レモン汁",
+        "amount": "大さじ2",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "カプリ風ドレッシング",
+        "name": "オリーブオイル",
+        "amount": "大さじ1",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "カプリ風ドレッシング",
+        "name": "砂糖",
+        "amount": "小さじ1",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "カプリ風ドレッシング",
+        "name": "塩",
+        "amount": "小さじ1/3",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "カプリ風ドレッシング",
+        "name": "（お好みで）ハイミー",
+        "amount": "3振り",
+        "product": "※酸味の角が取れてよりマイルドに",
+        "link": "",
+        "linkLabel": ""
+      },
       {
         "group": "材料（1人分）",
         "name": "食パン",
