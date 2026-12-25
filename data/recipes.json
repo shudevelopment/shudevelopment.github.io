@@ -1,5 +1,84 @@
 [
   {
+    "id": "recipe-27",
+    "title": "ご飯が進む！甘辛高菜の濃厚焼きそば",
+    "image": "",
+    "date": "2026/12/4",
+    "vlogDate": "2026/12/1",
+    "instagramUrl": "https://www.instagram.com/reel/DghkVIXhswE/",
+    "servings": "1〜2人分",
+    "time": "",
+    "summary": "パスタ・ご飯もの・トースト / フライパン調理",
+    "tier1": [
+      "昼食",
+      "夕食",
+      "主食"
+    ],
+    "tier2": [
+      "麺",
+      "豚肉",
+      "もやし"
+    ],
+    "usedGearIds": [],
+    "ingredients": [
+      {
+        "group": "材料",
+        "name": "高菜",
+        "amount": "150g",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料",
+        "name": "人参",
+        "amount": "1/2本",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料",
+        "name": "もやし",
+        "amount": "1袋",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料",
+        "name": "豚こま肉",
+        "amount": "100g",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料",
+        "name": "焼きそば",
+        "amount": "3玉",
+        "product": "ソース付き",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "下味用",
+        "name": "醤油・みりん・砂糖",
+        "amount": "各大さじ1",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      }
+    ],
+    "steps": [
+      "高菜と人参を強火で炒め、［下味用］を加えてしっかり味をつける。",
+      "もやしと豚こま肉を加え、水分が飛ぶまで強火で炒める。",
+      "焼きそばの麺と付属のソースを加えて炒め合わせたら完成。",
+      "*ポイント：* 高菜と人参にしっかり下味をつけることで味がはっきりし、ご飯が進む濃厚な仕上がりになります。"
+    ],
+    "tips": ""
+  },
+  {
     "id": "recipe-31",
     "title": "卵黄からめて極上トロナス豚丼",
     "image": "",
@@ -104,6 +183,77 @@
       "*ポイント：* ナスの皮に必ず切り込みを入れることで、皮がキシキシせずトロトロに仕上がります。"
     ],
     "tips": ""
+  },
+  {
+    "id": "recipe-46",
+    "title": "クリスマスケーキ",
+    "image": "",
+    "date": "2026/12/26",
+    "vlogDate": "2026/12/24",
+    "instagramUrl": "",
+    "servings": "",
+    "time": "",
+    "summary": "スイーツ・おやつ",
+    "tier1": [
+      "スイーツ"
+    ],
+    "tier2": [
+      "いちご"
+    ],
+    "usedGearIds": [],
+    "ingredients": [
+      {
+        "group": "材料（4号・1台分）",
+        "name": "市販のスポンジケーキ",
+        "amount": "2個",
+        "product": "4号",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料（4号・1台分）",
+        "name": "いちご",
+        "amount": "2パック",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料（4号・1台分）",
+        "name": "生クリーム",
+        "amount": "200ml",
+        "product": "乳脂肪分35%",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料（4号・1台分）",
+        "name": "マスカルポーネチーズ",
+        "amount": "100g",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料（4号・1台分）",
+        "name": "グラニュー糖",
+        "amount": "12g",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      }
+    ],
+    "steps": [
+      "マスカルポーネをボウルに移し、ヘラで滑らかに伸ばす。",
+      "少量の生クリームを垂らしてマスカルポーネを伸ばし、徐々に生クリームの量を増やしながら、ダマにならないよう液状になるまで混ぜ合わせる。",
+      "残りの生クリームをすべて加え、グラニュー糖（12g）を入れてミキサーでよく混ぜる。泡立ちやすく固まりやすいため、8分立てで止めておく。",
+      "1段目のスポンジを置き、少量のクリームを塗り広げる。半分に切ったいちごを8個、とんがった部分が中心を向くように並べる。",
+      "いちごの上にクリームを伸ばして平らにし、2段目のスポンジをのせて同じ工程を繰り返す。",
+      "一番上（3段目）にのせるスポンジは、上が平らになるように包丁で切ってからのせる。",
+      "クリームを側面と上面に塗り広げる。",
+      "デコレーションする前にクリームをデコレーションしやすい硬さに調整してから、仕上げのデコレーションをして完成。"
+    ],
+    "tips": "マスカルポーネが入っていて泡立ちやすく固まりやすいため、クリームは混ぜすぎず8分立てで止めておくのがコツです。\nいちごは半分に切って先端を中心に向けて並べると、きれいに仕上がります。\nデコレーションのコツは、とにかくどんなケーキにしたいか事前に調べて真似することです。"
   },
   {
     "id": "recipe-45",
@@ -2332,7 +2482,7 @@
     "title": "濃厚なトマトの旨みの具だくさんワンパントマトパスタ（2人分・大盛り）",
     "image": "",
     "date": "2026/12/06",
-    "vlogDate": "2026/12/03",
+    "vlogDate": "2026/12/3",
     "instagramUrl": "https://www.instagram.com/reel/Dgmsp0KBq_C/",
     "servings": "2人分・大盛り",
     "time": "",
@@ -2519,30 +2669,36 @@
     "tips": ""
   },
   {
-    "id": "recipe-27",
-    "title": "ご飯が進む！甘辛高菜の濃厚焼きそば",
+    "id": "recipe-07",
+    "title": "さつまいもと豚こま肉のコチュジャン炒め",
     "image": "",
-    "date": "2026/12/04",
-    "vlogDate": "2026/12/1",
-    "instagramUrl": "https://www.instagram.com/reel/DghkVIXhswE/",
+    "date": "2026/11/5",
+    "vlogDate": "2026/11/3",
+    "instagramUrl": "https://www.instagram.com/reel/DfWjV3vhhoA/",
     "servings": "1〜2人分",
     "time": "",
-    "summary": "パスタ・ご飯もの・トースト / フライパン調理",
+    "summary": "メイン料理（肉・魚） / フライパン調理",
     "tier1": [
-      "昼食",
       "夕食",
       "主食"
     ],
     "tier2": [
-      "麺",
       "豚肉",
-      "もやし"
+      "さつまいも"
     ],
     "usedGearIds": [],
     "ingredients": [
       {
         "group": "材料",
-        "name": "高菜",
+        "name": "さつまいも",
+        "amount": "300g",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料",
+        "name": "豚こま切れ肉",
         "amount": "150g",
         "product": "",
         "link": "",
@@ -2550,50 +2706,109 @@
       },
       {
         "group": "材料",
-        "name": "人参",
-        "amount": "1/2本",
+        "name": "水",
+        "amount": "適量",
+        "product": "さらす用",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "材料",
+        "name": "ごま油",
+        "amount": "大さじ2",
         "product": "",
         "link": "",
         "linkLabel": ""
       },
       {
         "group": "材料",
-        "name": "もやし",
-        "amount": "1袋",
+        "name": "小ねぎ",
+        "amount": "適量",
+        "product": "小口切り",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "下味",
+        "name": "料理酒",
+        "amount": "大さじ2",
         "product": "",
         "link": "",
         "linkLabel": ""
       },
       {
-        "group": "材料",
-        "name": "豚こま肉",
-        "amount": "100g",
+        "group": "下味",
+        "name": "小麦粉",
+        "amount": "大さじ1",
         "product": "",
         "link": "",
         "linkLabel": ""
       },
       {
-        "group": "材料",
-        "name": "焼きそば",
-        "amount": "3玉",
-        "product": "ソース付き",
+        "group": "下味",
+        "name": "塩",
+        "amount": "4つまみ（小さじ2/3程度）",
+        "product": "",
         "link": "",
         "linkLabel": ""
       },
       {
-        "group": "下味用",
-        "name": "醤油・みりん・砂糖",
-        "amount": "各大さじ1",
+        "group": "下味",
+        "name": "黒こしょう",
+        "amount": "少々",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "タレ",
+        "name": "コチュジャン",
+        "amount": "大さじ1",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "タレ",
+        "name": "しょうゆ",
+        "amount": "大さじ1",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "タレ",
+        "name": "砂糖",
+        "amount": "大さじ1",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "タレ",
+        "name": "料理酒",
+        "amount": "大さじ1",
+        "product": "",
+        "link": "",
+        "linkLabel": ""
+      },
+      {
+        "group": "タレ",
+        "name": "味の素",
+        "amount": "10振り",
         "product": "",
         "link": "",
         "linkLabel": ""
       }
     ],
     "steps": [
-      "高菜と人参を強火で炒め、［下味用］を加えてしっかり味をつける。",
-      "もやしと豚こま肉を加え、水分が飛ぶまで強火で炒める。",
-      "焼きそばの麺と付属のソースを加えて炒め合わせたら完成。",
-      "*ポイント：* 高菜と人参にしっかり下味をつけることで味がはっきりし、ご飯が進む濃厚な仕上がりになります。"
+      "さつまいもは皮付きのまま1cm幅のいちょう切りにし、水に5分さらす。",
+      "豚こま肉は一口大に切り、［下味］を揉み込む。",
+      "水気を切ったさつまいもを耐熱ボウルに入れ、ふんわりラップをしてレンジ（500W）で約6〜8分加熱する。",
+      "別の容器で［タレ］の材料を混ぜ合わせる。",
+      "フライパンにごま油を中火で熱し、豚肉を広げて焼く。",
+      "肉の色が変わったらさつまいもを加えて炒め、焼き色がついたら［タレ］を入れて絡め合わせる。",
+      "器に盛り付け、小ねぎをちらして完成。"
     ],
     "tips": ""
   },
@@ -4442,150 +4657,6 @@
     "steps": [
       "ノンフライヤー（200℃）で、表3分→裏3分の順に揚げ直す。",
       "仕上げにもう1回、表を200℃で1分揚げてカリカリにしたら完成。"
-    ],
-    "tips": ""
-  },
-  {
-    "id": "recipe-07",
-    "title": "さつまいもと豚こま肉のコチュジャン炒め",
-    "image": "",
-    "date": "2026/11/05",
-    "vlogDate": "2026/11/03",
-    "instagramUrl": "https://www.instagram.com/reel/DfWjV3vhhoA/",
-    "servings": "1〜2人分",
-    "time": "",
-    "summary": "メイン料理（肉・魚） / フライパン調理",
-    "tier1": [
-      "夕食",
-      "主食"
-    ],
-    "tier2": [
-      "豚肉",
-      "さつまいも"
-    ],
-    "usedGearIds": [],
-    "ingredients": [
-      {
-        "group": "材料",
-        "name": "さつまいも",
-        "amount": "300g",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "材料",
-        "name": "豚こま切れ肉",
-        "amount": "150g",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "材料",
-        "name": "水",
-        "amount": "適量",
-        "product": "さらす用",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "材料",
-        "name": "ごま油",
-        "amount": "大さじ2",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "材料",
-        "name": "小ねぎ",
-        "amount": "適量",
-        "product": "小口切り",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "下味",
-        "name": "料理酒",
-        "amount": "大さじ2",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "下味",
-        "name": "小麦粉",
-        "amount": "大さじ1",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "下味",
-        "name": "塩",
-        "amount": "4つまみ（小さじ2/3程度）",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "下味",
-        "name": "黒こしょう",
-        "amount": "少々",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "タレ",
-        "name": "コチュジャン",
-        "amount": "大さじ1",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "タレ",
-        "name": "しょうゆ",
-        "amount": "大さじ1",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "タレ",
-        "name": "砂糖",
-        "amount": "大さじ1",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "タレ",
-        "name": "料理酒",
-        "amount": "大さじ1",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      },
-      {
-        "group": "タレ",
-        "name": "味の素",
-        "amount": "10振り",
-        "product": "",
-        "link": "",
-        "linkLabel": ""
-      }
-    ],
-    "steps": [
-      "さつまいもは皮付きのまま1cm幅のいちょう切りにし、水に5分さらす。",
-      "豚こま肉は一口大に切り、［下味］を揉み込む。",
-      "水気を切ったさつまいもを耐熱ボウルに入れ、ふんわりラップをしてレンジ（500W）で約6〜8分加熱する。",
-      "別の容器で［タレ］の材料を混ぜ合わせる。",
-      "フライパンにごま油を中火で熱し、豚肉を広げて焼く。",
-      "肉の色が変わったらさつまいもを加えて炒め、焼き色がついたら［タレ］を入れて絡め合わせる。",
-      "器に盛り付け、小ねぎをちらして完成。"
     ],
     "tips": ""
   }
