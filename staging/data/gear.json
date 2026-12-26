@@ -136,6 +136,142 @@
     ]
   },
   {
+    "id": "gear-insta360-selfie-stick",
+    "name": "Insta360 見えない自撮り棒",
+    "brand": "Insta360",
+    "category": "撮影機材",
+    "subCategory": "三脚",
+    "featured": false,
+    "date": "2026-12-26",
+    "image": "./assets/gear/gear-insta360-selfie-stick.jpg",
+    "review": "",
+    "links": [
+      {
+        "label": "Amazonで見る",
+        "url": "https://link.amazon/B09DjHB78"
+      }
+    ]
+  },
+  {
+    "id": "gear-leofoto-mt03",
+    "name": "Leofoto MT-03",
+    "brand": "Leofoto",
+    "category": "撮影機材",
+    "subCategory": "三脚",
+    "featured": true,
+    "date": "2026-12-26",
+    "image": "./assets/gear/gear-leofoto-mt03.jpg",
+    "review": "雲台は廃盤のMTB-19を使用しています。MTB-19はCOLBOR W60の雲台に使用しています。MT-03はミラーレスに使用しています。",
+    "links": [
+      {
+        "label": "Amazonで見る",
+        "url": "https://link.amazon/B02YWP6iI"
+      }
+    ]
+  },
+  {
+    "id": "gear-hakuba-pole-80",
+    "name": "HAKUBA 一脚延長ポール 80",
+    "brand": "HAKUBA",
+    "category": "撮影機材",
+    "subCategory": "三脚",
+    "featured": false,
+    "date": "2026-12-26",
+    "image": "./assets/gear/gear-hakuba-pole-80.jpg",
+    "review": "ミラーレス用として使用しています。",
+    "links": [
+      {
+        "label": "Amazonで見る",
+        "url": "https://link.amazon/B0fb6mP50"
+      }
+    ]
+  },
+  {
+    "id": "gear-hakuba-pole-50",
+    "name": "HAKUBA 一脚延長ポール 50",
+    "brand": "HAKUBA",
+    "category": "撮影機材",
+    "subCategory": "三脚",
+    "featured": false,
+    "date": "2026-12-26",
+    "image": "./assets/gear/gear-hakuba-pole-50.jpg",
+    "review": "",
+    "links": [
+      {
+        "label": "Amazonで見る",
+        "url": "https://link.amazon/B0eFk9xH4"
+      }
+    ]
+  },
+  {
+    "id": "gear-ulanzi-t270",
+    "name": "Ulanzi T270",
+    "brand": "Ulanzi",
+    "category": "撮影機材",
+    "subCategory": "三脚",
+    "featured": false,
+    "date": "2026-12-26",
+    "image": "./assets/gear/gear-ulanzi-t270.jpg",
+    "review": "スマホの天井アングルおよび照明に使用しています。",
+    "links": [
+      {
+        "label": "Amazonで見る",
+        "url": "https://link.amazon/B0h8nDHuE"
+      }
+    ]
+  },
+  {
+    "id": "gear-ulanzi-ma02",
+    "name": "Ulanzi MA02",
+    "brand": "Ulanzi",
+    "category": "撮影機材",
+    "subCategory": "雲台・マウント",
+    "featured": false,
+    "date": "2026-12-26",
+    "image": "./assets/gear/gear-ulanzi-ma02.jpg",
+    "review": "",
+    "links": [
+      {
+        "label": "Amazonで見る",
+        "url": "https://link.amazon/B05K7sxXh"
+      }
+    ]
+  },
+  {
+    "id": "gear-ulanzi-s63",
+    "name": "Ulanzi S-63",
+    "brand": "Ulanzi",
+    "category": "撮影機材",
+    "subCategory": "雲台・マウント",
+    "featured": false,
+    "date": "2026-12-26",
+    "image": "./assets/gear/gear-ulanzi-s63.jpg",
+    "review": "廃盤のためリンクは同等品を掲載しています。",
+    "links": [
+      {
+        "label": "Amazonで見る",
+        "url": "https://link.amazon/B0bTk897q"
+      }
+    ]
+  },
+  {
+    "id": "gear-ulanzi-u190",
+    "name": "Ulanzi U-190",
+    "brand": "Ulanzi",
+    "category": "撮影機材",
+    "subCategory": "雲台・マウント",
+    "featured": false,
+    "date": "2026-12-26",
+    "image": "./assets/gear/gear-ulanzi-u190.jpg",
+    "review": "ビデオ雲台です。MT-03に使用しています。",
+    "links": [
+      {
+        "label": "Amazonで見る",
+        "url": "https://link.amazon/B0hwcmwtV"
+      }
+    ]
+  },
+  {
     "id": "gear-daily-vlog-studio",
     "name": "Daily Vlog Studio（自作アプリ）",
     "brand": "自作アプリ",
