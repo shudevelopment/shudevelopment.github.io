@@ -1,0 +1,3082 @@
+(function () {
+  "use strict";
+
+  const DEFAULT_CATEGORIES = [
+    { id: "recipes", label: "Recipe", ja: "レシピ", visible: true, dataFile: "./data/recipes.json", type: "recipe" },
+    { id: "gear", label: "Gear", ja: "使用している道具", visible: true, dataFile: "./data/gear.json", type: "gear" }
+  ];
+
+  const DEFAULT_BIO = "日々の自炊レシピと、暮らしで使用している道具。";
+  const DEFAULT_BIO_DETAIL = [
+    "試行錯誤して辿り着いたこだわりの自炊レシピ。",
+    "安価でも長く使える高品質な料理道具。",
+    "日々試して入れ替えている撮影機材をまとめています。"
+  ].join("\n");
+  const DEFAULT_PR_NOTICE =
+    "※当サイトはアフィリエイト広告（Amazon・楽天等）を含みます。@shu_dailyvlog を応援していただける方は、こちらからご購入いただけるとコンテンツ制作の励みになります。";
+
+  const INGREDIENT_STORE_ORDER = [
+    "イオン",
+    "ザ・ビッグ",
+    "ラ・ムー",
+    "地産地消のスーパー",
+    "その他"
+  ];
+
+  const INGREDIENT_CATEGORY_ORDER = [
+    "調味料・スパイス",
+    "肉・加工肉",
+    "乳製品・卵",
+    "パン・麺・穀物",
+    "加工食品",
+    "納豆・豆腐・大豆",
+    "冷凍食品",
+    "お菓子",
+    "野菜・果物",
+    "その他"
+  ];
+
+  const state = {
+    site: null,
+    categories: [],
+    categoryData: {},
+    filters: { tier1: [], tier2Groups: [] },
+    searchQuery: "",
+    activeSubTag: "すべて",
+    selectedTier1: new Set(),
+    selectedTier2: new Set(),
+    selectedIngredientStores: new Set(),
+    selectedIngredientCategories: new Set(),
+    tier2Open: false,
+    recipeSortOrder: "desc",
+    haulSortOrder: "desc",
+    linksCategory: "all",
+    linksRecipeTag: "すべて",
+    linksSortOrder: "desc",
+    preserveFiltersOnce: false,
+    toastTimer: null,
+    drawerOpen: false
+  };
+
+  const els = {
+    menuToggle: document.getElementById("menu-toggle"),
+    topbarTitle: document.getElementById("topbar-title"),
+    drawerBackdrop: document.getElementById("drawer-backdrop"),
+    navDrawer: document.getElementById("nav-drawer"),
+    drawerClose: document.getElementById("drawer-close"),
+    drawerNav: document.getElementById("drawer-nav"),
+    appMain: document.getElementById("app-main"),
+    footerInstagramLink: document.getElementById("footer-instagram-link"),
+    prNotice: document.getElementById("pr-notice"),
+    siteCopyright: document.getElementById("site-copyright"),
+    toast: document.getElementById("toast")
+  };
+
+  /* ---------- Utilities ---------- */
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeDecodeURIComponent(value) {
+    try {
+      return decodeURIComponent(value);
+    } catch (_) {
+      return String(value ?? "");
+    }
+  }
+
+  function safeUrl(url) {
+    if (!url || typeof url !== "string") return "#";
+    const trimmed = url.trim();
+    if (
+      trimmed.startsWith("https://") ||
+      trimmed.startsWith("http://") ||
+      trimmed.startsWith("./") ||
+      trimmed.startsWith("/") ||
+      trimmed.startsWith("#")
+    ) {
+      return trimmed;
+    }
+    return "#";
+  }
+
+  function resolveImageSrc(img, folder) {
+    if (!img || typeof img !== "string") return "";
+    const trimmed = img.trim();
+    if (!trimmed) return "";
+    if (/^(https?:\/\/|\.\/|\/)/i.test(trimmed)) {
+      return trimmed;
+    }
+    if (/^[a-zA-Z]+:/i.test(trimmed)) {
+      return "";
+    }
+    const cleanFile = trimmed.replace(/^\/+/, "");
+    return folder ? `./assets/${folder}/${cleanFile}` : `./assets/${cleanFile}`;
+  }
+
+  function getBaseUrl() {
+    if (window.location.origin && window.location.origin !== "null") {
+      return window.location.origin + window.location.pathname;
+    }
+    return window.location.href.split("#")[0];
+  }
+
+  function buildFullUrl(hashPath) {
+    return getBaseUrl() + hashPath;
+  }
+
+  function showToast(message) {
+    if (!els.toast) return;
+    els.toast.textContent = message;
+    els.toast.hidden = false;
+    requestAnimationFrame(() => {
+      els.toast.classList.add("is-visible");
+    });
+    if (state.toastTimer) {
+      clearTimeout(state.toastTimer);
+    }
+    state.toastTimer = setTimeout(() => {
+      els.toast.classList.remove("is-visible");
+      setTimeout(() => {
+        els.toast.hidden = true;
+      }, 220);
+    }, 2000);
+  }
+
+  async function copyToClipboard(text, successMessage = "コピーしました") {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        showToast(successMessage);
+        return;
+      }
+    } catch (_) {
+      // Fallback for in-app browsers / non-HTTPS context
+    }
+
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.top = "-9999px";
+    textarea.style.left = "-9999px";
+    document.body.appendChild(textarea);
+    textarea.select();
+    textarea.setSelectionRange(0, textarea.value.length);
+    try {
+      document.execCommand("copy");
+      showToast(successMessage);
+    } catch (_) {
+      showToast("コピーできませんでした");
+    } finally {
+      document.body.removeChild(textarea);
+    }
+  }
+
+  /* ---------- Category & Item Helpers ---------- */
+
+  function isCategoryVisible(cat) {
+    return Boolean(cat && cat.visible !== false);
+  }
+
+  function getVisibleCategories() {
+    return state.categories.filter(isCategoryVisible);
+  }
+
+  function getCategoryById(id) {
+    return state.categories.find((c) => c.id === id) || null;
+  }
+
+  function getCategoriesByType(type, includeHidden = false) {
+    const source = includeHidden ? state.categories : getVisibleCategories();
+    return source.filter((c) => c.type === type);
+  }
+
+  function getItems(catId) {
+    return Array.isArray(state.categoryData[catId]) ? state.categoryData[catId] : [];
+  }
+
+  function getAllItemsByType(type, includeHidden = false) {
+    return getCategoriesByType(type, includeHidden).flatMap((cat) =>
+      getItems(cat.id).map((item) => ({ cat, item }))
+    );
+  }
+
+  function getItemTitle(item) {
+    return item.title || item.name || "Untitled";
+  }
+
+  function getItemSubtitle(item) {
+    return item.subtitle || item.summary || item.review || "";
+  }
+
+  function getRecipeTime(item) {
+    return item.timeText || item.time || "";
+  }
+
+  function getItemLinks(item) {
+    if (Array.isArray(item.links) && item.links.length > 0) {
+      return item.links;
+    }
+    if (Array.isArray(item.affiliateLinks) && item.affiliateLinks.length > 0) {
+      return item.affiliateLinks;
+    }
+    return [];
+  }
+
+  function getItemUrlHash(cat, item) {
+    if (cat.type === "recipe") return `#/recipe/${encodeURIComponent(item.id)}`;
+    if (cat.type === "haul") return `#/haul/${encodeURIComponent(item.id)}`;
+    if (cat.type === "gear") return `#/gear/${encodeURIComponent(item.id)}`;
+    if (cat.type === "app") return `#/app/${encodeURIComponent(item.id)}`;
+    return `#/item/${encodeURIComponent(cat.id)}/${encodeURIComponent(item.id)}`;
+  }
+
+  function formatYen(amount) {
+    const num = Number(amount);
+    if (!Number.isFinite(num)) return "";
+    return `¥${num.toLocaleString("ja-JP")}`;
+  }
+
+  function getItemCategoryTags(item, cat) {
+    if (cat.type === "recipe") {
+      const merged = [
+        ...(Array.isArray(item.tier1) ? item.tier1 : []),
+        ...(Array.isArray(item.tier2) ? item.tier2 : []),
+        ...(Array.isArray(item.categoryTags) ? item.categoryTags : [])
+      ];
+      return Array.from(new Set(merged.filter(Boolean)));
+    }
+    if (Array.isArray(item.categoryTags) && item.categoryTags.length > 0) {
+      return item.categoryTags;
+    }
+    if (cat.type === "gear" && item.category) {
+      return [item.category];
+    }
+    if (Array.isArray(item.tags) && item.tags.length > 0) {
+      return item.tags;
+    }
+    return [];
+  }
+
+  function parseDateValue(dateStr) {
+    if (!dateStr || typeof dateStr !== "string") return -Infinity;
+    const trimmed = dateStr.trim();
+    if (!trimmed) return -Infinity;
+    const match = trimmed.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+    if (match) {
+      return Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+    }
+    const parsed = Date.parse(trimmed);
+    return Number.isNaN(parsed) ? -Infinity : parsed;
+  }
+
+  function compareItemsByDate(a, b, order = "desc") {
+    const timeA = parseDateValue(a?.date);
+    const timeB = parseDateValue(b?.date);
+    if (timeA === timeB) return 0;
+    if (timeA === -Infinity) return 1;
+    if (timeB === -Infinity) return -1;
+    return order === "asc" ? timeA - timeB : timeB - timeA;
+  }
+
+  function compareItemsByDateDesc(a, b) {
+    return compareItemsByDate(a, b, "desc");
+  }
+
+  function isTier1Tag(tag) {
+    return Array.isArray(state.filters?.tier1) && state.filters.tier1.includes(tag);
+  }
+
+  /* ---------- Drawer ---------- */
+
+  function openDrawer() {
+    if (state.drawerOpen) return;
+    state.drawerOpen = true;
+    if (els.drawerBackdrop) {
+      els.drawerBackdrop.hidden = false;
+      requestAnimationFrame(() => {
+        els.drawerBackdrop.classList.add("is-open");
+      });
+    }
+    if (els.navDrawer) {
+      els.navDrawer.classList.add("is-open");
+      els.navDrawer.setAttribute("aria-hidden", "false");
+    }
+    if (els.menuToggle) {
+      els.menuToggle.setAttribute("aria-expanded", "true");
+    }
+    document.body.classList.add("drawer-open");
+    if (els.drawerClose) {
+      els.drawerClose.focus();
+    }
+  }
+
+  function closeDrawer() {
+    if (!state.drawerOpen) return;
+    state.drawerOpen = false;
+    if (els.drawerBackdrop) {
+      els.drawerBackdrop.classList.remove("is-open");
+      setTimeout(() => {
+        if (!state.drawerOpen && els.drawerBackdrop) {
+          els.drawerBackdrop.hidden = true;
+        }
+      }, 220);
+    }
+    if (els.navDrawer) {
+      els.navDrawer.classList.remove("is-open");
+      els.navDrawer.setAttribute("aria-hidden", "true");
+    }
+    if (els.menuToggle) {
+      els.menuToggle.setAttribute("aria-expanded", "false");
+      els.menuToggle.focus();
+    }
+    document.body.classList.remove("drawer-open");
+  }
+
+  function renderDrawerNav(activeRoute) {
+    if (!els.drawerNav) return;
+
+    const isHome = activeRoute && activeRoute.view === "home";
+    const activeCatId =
+      activeRoute && activeRoute.view === "category"
+        ? activeRoute.id
+        : activeRoute && activeRoute.catId
+          ? activeRoute.catId
+          : null;
+
+    const categoryLinksHtml = getVisibleCategories()
+      .map((cat) => {
+        const isCurrent = activeCatId === cat.id ? "is-active" : "";
+        return `
+          <a href="#/category/${encodeURIComponent(cat.id)}" class="drawer-link ${isCurrent}" data-drawer-close>
+            <span class="drawer-link-left">
+              <span class="selvedge-dot" aria-hidden="true"></span>
+              <span class="drawer-link-en">${escapeHtml(cat.label)}</span>
+              <span class="drawer-link-ja">${escapeHtml(cat.ja || "")}</span>
+            </span>
+            <span class="drawer-link-arrow" aria-hidden="true">→</span>
+          </a>
+        `;
+      })
+      .join("");
+
+    const instagramUrl = safeUrl(state.site?.instagramUrl || "https://www.instagram.com/shu_dailyvlog/");
+    const handle = state.site?.handle || "@shu_dailyvlog";
+
+    els.drawerNav.innerHTML = `
+      <a href="#/" class="drawer-link ${isHome ? "is-active" : ""}" data-drawer-close>
+        <span class="drawer-link-left">
+          <span class="drawer-link-en">Home</span>
+        </span>
+        <span class="drawer-link-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <hr class="drawer-sep">
+
+      <p class="drawer-section-label">Categories</p>
+      ${categoryLinksHtml}
+
+      <hr class="drawer-sep">
+
+      <a href="${escapeHtml(instagramUrl)}" target="_blank" rel="noopener noreferrer" class="drawer-link" data-drawer-close>
+        <span class="drawer-link-left">
+          <span class="drawer-link-en">Instagram</span>
+          <span class="drawer-link-ja">${escapeHtml(handle)}</span>
+        </span>
+        <span class="drawer-link-arrow" aria-hidden="true">↗</span>
+      </a>
+    `;
+  }
+
+  /* ---------- Routing ---------- */
+
+  function parseRoute() {
+    const raw = window.location.hash || "#/";
+    const cleaned = raw.replace(/^#/, "");
+    const parts = cleaned.split("/").filter(Boolean);
+
+    if (parts.length === 0 || parts[0] === "all") {
+      return { view: "home" };
+    }
+    if (parts[0] === "category" && parts[1]) {
+      return {
+        view: "category",
+        id: safeDecodeURIComponent(parts[1]),
+        subCategory: parts[2] ? safeDecodeURIComponent(parts[2]) : null
+      };
+    }
+    if (parts[0] === "recipes") {
+      return { view: "category", id: "recipes", subCategory: null };
+    }
+    if (parts[0] === "hauls") {
+      return { view: "category", id: "hauls", subCategory: null };
+    }
+    if (parts[0] === "haul" && parts[1]) {
+      return { view: "recipeOrGearOrApp", type: "haul", id: safeDecodeURIComponent(parts[1]) };
+    }
+    if (parts[0] === "gear") {
+      if (parts[1]) {
+        return { view: "recipeOrGearOrApp", type: "gear", id: safeDecodeURIComponent(parts[1]) };
+      }
+      return { view: "category", id: "gear", subCategory: null };
+    }
+    if (parts[0] === "apps") {
+      return { view: "category", id: "apps", subCategory: null };
+    }
+    if (parts[0] === "recipe" && parts[1]) {
+      return { view: "recipeOrGearOrApp", type: "recipe", id: safeDecodeURIComponent(parts[1]) };
+    }
+    if (parts[0] === "app" && parts[1]) {
+      return { view: "recipeOrGearOrApp", type: "app", id: safeDecodeURIComponent(parts[1]) };
+    }
+    if (parts[0] === "item" && parts[1] && parts[2]) {
+      return {
+        view: "item",
+        catId: safeDecodeURIComponent(parts[1]),
+        id: safeDecodeURIComponent(parts[2])
+      };
+    }
+    if (parts[0] === "links") {
+      return { view: "links" };
+    }
+    if (getCategoryById(safeDecodeURIComponent(parts[0]))) {
+      return { view: "category", id: safeDecodeURIComponent(parts[0]), subCategory: null };
+    }
+    return { view: "home" };
+  }
+
+  /* ---------- Data Fetching ---------- */
+
+  async function fetchJson(path) {
+    const response = await fetch(path, { cache: "no-cache" });
+    if (!response.ok) {
+      throw new Error(`Failed to load ${path}: ${response.status}`);
+    }
+    return response.json();
+  }
+
+  async function loadAllData() {
+    const [site, filters] = await Promise.all([
+      fetchJson("./data/site.json"),
+      fetchJson("./data/filters.json").catch(() => ({ tier1: [], tier2Groups: [] }))
+    ]);
+
+    state.site = site || {};
+    state.filters = {
+      tier1: Array.isArray(filters?.tier1) ? filters.tier1 : [],
+      tier2Groups: Array.isArray(filters?.tier2Groups) ? filters.tier2Groups : []
+    };
+    state.categories =
+      Array.isArray(site?.categories) && site.categories.length > 0
+        ? site.categories
+        : DEFAULT_CATEGORIES;
+
+    const entries = await Promise.all(
+      state.categories.map(async (cat) => {
+        if (!isCategoryVisible(cat)) {
+          return [cat.id, []];
+        }
+        try {
+          const data = await fetchJson(safeUrl(cat.dataFile));
+          const list = Array.isArray(data) ? data : [];
+          return [
+            cat.id,
+            cat.type === "recipe" || cat.type === "haul"
+              ? [...list].sort(compareItemsByDateDesc)
+              : cat.type === "ingredients"
+                ? [...list].sort(compareIngredientItems)
+                : list
+          ];
+        } catch (err) {
+          console.error(`Failed to load category ${cat.id}:`, err);
+          return [cat.id, []];
+        }
+      })
+    );
+
+    state.categoryData = Object.fromEntries(entries);
+  }
+
+  function hydrateSiteChrome() {
+    if (!state.site) return;
+    if (els.topbarTitle && state.site.siteTitle) {
+      els.topbarTitle.textContent = state.site.siteTitle;
+    }
+    if (els.footerInstagramLink && state.site.instagramUrl) {
+      els.footerInstagramLink.href = safeUrl(state.site.instagramUrl);
+      if (state.site.handle) {
+        els.footerInstagramLink.textContent = `Instagram (${state.site.handle})`;
+      }
+    }
+    if (els.prNotice) {
+      const prNoticeText = (state.site.prNotice && state.site.prNotice.trim()) || DEFAULT_PR_NOTICE;
+      els.prNotice.textContent = prNoticeText;
+    }
+    if (els.siteCopyright && state.site.copyright) {
+      els.siteCopyright.textContent = state.site.copyright;
+    }
+    if (state.site.siteTitle && state.site.handle) {
+      document.title = `${state.site.siteTitle}｜${state.site.handle}`;
+    }
+  }
+
+  /* ---------- UI Fragments ---------- */
+
+  function renderOptionalImage(item, altText, className, folder) {
+    const src = resolveImageSrc(item.image, folder);
+    if (!src) return "";
+    return `
+      <div class="${className}">
+        <img
+          src="${escapeHtml(src)}"
+          alt="${escapeHtml(altText)}"
+          loading="lazy"
+          onerror="this.parentElement.style.display='none';"
+        >
+      </div>
+    `;
+  }
+
+  function renderRecipeDatePlate(recipe) {
+    const dateLabel = (recipe.date && String(recipe.date).trim()) || "—";
+    const imgSrc = resolveImageSrc(recipe.image, "recipes");
+    if (imgSrc) {
+      return `
+        <div class="recipe-thumb recipe-thumb--photo">
+          <img
+            src="${escapeHtml(imgSrc)}"
+            alt="${escapeHtml(recipe.title || "レシピ写真")}"
+            class="recipe-thumb-img"
+            loading="lazy"
+            onerror="this.hidden=true;if(this.nextElementSibling){this.nextElementSibling.hidden=false;}"
+          >
+          <div class="recipe-thumb-placeholder" hidden>
+            <span class="recipe-thumb-kicker">RECIPE</span>
+            <span class="recipe-thumb-date">${escapeHtml(dateLabel)}</span>
+          </div>
+        </div>
+      `;
+    }
+    return `
+      <div class="recipe-thumb">
+        <div class="recipe-thumb-placeholder">
+          <span class="recipe-thumb-kicker">RECIPE</span>
+          <span class="recipe-thumb-date">${escapeHtml(dateLabel)}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderAffiliateButtons(links, compact = false) {
+    if (!Array.isArray(links) || links.length === 0) return "";
+    const btnClass = compact ? "btn-minimal btn-minimal--sm" : "btn-minimal";
+    return links
+      .map((link) => {
+        const url = safeUrl(link.url);
+        const isExternal = /^https?:\/\//i.test(url);
+        const rel =
+          link.type === "amazon" || link.type === "rakuten"
+            ? "noopener noreferrer nofollow"
+            : "noopener noreferrer";
+        return `
+          <a
+            href="${escapeHtml(url)}"
+            ${isExternal ? `target="_blank" rel="${rel}"` : ""}
+            class="${btnClass}"
+          >
+            <span>${escapeHtml(link.label || "詳しく見る")}</span>
+            <span aria-hidden="true">${isExternal ? "↗" : "→"}</span>
+          </a>
+        `;
+      })
+      .join("");
+  }
+
+  function renderCategoryConcept(conceptText) {
+    if (!conceptText || typeof conceptText !== "string" || conceptText.trim() === "") {
+      return "";
+    }
+    const rawLines = conceptText.split(/\r?\n/);
+    let start = 0;
+    let end = rawLines.length - 1;
+    while (start <= end && rawLines[start].trim() === "") start += 1;
+    while (end >= start && rawLines[end].trim() === "") end -= 1;
+    if (start > end) return "";
+
+    const blocks = [];
+    let prevWasGap = false;
+    for (let i = start; i <= end; i += 1) {
+      const line = rawLines[i];
+      if (line.trim() === "") {
+        if (!prevWasGap) {
+          blocks.push('<div class="concept-gap" aria-hidden="true"></div>');
+          prevWasGap = true;
+        }
+        continue;
+      }
+      prevWasGap = false;
+      if (line.startsWith("・")) {
+        blocks.push(`<p class="concept-bullet">${escapeHtml(line)}</p>`);
+      } else {
+        blocks.push(`<p class="concept-para">${escapeHtml(line)}</p>`);
+      }
+    }
+
+    return `<div class="category-concept">${blocks.join("")}</div>`;
+  }
+
+  function renderTagsRow(tags, compact = false) {
+    if (!Array.isArray(tags) || tags.length === 0) return "";
+    const rowClass = compact ? "tag-row tag-row--compact" : "tag-row";
+    const labelClass = compact ? "tag-label tag-label--sm" : "tag-label";
+    return `
+      <div class="${rowClass}">
+        ${tags.map((t) => `<span class="${labelClass}">${escapeHtml(t)}</span>`).join("")}
+      </div>
+    `;
+  }
+
+  function renderClickableRecipeTags(recipe) {
+    const tier1 = Array.isArray(recipe.tier1) ? recipe.tier1 : [];
+    const tier2 = Array.isArray(recipe.tier2) ? recipe.tier2 : [];
+    const extra = Array.isArray(recipe.categoryTags) ? recipe.categoryTags : [];
+
+    const seen = new Set();
+    const chips = [];
+
+    tier1.forEach((tag) => {
+      if (tag && !seen.has(tag)) {
+        seen.add(tag);
+        chips.push({ tag, tier: "1" });
+      }
+    });
+    tier2.forEach((tag) => {
+      if (tag && !seen.has(tag)) {
+        seen.add(tag);
+        chips.push({ tag, tier: "2" });
+      }
+    });
+    extra.forEach((tag) => {
+      if (tag && !seen.has(tag)) {
+        seen.add(tag);
+        chips.push({ tag, tier: isTier1Tag(tag) ? "1" : "2" });
+      }
+    });
+
+    if (chips.length === 0) return "";
+
+    return `
+      <div class="tag-row detail-tags-row" aria-label="レシピタグ">
+        ${chips
+          .map(
+            ({ tag, tier }) => `
+              <button
+                type="button"
+                class="tag-label tag-label--btn"
+                data-jump-recipe-tag="${escapeHtml(tag)}"
+                data-jump-tier="${tier}"
+                title="「${escapeHtml(tag)}」でレシピ一覧を絞り込む"
+              >${escapeHtml(tag)}</button>
+            `
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
+  /* ---------- Home View (#/) ---------- */
+
+  function getLatestPicks() {
+    const picks = [];
+    const maxTotal = 5;
+
+    const recipes = getAllItemsByType("recipe");
+    const hasRecipeDates = recipes.some(({ item }) => parseDateValue(item.date) !== -Infinity);
+    const sortedRecipes = hasRecipeDates
+      ? [...recipes].sort((a, b) => compareItemsByDateDesc(a.item, b.item))
+      : [...recipes].reverse();
+
+    const gear = getAllItemsByType("gear");
+    const hasGearDates = gear.some(({ item }) => parseDateValue(item.date) !== -Infinity);
+    const sortedGear = hasGearDates
+      ? [...gear].sort((a, b) => compareItemsByDateDesc(a.item, b.item))
+      : [...gear.filter((g) => g.item.featured), ...gear.filter((g) => !g.item.featured)];
+
+    const recipeLimit = sortedGear.length > 0 ? 3 : maxTotal;
+    sortedRecipes.slice(0, recipeLimit).forEach(({ cat, item }) => {
+      const time = getRecipeTime(item);
+      picks.push({
+        cat,
+        item,
+        meta: [item.date, time, item.servings].filter(Boolean).join(" · ")
+      });
+    });
+
+    sortedGear.slice(0, maxTotal - picks.length).forEach(({ cat, item }) => {
+      picks.push({
+        cat,
+        item,
+        meta: [item.date, item.brand, item.category].filter(Boolean).join(" · ")
+      });
+    });
+
+    getVisibleCategories().forEach((cat) => {
+      if (picks.length >= maxTotal) return;
+      if (cat.type !== "recipe" && cat.type !== "gear") {
+        const items = getItems(cat.id);
+        if (items[0]) {
+          const first = items[0];
+          const meta =
+            cat.type === "haul"
+              ? [first.date, first.store, typeof first.totalPrice === "number" ? formatYen(first.totalPrice) : ""]
+                  .filter(Boolean)
+                  .join(" · ")
+              : first.date || first.status || "";
+          picks.push({
+            cat,
+            item: first,
+            meta
+          });
+        }
+      }
+    });
+
+    return picks
+      .sort((a, b) => {
+        const hasA = parseDateValue(a.item?.date) !== -Infinity;
+        const hasB = parseDateValue(b.item?.date) !== -Infinity;
+        if (hasA && hasB) return compareItemsByDateDesc(a.item, b.item);
+        if (hasA !== hasB) return hasA ? -1 : 1;
+        return 0;
+      })
+      .slice(0, maxTotal);
+  }
+
+  function renderHomeView() {
+    const site = state.site || {};
+    const avatarSrc = safeUrl(site.avatarPath || "./assets/avatar.svg");
+    const instagramUrl = safeUrl(site.instagramUrl || "https://www.instagram.com/shu_dailyvlog/");
+    const handle = site.handle || "@shu_dailyvlog";
+    const title = site.siteTitle || "Shu Daily Note";
+    const bio = (site.bio && site.bio.trim()) || DEFAULT_BIO;
+    const bioDetailRaw = (site.bioDetail && site.bioDetail.trim()) || DEFAULT_BIO_DETAIL;
+    const bioDetailLines = bioDetailRaw
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((line) => (line.startsWith("　") ? line : `　${line}`));
+    const prNotice = (site.prNotice && site.prNotice.trim()) || DEFAULT_PR_NOTICE;
+
+    const categoriesHtml = getVisibleCategories()
+      .map((cat) => {
+        const count = getItems(cat.id).length;
+        return `
+          <li class="category-list-item">
+            <a href="#/category/${encodeURIComponent(cat.id)}" class="category-row">
+              <span class="category-row-left">
+                <span class="selvedge-dot" aria-hidden="true"></span>
+                <span class="category-en">${escapeHtml(cat.label)}</span>
+                ${cat.ja ? `<span class="category-ja">${escapeHtml(cat.ja)}</span>` : ""}
+              </span>
+              <span class="category-row-right">
+                ${count > 0 ? `<span>${count}件</span>` : ""}
+                <span class="category-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </li>
+        `;
+      })
+      .join("");
+
+    const latestPicks = getLatestPicks();
+    const latestHtml = latestPicks
+      .map(({ cat, item, meta }) => {
+        const href = getItemUrlHash(cat, item);
+        const sub = getItemSubtitle(item);
+        return `
+          <li class="latest-item">
+            <a href="${escapeHtml(href)}" class="latest-row">
+              <div class="latest-main">
+                <div class="latest-meta">
+                  <span class="latest-cat">${escapeHtml(cat.label)}</span>
+                  ${meta ? `<span>${escapeHtml(meta)}</span>` : ""}
+                </div>
+                <div class="latest-title">${escapeHtml(getItemTitle(item))}</div>
+                ${sub ? `<div class="latest-sub">${escapeHtml(sub)}</div>` : ""}
+              </div>
+              <span class="latest-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        `;
+      })
+      .join("");
+
+    els.appMain.innerHTML = `
+      <section class="home-profile" aria-label="プロフィール">
+        <div class="home-profile-top">
+          <img src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(title)}" class="avatar-img" width="56" height="56">
+          <div class="home-title-wrap">
+            <h1 class="home-title">${escapeHtml(title)}</h1>
+          </div>
+        </div>
+        <p class="home-bio">${escapeHtml(bio)}</p>
+        ${
+          bioDetailLines.length > 0
+            ? `<div class="home-bio-detail">${bioDetailLines.map((line) => `<p class="home-bio-detail-line">${escapeHtml(line)}</p>`).join("")}</div>`
+            : ""
+        }
+        <p class="home-pr-notice">${escapeHtml(prNotice)}</p>
+        <div class="home-handle-wrap">
+          <a href="${escapeHtml(instagramUrl)}" target="_blank" rel="noopener noreferrer" class="home-handle">${escapeHtml(handle)} <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="home-section" aria-labelledby="heading-categories">
+        <h2 id="heading-categories" class="section-heading">Categories</h2>
+        <ul class="category-list">
+          ${categoriesHtml}
+        </ul>
+      </section>
+
+      <section class="home-section" aria-labelledby="heading-latest">
+        <h2 id="heading-latest" class="section-heading">Latest</h2>
+        <ul class="latest-list">
+          ${latestHtml}
+        </ul>
+      </section>
+    `;
+  }
+
+  /* ---------- Category List View (#/category/<id>) ---------- */
+
+  function hasActiveRecipeFilters() {
+    return (
+      state.selectedTier1.size > 0 ||
+      state.selectedTier2.size > 0 ||
+      state.searchQuery.trim().length > 0
+    );
+  }
+
+  function filterRecipeItems(items) {
+    const q = state.searchQuery.trim().toLowerCase();
+    const filtered = items.filter((item) => {
+      const itemTagSet = new Set([
+        ...(Array.isArray(item.tier1) ? item.tier1 : []),
+        ...(Array.isArray(item.tier2) ? item.tier2 : []),
+        ...(Array.isArray(item.categoryTags) ? item.categoryTags : [])
+      ]);
+
+      for (const tag of state.selectedTier1) {
+        if (!itemTagSet.has(tag)) return false;
+      }
+      for (const tag of state.selectedTier2) {
+        if (!itemTagSet.has(tag)) return false;
+      }
+
+      if (!q) return true;
+
+      const ingredientsText = Array.isArray(item.ingredients)
+        ? item.ingredients.map((i) => `${i.name || ""} ${i.product || ""}`).join(" ")
+        : "";
+      const fields = [
+        item.title,
+        item.subtitle,
+        item.summary,
+        item.tips,
+        Array.from(itemTagSet).join(" "),
+        ingredientsText
+      ];
+      return fields.some((f) => String(f || "").toLowerCase().includes(q));
+    });
+    return [...filtered].sort((a, b) => compareItemsByDate(a, b, state.recipeSortOrder));
+  }
+
+  function getSubTagsForCategory(cat, items) {
+    const tags = new Set(["すべて"]);
+    items.forEach((item) => {
+      getItemCategoryTags(item, cat).forEach((t) => tags.add(t));
+    });
+    return Array.from(tags);
+  }
+
+  function getIngredientStore(item) {
+    return item && item.store && String(item.store).trim()
+      ? String(item.store).trim()
+      : "その他";
+  }
+
+  function getIngredientFoodCategory(item) {
+    if (item && item.foodCategory && String(item.foodCategory).trim()) {
+      return String(item.foodCategory).trim();
+    }
+    if (item && item.category && String(item.category).trim()) {
+      return String(item.category).trim();
+    }
+    return "その他";
+  }
+
+  function getPriorityRank(value, priorityOrder) {
+    if (value === "その他") return priorityOrder.length;
+    const idx = priorityOrder.indexOf(value);
+    return idx !== -1 ? idx : priorityOrder.length - 1;
+  }
+
+  function compareByPriority(a, b, priorityOrder) {
+    const rankDiff = getPriorityRank(a, priorityOrder) - getPriorityRank(b, priorityOrder);
+    if (rankDiff !== 0) return rankDiff;
+    if (a === b) return 0;
+    return String(a).localeCompare(String(b), "ja");
+  }
+
+  function compareIngredientItems(a, b) {
+    const storeDiff = compareByPriority(
+      getIngredientStore(a),
+      getIngredientStore(b),
+      INGREDIENT_STORE_ORDER
+    );
+    if (storeDiff !== 0) return storeDiff;
+    return compareByPriority(
+      getIngredientFoodCategory(a),
+      getIngredientFoodCategory(b),
+      INGREDIENT_CATEGORY_ORDER
+    );
+  }
+
+  function getRegisteredIngredientStores(items) {
+    const set = new Set();
+    (items || []).forEach((item) => {
+      set.add(getIngredientStore(item));
+    });
+    return Array.from(set).sort((a, b) => compareByPriority(a, b, INGREDIENT_STORE_ORDER));
+  }
+
+  function getRegisteredIngredientCategories(items) {
+    const set = new Set();
+    (items || []).forEach((item) => {
+      set.add(getIngredientFoodCategory(item));
+    });
+    return Array.from(set).sort((a, b) => compareByPriority(a, b, INGREDIENT_CATEGORY_ORDER));
+  }
+
+  function hasActiveIngredientFilters() {
+    return (
+      state.selectedIngredientStores.size > 0 ||
+      state.selectedIngredientCategories.size > 0 ||
+      state.searchQuery.trim().length > 0
+    );
+  }
+
+  function filterIngredientItems(items) {
+    const q = state.searchQuery.trim().toLowerCase();
+    const filtered = (items || []).filter((item) => {
+      const store = getIngredientStore(item);
+      const foodCategory = getIngredientFoodCategory(item);
+
+      if (state.selectedIngredientStores.size > 0 && !state.selectedIngredientStores.has(store)) {
+        return false;
+      }
+      if (
+        state.selectedIngredientCategories.size > 0 &&
+        !state.selectedIngredientCategories.has(foodCategory)
+      ) {
+        return false;
+      }
+      if (!q) return true;
+
+      const fields = [item.title, item.name, store, foodCategory, item.summary];
+      return fields.some((f) => String(f || "").toLowerCase().includes(q));
+    });
+
+    return [...filtered].sort(compareIngredientItems);
+  }
+
+  function filterHaulItems(items) {
+    const q = state.searchQuery.trim().toLowerCase();
+    const filtered = (items || []).filter((item) => {
+      if (!q) return true;
+      const sectionText = (Array.isArray(item.sections) ? item.sections : [])
+        .map((sec) => {
+          const productsText = (Array.isArray(sec.items) ? sec.items : [])
+            .map((p) => `${p.brand || ""} ${p.name || ""} ${p.memo || ""}`)
+            .join(" ");
+          return `${sec.heading || ""} ${sec.note || ""} ${productsText}`;
+        })
+        .join(" ");
+      const fields = [
+        item.title,
+        item.subtitle,
+        item.store,
+        item.intro,
+        item.summaryNote,
+        Array.isArray(item.tags) ? item.tags.join(" ") : "",
+        sectionText
+      ];
+      return fields.some((f) => String(f || "").toLowerCase().includes(q));
+    });
+    return [...filtered].sort((a, b) => compareItemsByDate(a, b, state.haulSortOrder));
+  }
+
+  function filterCategoryItems(cat, items) {
+    if (cat.type === "recipe") {
+      return filterRecipeItems(items);
+    }
+    if (cat.type === "ingredients") {
+      return filterIngredientItems(items);
+    }
+    if (cat.type === "haul") {
+      return filterHaulItems(items);
+    }
+    const q = state.searchQuery.trim().toLowerCase();
+    return items.filter((item) => {
+      const itemTags = getItemCategoryTags(item, cat);
+      const tagOk = state.activeSubTag === "すべて" || itemTags.includes(state.activeSubTag);
+      if (!tagOk) return false;
+      if (!q) return true;
+
+      const fields = [
+        item.title,
+        item.name,
+        item.subtitle,
+        item.summary,
+        item.review,
+        item.brand,
+        item.category,
+        item.platform,
+        itemTags.join(" ")
+      ];
+      return fields.some((f) => String(f || "").toLowerCase().includes(q));
+    });
+  }
+
+  function renderRecipeListCard(cat, item) {
+    const href = getItemUrlHash(cat, item);
+    const title = getItemTitle(item);
+    const cleanVlogDate =
+      item.vlogDate && !/^https?:\/\//i.test(String(item.vlogDate).trim())
+        ? String(item.vlogDate).trim()
+        : "";
+    const postDateLabel = item.date ? `投稿日：${item.date}` : "";
+    const vlogDateLabel = cleanVlogDate ? `Vlog撮影日：${cleanVlogDate}` : "";
+    const metaParts = [postDateLabel, vlogDateLabel].filter(Boolean);
+    const displayTags = [
+      ...(Array.isArray(item.tier1) ? item.tier1 : []),
+      ...(Array.isArray(item.tier2) ? item.tier2 : [])
+    ].slice(0, 4);
+
+    return `
+      <article class="recipe-row-card">
+        <a href="${escapeHtml(href)}" class="recipe-row-link">
+          ${renderRecipeDatePlate(item)}
+          <div class="recipe-row-body">
+            <h2 class="recipe-row-title">${escapeHtml(title)}</h2>
+            ${
+              metaParts.length > 0
+                ? `<div class="recipe-row-meta">${metaParts.map((m) => `<span>${escapeHtml(m)}</span>`).join("")}</div>`
+                : ""
+            }
+            ${renderTagsRow(displayTags, true)}
+          </div>
+          <span class="recipe-row-arrow" aria-hidden="true">→</span>
+        </a>
+      </article>
+    `;
+  }
+
+  function renderIngredientCard(item) {
+    const title = getItemTitle(item);
+    const store = getIngredientStore(item);
+    const foodCategory = getIngredientFoodCategory(item);
+    const summary = (item.summary && String(item.summary).trim()) || "";
+    const links = getItemLinks(item);
+
+    return `
+      <article class="ing-card">
+        <div class="ing-card-head">
+          <div class="ing-card-main">
+            <h2 class="ing-card-title">${escapeHtml(title)}</h2>
+            <div class="ing-card-meta">
+              <span class="tag-label tag-label--sm">${escapeHtml(store)}</span>
+              <span class="ing-card-meta-sep" aria-hidden="true">·</span>
+              <span class="tag-label tag-label--sm">${escapeHtml(foodCategory)}</span>
+            </div>
+          </div>
+          ${links.length > 0 ? `<div class="ing-card-actions">${renderAffiliateButtons(links, true)}</div>` : ""}
+        </div>
+        ${summary ? `<p class="ing-card-summary">${escapeHtml(summary)}</p>` : ""}
+      </article>
+    `;
+  }
+
+  function getHaulPreviewItems(haul, limit = 4) {
+    const items = [];
+    (Array.isArray(haul?.sections) ? haul.sections : []).forEach((sec) => {
+      (Array.isArray(sec?.items) ? sec.items : []).forEach((p) => {
+        const src = resolveImageSrc(p?.image, "ingredients");
+        if (src && items.length < limit) {
+          items.push({ src, alt: p.name || "" });
+        }
+      });
+    });
+    return items;
+  }
+
+  function getHaulCounts(haul) {
+    const sectionItems = (Array.isArray(haul?.sections) ? haul.sections : []).flatMap((sec) =>
+      Array.isArray(sec?.items) ? sec.items : []
+    );
+    const uniqueCount = Number.isFinite(Number(haul?.uniqueCount))
+      ? Number(haul.uniqueCount)
+      : sectionItems.length;
+    const itemCount = Number.isFinite(Number(haul?.itemCount))
+      ? Number(haul.itemCount)
+      : uniqueCount;
+    return { uniqueCount, itemCount };
+  }
+
+  function formatHaulCountLabel(haul) {
+    const { uniqueCount, itemCount } = getHaulCounts(haul);
+    if (itemCount !== uniqueCount) {
+      return `${uniqueCount}品目（${itemCount}点）`;
+    }
+    return `${uniqueCount}品目`;
+  }
+
+  function renderHaulListCard(cat, item) {
+    const href = getItemUrlHash(cat, item);
+    const title = getItemTitle(item);
+    const dateLabel = (item.date && String(item.date).trim()) || "—";
+    const previewItems = getHaulPreviewItems(item, 4);
+    const countText = formatHaulCountLabel(item);
+    const totalText = typeof item.totalPrice === "number" ? `合計 ${formatYen(item.totalPrice)}` : "";
+    const metaParts = [item.store, countText, totalText].filter(Boolean);
+
+    return `
+      <article class="haul-list-card">
+        <a href="${escapeHtml(href)}" class="haul-list-link">
+          <div class="haul-date-plate" aria-hidden="true">
+            <span class="haul-date-kicker">SHOPPING</span>
+            <span class="haul-date-value">${escapeHtml(dateLabel)}</span>
+          </div>
+          <div class="haul-list-body">
+            <h2 class="haul-list-title">${escapeHtml(title)}</h2>
+            ${item.subtitle ? `<p class="haul-list-subtitle">${escapeHtml(item.subtitle)}</p>` : ""}
+            ${
+              metaParts.length > 0
+                ? `<div class="haul-list-meta">${metaParts.map((m) => `<span>${escapeHtml(m)}</span>`).join("")}</div>`
+                : ""
+            }
+            ${
+              previewItems.length > 0
+                ? `<div class="haul-preview-strip" aria-label="購入商品のプレビュー">${previewItems
+                    .map(
+                      (p) =>
+                        `<span class="haul-preview-thumb"><img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.alt)}" loading="lazy" onerror="this.parentElement.style.display='none';"></span>`
+                    )
+                    .join("")}</div>`
+                : ""
+            }
+            ${renderTagsRow(item.tags, true)}
+          </div>
+          <span class="haul-list-arrow" aria-hidden="true">→</span>
+        </a>
+      </article>
+    `;
+  }
+
+  function renderCategoryItemCard(cat, item) {
+    if (cat.type === "recipe") {
+      return renderRecipeListCard(cat, item);
+    }
+    if (cat.type === "ingredients") {
+      return renderIngredientCard(item);
+    }
+    if (cat.type === "haul") {
+      return renderHaulListCard(cat, item);
+    }
+
+    const href = getItemUrlHash(cat, item);
+    const title = getItemTitle(item);
+    const summary = getItemSubtitle(item);
+    const tags = getItemCategoryTags(item, cat);
+    const folder = cat.type === "gear" ? "gear" : "";
+    const links = getItemLinks(item);
+
+    let metaHtml = "";
+    if (cat.type === "gear") {
+      metaHtml = `
+        ${item.brand ? `<span class="item-kicker">${escapeHtml(item.brand)}</span>` : ""}
+        ${item.category ? `<span>${escapeHtml(item.category)}</span>` : ""}
+      `;
+    } else if (cat.type === "app") {
+      metaHtml = `
+        ${item.platform ? `<span class="item-kicker">${escapeHtml(item.platform)}</span>` : ""}
+        ${item.status ? `<span>${escapeHtml(item.status)}</span>` : ""}
+      `;
+    } else {
+      metaHtml = [item.kicker, item.date, item.status]
+        .filter(Boolean)
+        .map((v) => `<span>${escapeHtml(v)}</span>`)
+        .join("");
+    }
+
+    const actionsHtml =
+      cat.type === "gear" && links.length > 0
+        ? `
+          <div class="item-actions">
+            ${renderAffiliateButtons(links)}
+          </div>
+          <a href="${escapeHtml(href)}" class="text-link-arrow">詳細を見る <span aria-hidden="true">→</span></a>
+        `
+        : `
+          <div>${renderTagsRow(tags)}</div>
+          <a href="${escapeHtml(href)}" class="text-link-arrow">開く <span aria-hidden="true">→</span></a>
+        `;
+
+    return `
+      <article class="item-card">
+        ${renderOptionalImage(item, title, "item-card-media", folder)}
+        <div class="item-card-body">
+          ${metaHtml ? `<div class="item-meta-row">${metaHtml}</div>` : ""}
+          <h2 class="item-title">
+            <a href="${escapeHtml(href)}">${escapeHtml(title)}</a>
+          </h2>
+          ${summary ? `<p class="item-summary">${escapeHtml(summary)}</p>` : ""}
+          <div class="item-card-footer">
+            ${actionsHtml}
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function buildRecipeFilterControlsHtml(allCount, filteredCount) {
+    const tier1List = state.filters.tier1 || [];
+    const tier2Groups = state.filters.tier2Groups || [];
+    const isAllSelected = state.selectedTier1.size === 0 && state.selectedTier2.size === 0;
+    const tier2Count = state.selectedTier2.size;
+    const tier2ToggleLabel =
+      tier2Count > 0
+        ? `食材・ジャンルでさらに絞り込む (${tier2Count})`
+        : "食材・ジャンルでさらに絞り込む";
+    const tier2Arrow = state.tier2Open ? "▴" : "▾";
+    const hasFilter = hasActiveRecipeFilters();
+
+    const tier1ChipsHtml = [
+      `<button type="button" class="chip ${isAllSelected ? "is-active" : ""}" data-recipe-clear-all>すべて</button>`,
+      ...tier1List.map((tag) => {
+        const activeClass = state.selectedTier1.has(tag) ? "is-active" : "";
+        return `<button type="button" class="chip ${activeClass}" data-tier1-tag="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`;
+      })
+    ].join("");
+
+    const tier2GroupsHtml = tier2Groups
+      .map((grp) => {
+        const chips = (grp.items || [])
+          .map((tag) => {
+            const activeClass = state.selectedTier2.has(tag) ? "is-active" : "";
+            return `<button type="button" class="chip chip--sm ${activeClass}" data-tier2-tag="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`;
+          })
+          .join("");
+        return `
+          <div class="tier2-group">
+            <div class="tier2-group-label">${escapeHtml(grp.group)}</div>
+            <div class="tier2-group-chips">${chips}</div>
+          </div>
+        `;
+      })
+      .join("");
+
+    return `
+      <section class="filter-controls" aria-label="検索と絞り込み">
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="cat-search-input"
+            class="search-input"
+            placeholder="料理名・材料で絞り込む"
+            value="${escapeHtml(state.searchQuery)}"
+            autocomplete="off"
+            aria-label="キーワード検索"
+          >
+          <button type="button" id="cat-search-clear" class="search-clear" aria-label="検索をクリア" ${state.searchQuery ? "" : "hidden"}>×</button>
+        </div>
+
+        <div id="recipe-tier1-bar" class="subtag-bar">${tier1ChipsHtml}</div>
+
+        ${
+          tier2Groups.length > 0
+            ? `
+              <div class="tier2-wrap">
+                <button
+                  type="button"
+                  id="tier2-toggle"
+                  class="tier2-toggle ${tier2Count > 0 ? "has-selection" : ""}"
+                  aria-expanded="${state.tier2Open ? "true" : "false"}"
+                  aria-controls="tier2-panel"
+                >
+                  <span id="tier2-toggle-text">${escapeHtml(tier2ToggleLabel)}</span>
+                  <span id="tier2-toggle-arrow" aria-hidden="true">${tier2Arrow}</span>
+                </button>
+                <div id="tier2-panel" class="tier2-panel" ${state.tier2Open ? "" : "hidden"}>
+                  ${tier2GroupsHtml}
+                </div>
+              </div>
+            `
+            : ""
+        }
+
+        <div class="filter-status-row">
+          <div class="filter-status-left">
+            <span id="filter-count-text" class="filter-count-text">${allCount}品中 ${filteredCount}件</span>
+            <div class="sort-toggle" role="group" aria-label="投稿日付の並び順">
+              <button
+                type="button"
+                class="sort-btn ${state.recipeSortOrder === "desc" ? "is-active" : ""}"
+                data-recipe-sort="desc"
+                aria-pressed="${state.recipeSortOrder === "desc" ? "true" : "false"}"
+              >新しい順</button>
+              <button
+                type="button"
+                class="sort-btn ${state.recipeSortOrder === "asc" ? "is-active" : ""}"
+                data-recipe-sort="asc"
+                aria-pressed="${state.recipeSortOrder === "asc" ? "true" : "false"}"
+              >古い順</button>
+            </div>
+          </div>
+          <button type="button" id="filter-reset-btn" class="btn-minimal btn-minimal--sm" ${hasFilter ? "" : "hidden"}>条件をクリア</button>
+        </div>
+      </section>
+    `;
+  }
+
+  function buildIngredientFilterControlsHtml(allItems, filteredCount) {
+    const stores = getRegisteredIngredientStores(allItems);
+    const categories = getRegisteredIngredientCategories(allItems);
+    const isAllSelected =
+      state.selectedIngredientStores.size === 0 && state.selectedIngredientCategories.size === 0;
+    const hasFilter = hasActiveIngredientFilters();
+
+    const storeChipsHtml = [
+      `<button type="button" class="chip ${isAllSelected ? "is-active" : ""}" data-ing-clear-all aria-pressed="${isAllSelected ? "true" : "false"}">すべて</button>`,
+      ...stores.map((store) => {
+        const isActive = state.selectedIngredientStores.has(store);
+        return `<button type="button" class="chip ${isActive ? "is-active" : ""}" data-ing-store="${escapeHtml(store)}" aria-pressed="${isActive ? "true" : "false"}">${escapeHtml(store)}</button>`;
+      })
+    ].join("");
+
+    const categoryChipsHtml = categories
+      .map((catName) => {
+        const isActive = state.selectedIngredientCategories.has(catName);
+        return `<button type="button" class="chip chip--sm ${isActive ? "is-active" : ""}" data-ing-category="${escapeHtml(catName)}" aria-pressed="${isActive ? "true" : "false"}">${escapeHtml(catName)}</button>`;
+      })
+      .join("");
+
+    return `
+      <section class="filter-controls" aria-label="検索と絞り込み">
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="cat-search-input"
+            class="search-input"
+            placeholder="食材名・スーパー・カテゴリー・メモで絞り込む"
+            value="${escapeHtml(state.searchQuery)}"
+            autocomplete="off"
+            aria-label="キーワード検索"
+          >
+          <button type="button" id="cat-search-clear" class="search-clear" aria-label="検索をクリア" ${state.searchQuery ? "" : "hidden"}>×</button>
+        </div>
+
+        <div class="ing-filter-tiers">
+          <div class="ing-filter-group">
+            <div class="ing-filter-label">スーパー</div>
+            <div id="ing-store-bar" class="subtag-bar">${storeChipsHtml}</div>
+          </div>
+          ${
+            categories.length > 0
+              ? `
+                <div class="ing-filter-group">
+                  <div class="ing-filter-label">カテゴリー</div>
+                  <div id="ing-category-bar" class="subtag-bar">${categoryChipsHtml}</div>
+                </div>
+              `
+              : ""
+          }
+        </div>
+
+        <div class="filter-status-row">
+          <div class="filter-status-left">
+            <span id="filter-count-text" class="filter-count-text">全${allItems.length}件中 ${filteredCount}件</span>
+          </div>
+          <button type="button" id="filter-reset-btn" class="btn-minimal btn-minimal--sm" ${hasFilter ? "" : "hidden"}>条件をクリア</button>
+        </div>
+      </section>
+    `;
+  }
+
+  function buildHaulFilterControlsHtml(allCount, filteredCount) {
+    const hasFilter = state.searchQuery.trim().length > 0;
+    return `
+      <section class="filter-controls" aria-label="検索と並び替え">
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="cat-search-input"
+            class="search-input"
+            placeholder="店舗・商品名・キーワードで絞り込む"
+            value="${escapeHtml(state.searchQuery)}"
+            autocomplete="off"
+            aria-label="キーワード検索"
+          >
+          <button type="button" id="cat-search-clear" class="search-clear" aria-label="検索をクリア" ${state.searchQuery ? "" : "hidden"}>×</button>
+        </div>
+
+        <div class="filter-status-row">
+          <div class="filter-status-left">
+            <span id="filter-count-text" class="filter-count-text">全${allCount}件中 ${filteredCount}件</span>
+            <div class="sort-toggle" role="group" aria-label="購入日付の並び順">
+              <button
+                type="button"
+                class="sort-btn ${state.haulSortOrder === "desc" ? "is-active" : ""}"
+                data-haul-sort="desc"
+                aria-pressed="${state.haulSortOrder === "desc" ? "true" : "false"}"
+              >新しい順</button>
+              <button
+                type="button"
+                class="sort-btn ${state.haulSortOrder === "asc" ? "is-active" : ""}"
+                data-haul-sort="asc"
+                aria-pressed="${state.haulSortOrder === "asc" ? "true" : "false"}"
+              >古い順</button>
+            </div>
+          </div>
+          <button type="button" id="filter-reset-btn" class="btn-minimal btn-minimal--sm" ${hasFilter ? "" : "hidden"}>条件をクリア</button>
+        </div>
+      </section>
+    `;
+  }
+
+  function getGearCategoryName(item) {
+    return item && item.category && String(item.category).trim()
+      ? String(item.category).trim()
+      : "その他";
+  }
+
+  function getGearCategoryGroups(items) {
+    const counts = new Map();
+    (items || []).forEach((item) => {
+      const name = getGearCategoryName(item);
+      counts.set(name, (counts.get(name) || 0) + 1);
+    });
+    return Array.from(counts.entries()).map(([name, count]) => ({ name, count }));
+  }
+
+  function getGearScopedItems(items, subCategory) {
+    if (!subCategory || subCategory === "all") {
+      return items || [];
+    }
+    return (items || []).filter((item) => getGearCategoryName(item) === subCategory);
+  }
+
+  function renderGearCategoryIndexView(cat) {
+    const allItems = getItems(cat.id);
+    const groups = getGearCategoryGroups(allItems);
+
+    const rowsHtml = groups
+      .map((grp) => {
+        const href = `#/category/${encodeURIComponent(cat.id)}/${encodeURIComponent(grp.name)}`;
+        return `
+          <li class="category-list-item">
+            <a href="${escapeHtml(href)}" class="category-row">
+              <span class="category-row-left">
+                <span class="selvedge-dot" aria-hidden="true"></span>
+                <span class="category-name-ja">${escapeHtml(grp.name)}</span>
+              </span>
+              <span class="category-row-right">
+                <span>${grp.count}件</span>
+                <span class="category-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </li>
+        `;
+      })
+      .join("");
+
+    const allRowHtml =
+      allItems.length > 0
+        ? `
+          <li class="category-list-item category-list-item--all">
+            <a href="#/category/${encodeURIComponent(cat.id)}/all" class="category-row">
+              <span class="category-row-left">
+                <span class="selvedge-dot" aria-hidden="true"></span>
+                <span class="category-name-ja">すべて表示</span>
+              </span>
+              <span class="category-row-right">
+                <span>全${allItems.length}件</span>
+                <span class="category-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </li>
+        `
+        : "";
+
+    els.appMain.innerHTML = `
+      <div class="page-topbar">
+        <a href="#/" class="text-link-arrow"><span aria-hidden="true">←</span> Home</a>
+      </div>
+
+      <header class="page-header">
+        <div class="page-title-row">
+          <h1 class="page-title">${escapeHtml(cat.label)}</h1>
+          <span class="page-count">${allItems.length}件</span>
+        </div>
+        ${cat.ja ? `<p class="page-subtitle">${escapeHtml(cat.ja)}</p>` : ""}
+        ${renderCategoryConcept(cat.concept)}
+      </header>
+
+      <section aria-labelledby="gear-cat-heading">
+        <h2 id="gear-cat-heading" class="section-heading">Categories</h2>
+        ${
+          allItems.length > 0
+            ? `<ul class="category-list">${rowsHtml}${allRowHtml}</ul>`
+            : `<div class="empty-state">近日公開予定です。準備が整い次第、使用している道具を掲載します。</div>`
+        }
+      </section>
+    `;
+  }
+
+  function renderCategoryView(catId, subCategory = null) {
+    const cat = getCategoryById(catId);
+    if (!cat) {
+      renderNotFound("指定されたカテゴリーが見つかりませんでした。");
+      return;
+    }
+    if (!isCategoryVisible(cat)) {
+      renderNotFound(`「${cat.ja || cat.label}」は現在準備中です。`);
+      return;
+    }
+
+    if (cat.type === "gear" && !subCategory) {
+      renderGearCategoryIndexView(cat);
+      return;
+    }
+
+    const allItems = getItems(cat.id);
+
+    if (cat.type === "gear") {
+      const isAll = subCategory === "all";
+      const scopedItems = getGearScopedItems(allItems, subCategory);
+      const filtered = filterCategoryItems(cat, scopedItems);
+      const displayTitle = isAll ? "すべて表示" : subCategory;
+      const countLabel = `${filtered.length} / ${scopedItems.length}件`;
+
+      const cardsHtml =
+        scopedItems.length === 0
+          ? `<div class="empty-state"><p>該当するカテゴリーの道具がありません。</p><a href="#/category/${encodeURIComponent(cat.id)}" class="btn-minimal">カテゴリー一覧へ戻る →</a></div>`
+          : filtered.length > 0
+            ? `<div class="item-list">${filtered.map((item) => renderCategoryItemCard(cat, item)).join("")}</div>`
+            : `<div class="empty-state">該当する項目がありません。検索条件を変更してお試しください。</div>`;
+
+      const searchControlsHtml =
+        scopedItems.length > 0
+          ? `
+            <section class="filter-controls" aria-label="検索">
+              <div class="search-wrap">
+                <input
+                  type="search"
+                  id="cat-search-input"
+                  class="search-input"
+                  placeholder="道具名・キーワードで絞り込む"
+                  value="${escapeHtml(state.searchQuery)}"
+                  autocomplete="off"
+                  aria-label="キーワード検索"
+                >
+                <button type="button" id="cat-search-clear" class="search-clear" aria-label="検索をクリア" ${state.searchQuery ? "" : "hidden"}>×</button>
+              </div>
+            </section>
+          `
+          : "";
+
+      els.appMain.innerHTML = `
+        <div class="page-topbar">
+          <a href="#/category/${encodeURIComponent(cat.id)}" class="text-link-arrow"><span aria-hidden="true">←</span> カテゴリー一覧へ戻る</a>
+        </div>
+
+        <header class="page-header">
+          <div class="detail-kicker">
+            <span class="selvedge-dot" aria-hidden="true"></span>
+            <span>${escapeHtml(cat.label)}</span>
+          </div>
+          <div class="page-title-row">
+            <h1 class="page-title page-title--ja">${escapeHtml(displayTitle)}</h1>
+            <span class="page-count">${escapeHtml(countLabel)}</span>
+          </div>
+          ${cat.ja ? `<p class="page-subtitle">${escapeHtml(cat.ja)}</p>` : ""}
+        </header>
+
+        ${searchControlsHtml}
+
+        <div id="cat-results">
+          ${cardsHtml}
+        </div>
+      `;
+      return;
+    }
+
+    const filtered = filterCategoryItems(cat, allItems);
+    const listClass =
+      cat.type === "recipe"
+        ? "recipe-list"
+        : cat.type === "ingredients"
+          ? "ing-list"
+          : cat.type === "haul"
+            ? "haul-list"
+            : "item-list";
+
+    const cardsHtml =
+      filtered.length > 0
+        ? `<div class="${listClass}">${filtered.map((item) => renderCategoryItemCard(cat, item)).join("")}</div>`
+        : `<div class="empty-state">${
+            cat.type === "ingredients"
+              ? "該当する食材がありません。条件を変更してお試しください。"
+              : cat.type === "haul"
+                ? "該当する購入品記事がありません。条件を変更してお試しください。"
+                : "該当する項目がありません。条件を変更してお試しください。"
+          }</div>`;
+
+    let filterControlsHtml = "";
+    if (cat.type === "recipe") {
+      filterControlsHtml = buildRecipeFilterControlsHtml(allItems.length, filtered.length);
+    } else if (cat.type === "ingredients") {
+      filterControlsHtml = buildIngredientFilterControlsHtml(allItems, filtered.length);
+    } else if (cat.type === "haul") {
+      filterControlsHtml = buildHaulFilterControlsHtml(allItems.length, filtered.length);
+    } else {
+      const subTags = getSubTagsForCategory(cat, allItems);
+      if (!subTags.includes(state.activeSubTag)) {
+        state.activeSubTag = "すべて";
+      }
+      const chipsHtml =
+        subTags.length > 1
+          ? subTags
+              .map((tag) => {
+                const activeClass = state.activeSubTag === tag ? "is-active" : "";
+                return `<button type="button" class="chip ${activeClass}" data-subtag="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`;
+              })
+              .join("")
+          : "";
+      filterControlsHtml = `
+        <section class="filter-controls" aria-label="検索と絞り込み">
+          <div class="search-wrap">
+            <input
+              type="search"
+              id="cat-search-input"
+              class="search-input"
+              placeholder="キーワードで絞り込む"
+              value="${escapeHtml(state.searchQuery)}"
+              autocomplete="off"
+              aria-label="キーワード検索"
+            >
+            <button type="button" id="cat-search-clear" class="search-clear" aria-label="検索をクリア" ${state.searchQuery ? "" : "hidden"}>×</button>
+          </div>
+          <div id="cat-subtag-bar" class="subtag-bar">${chipsHtml}</div>
+        </section>
+      `;
+    }
+
+    const countLabel =
+      cat.type === "recipe"
+        ? `${allItems.length}品中 ${filtered.length}件`
+        : cat.type === "ingredients" || cat.type === "haul"
+          ? `全${allItems.length}件中 ${filtered.length}件`
+          : `${filtered.length} / ${allItems.length}件`;
+
+    els.appMain.innerHTML = `
+      <div class="page-topbar">
+        <a href="#/" class="text-link-arrow"><span aria-hidden="true">←</span> Home</a>
+      </div>
+
+      <header class="page-header">
+        <div class="page-title-row">
+          <h1 class="page-title">${escapeHtml(cat.label)}</h1>
+          <span class="page-count">${escapeHtml(countLabel)}</span>
+        </div>
+        ${cat.ja ? `<p class="page-subtitle">${escapeHtml(cat.ja)}</p>` : ""}
+        ${renderCategoryConcept(cat.concept)}
+      </header>
+
+      ${filterControlsHtml}
+
+      <div id="cat-results">
+        ${cardsHtml}
+      </div>
+    `;
+  }
+
+  function updateCategoryResultsInPlace(catId, subCategory = null) {
+    const cat = getCategoryById(catId);
+    if (!cat || !isCategoryVisible(cat)) return;
+    const allItems = getItems(cat.id);
+    const scopedItems = cat.type === "gear" ? getGearScopedItems(allItems, subCategory) : allItems;
+    const filtered = filterCategoryItems(cat, scopedItems);
+
+    const resultsEl = document.getElementById("cat-results");
+    const countEl = document.querySelector(".page-count");
+    const clearEl = document.getElementById("cat-search-clear");
+
+    if (clearEl) {
+      clearEl.hidden = state.searchQuery.length === 0;
+    }
+
+    if (cat.type === "recipe") {
+      const countLabel = `${allItems.length}品中 ${filtered.length}件`;
+      if (countEl) countEl.textContent = countLabel;
+
+      const filterCountEl = document.getElementById("filter-count-text");
+      if (filterCountEl) filterCountEl.textContent = countLabel;
+
+      const resetBtn = document.getElementById("filter-reset-btn");
+      if (resetBtn) resetBtn.hidden = !hasActiveRecipeFilters();
+
+      document.querySelectorAll("[data-recipe-sort]").forEach((btn) => {
+        const active = btn.getAttribute("data-recipe-sort") === state.recipeSortOrder;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      const isAllSelected = state.selectedTier1.size === 0 && state.selectedTier2.size === 0;
+      const allBtn = document.querySelector("[data-recipe-clear-all]");
+      if (allBtn) allBtn.classList.toggle("is-active", isAllSelected);
+
+      document.querySelectorAll("[data-tier1-tag]").forEach((btn) => {
+        btn.classList.toggle("is-active", state.selectedTier1.has(btn.getAttribute("data-tier1-tag")));
+      });
+      document.querySelectorAll("[data-tier2-tag]").forEach((btn) => {
+        btn.classList.toggle("is-active", state.selectedTier2.has(btn.getAttribute("data-tier2-tag")));
+      });
+
+      const tier2Count = state.selectedTier2.size;
+      const tier2Toggle = document.getElementById("tier2-toggle");
+      const tier2ToggleText = document.getElementById("tier2-toggle-text");
+      const tier2ToggleArrow = document.getElementById("tier2-toggle-arrow");
+      const tier2Panel = document.getElementById("tier2-panel");
+
+      if (tier2Toggle) {
+        tier2Toggle.classList.toggle("has-selection", tier2Count > 0);
+        tier2Toggle.setAttribute("aria-expanded", state.tier2Open ? "true" : "false");
+      }
+      if (tier2ToggleText) {
+        tier2ToggleText.textContent =
+          tier2Count > 0
+            ? `食材・ジャンルでさらに絞り込む (${tier2Count})`
+            : "食材・ジャンルでさらに絞り込む";
+      }
+      if (tier2ToggleArrow) {
+        tier2ToggleArrow.textContent = state.tier2Open ? "▴" : "▾";
+      }
+      if (tier2Panel) {
+        tier2Panel.hidden = !state.tier2Open;
+      }
+
+      if (resultsEl) {
+        resultsEl.innerHTML =
+          filtered.length > 0
+            ? `<div class="recipe-list">${filtered.map((item) => renderCategoryItemCard(cat, item)).join("")}</div>`
+            : `<div class="empty-state">該当するレシピがありません。条件を変更してお試しください。</div>`;
+      }
+      return;
+    }
+
+    if (cat.type === "ingredients") {
+      const countLabel = `全${allItems.length}件中 ${filtered.length}件`;
+      if (countEl) countEl.textContent = countLabel;
+
+      const filterCountEl = document.getElementById("filter-count-text");
+      if (filterCountEl) filterCountEl.textContent = countLabel;
+
+      const resetBtn = document.getElementById("filter-reset-btn");
+      if (resetBtn) resetBtn.hidden = !hasActiveIngredientFilters();
+
+      const isAllSelected =
+        state.selectedIngredientStores.size === 0 && state.selectedIngredientCategories.size === 0;
+      const allBtn = document.querySelector("[data-ing-clear-all]");
+      if (allBtn) {
+        allBtn.classList.toggle("is-active", isAllSelected);
+        allBtn.setAttribute("aria-pressed", isAllSelected ? "true" : "false");
+      }
+
+      document.querySelectorAll("[data-ing-store]").forEach((btn) => {
+        const active = state.selectedIngredientStores.has(btn.getAttribute("data-ing-store"));
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      document.querySelectorAll("[data-ing-category]").forEach((btn) => {
+        const active = state.selectedIngredientCategories.has(btn.getAttribute("data-ing-category"));
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      if (resultsEl) {
+        resultsEl.innerHTML =
+          filtered.length > 0
+            ? `<div class="ing-list">${filtered.map((item) => renderCategoryItemCard(cat, item)).join("")}</div>`
+            : `<div class="empty-state">該当する食材がありません。条件を変更してお試しください。</div>`;
+      }
+      return;
+    }
+
+    if (cat.type === "haul") {
+      const countLabel = `全${allItems.length}件中 ${filtered.length}件`;
+      if (countEl) countEl.textContent = countLabel;
+
+      const filterCountEl = document.getElementById("filter-count-text");
+      if (filterCountEl) filterCountEl.textContent = countLabel;
+
+      const resetBtn = document.getElementById("filter-reset-btn");
+      if (resetBtn) resetBtn.hidden = state.searchQuery.trim().length === 0;
+
+      document.querySelectorAll("[data-haul-sort]").forEach((btn) => {
+        const active = btn.getAttribute("data-haul-sort") === state.haulSortOrder;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      if (resultsEl) {
+        resultsEl.innerHTML =
+          filtered.length > 0
+            ? `<div class="haul-list">${filtered.map((item) => renderCategoryItemCard(cat, item)).join("")}</div>`
+            : `<div class="empty-state">該当する購入品記事がありません。条件を変更してお試しください。</div>`;
+      }
+      return;
+    }
+
+    if (countEl) {
+      countEl.textContent = `${filtered.length} / ${scopedItems.length}件`;
+    }
+    const subtagBarEl = document.getElementById("cat-subtag-bar");
+    if (subtagBarEl) {
+      subtagBarEl.querySelectorAll("[data-subtag]").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.getAttribute("data-subtag") === state.activeSubTag);
+      });
+    }
+    if (resultsEl) {
+      resultsEl.innerHTML =
+        filtered.length > 0
+          ? `<div class="item-list">${filtered.map((item) => renderCategoryItemCard(cat, item)).join("")}</div>`
+          : `<div class="empty-state">該当する項目がありません。検索条件を変更してお試しください。</div>`;
+    }
+  }
+
+  /* ---------- Detail Views ---------- */
+
+  function groupIngredients(ingredients) {
+    const groups = [];
+    const map = new Map();
+    (ingredients || []).forEach((ing) => {
+      const groupName = (ing.group && ing.group.trim()) || "材料";
+      if (!map.has(groupName)) {
+        const list = [];
+        map.set(groupName, list);
+        groups.push({ name: groupName, items: list });
+      }
+      map.get(groupName).push(ing);
+    });
+    return groups;
+  }
+
+  function renderIngredientRow(ing) {
+    const name = ing.name || "";
+    const product = ing.product ? ing.product.trim() : "";
+    const amount = ing.amount || "";
+    const link = ing.link ? ing.link.trim() : "";
+    const safeHref = link ? safeUrl(link) : "#";
+    const hasLink = Boolean(link && safeHref !== "#");
+    const linkLabel = (ing.linkLabel && ing.linkLabel.trim()) || "商品を見る";
+
+    return `
+      <li
+        class="ingredient-item"
+        data-ing-name="${escapeHtml(name)}"
+        data-ing-product="${escapeHtml(product)}"
+        data-ing-amount="${escapeHtml(amount)}"
+      >
+        <div class="ingredient-left">
+          <label class="ingredient-check-wrap">
+            <input type="checkbox" class="ingredient-check">
+            <span class="ingredient-text">
+              <span class="ingredient-name">${escapeHtml(name)}</span>
+              ${product ? `<span class="ingredient-product">（${escapeHtml(product)}）</span>` : ""}
+            </span>
+          </label>
+          ${
+            hasLink
+              ? `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" class="ing-link">${escapeHtml(linkLabel)} <span aria-hidden="true">↗</span></a>`
+              : ""
+          }
+        </div>
+        <span class="ingredient-amount">${escapeHtml(amount)}</span>
+      </li>
+    `;
+  }
+
+  function buildShoppingMemoText(recipeTitle, servings) {
+    const allItems = Array.from(document.querySelectorAll(".ingredient-item"));
+    const checkedItems = allItems.filter((li) => {
+      const cb = li.querySelector(".ingredient-check");
+      return cb && cb.checked;
+    });
+    const items = checkedItems.length > 0 ? checkedItems : allItems;
+
+    if (items.length === 0) {
+      return { count: 0, text: "" };
+    }
+
+    const header = servings ? `【${recipeTitle}（${servings}）】` : `【${recipeTitle}】`;
+    const lines = items.map((li) => {
+      const name = li.getAttribute("data-ing-name") || "";
+      const product = li.getAttribute("data-ing-product") || "";
+      const amount = li.getAttribute("data-ing-amount") || "";
+      const productPart = product ? `（${product}）` : "";
+      const amountPart = amount ? `：${amount}` : "";
+      return `□ ${name}${productPart}${amountPart}`;
+    });
+
+    return { count: items.length, text: [header, ...lines].join("\n") };
+  }
+
+  function renderRecipeDetail(cat, recipe) {
+    const shareUrl = buildFullUrl(getItemUrlHash(cat, recipe));
+    const backHref = `#/category/${encodeURIComponent(cat.id)}`;
+    const backLabel = cat.ja || cat.label;
+    const time = getRecipeTime(recipe);
+
+    const groupedIngredients = groupIngredients(recipe.ingredients);
+    const ingredientsHtml = groupedIngredients
+      .map(
+        (grp) => `
+          <div class="ingredient-group">
+            <h3 class="ingredient-group-title">${escapeHtml(grp.name)}</h3>
+            <ul class="ingredients-list">
+              ${grp.items.map(renderIngredientRow).join("")}
+            </ul>
+          </div>
+        `
+      )
+      .join("");
+
+    const stepsHtml = (recipe.steps || [])
+      .map(
+        (step, idx) => `
+          <li class="step-item">
+            <span class="step-num">${String(idx + 1).padStart(2, "0")}</span>
+            <p class="step-text">${escapeHtml(step)}</p>
+          </li>
+        `
+      )
+      .join("");
+
+    const gearEntries = getAllItemsByType("gear");
+    const usedGear = (recipe.usedGearIds || [])
+      .map((gid) => gearEntries.find((entry) => entry.item.id === gid))
+      .filter(Boolean);
+
+    const usedGearHtml =
+      usedGear.length > 0
+        ? `
+          <section class="detail-section" aria-labelledby="used-gear-heading">
+            <h2 id="used-gear-heading" class="detail-subheading">このレシピで使った道具</h2>
+            <div class="related-list">
+              ${usedGear
+                .map(({ cat: gearCat, item: g }) => {
+                  const gearHref = getItemUrlHash(gearCat, g);
+                  const gearLinks = getItemLinks(g);
+                  return `
+                    <div class="gear-inline-card">
+                      ${g.brand || g.category ? `<div class="gear-inline-brand">${escapeHtml([g.brand, g.category].filter(Boolean).join(" · "))}</div>` : ""}
+                      <a href="${escapeHtml(gearHref)}" class="gear-inline-name">${escapeHtml(g.name)}</a>
+                      ${g.review ? `<p class="gear-inline-review">${escapeHtml(g.review)}</p>` : ""}
+                      <div class="item-actions">
+                        ${renderAffiliateButtons(gearLinks)}
+                        <a href="${escapeHtml(gearHref)}" class="text-link-arrow">詳細 <span aria-hidden="true">→</span></a>
+                      </div>
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>
+          </section>
+        `
+        : "";
+
+    const tipsHtml =
+      recipe.tips && recipe.tips.trim() !== ""
+        ? `
+          <section class="detail-section" aria-labelledby="tips-heading">
+            <h2 id="tips-heading" class="detail-subheading">ポイント・コツ</h2>
+            <div class="tips-box">${escapeHtml(recipe.tips)}</div>
+          </section>
+        `
+        : "";
+
+    const reelUrl = recipe.instagramUrl ? safeUrl(recipe.instagramUrl) : "#";
+    const hasReelUrl = reelUrl !== "#";
+
+    els.appMain.innerHTML = `
+      <div class="page-topbar">
+        <a href="${escapeHtml(backHref)}" class="text-link-arrow"><span aria-hidden="true">←</span> ${escapeHtml(backLabel)}</a>
+      </div>
+
+      <article class="detail-article" data-recipe-title="${escapeHtml(recipe.title)}" data-recipe-servings="${escapeHtml(recipe.servings || "")}">
+        <div class="detail-kicker">
+          <span class="selvedge-dot" aria-hidden="true"></span>
+          <span>${escapeHtml(cat.label)}</span>
+        </div>
+        <h1 class="detail-title">${escapeHtml(recipe.title)}</h1>
+        ${recipe.subtitle ? `<p class="detail-subtitle">${escapeHtml(recipe.subtitle)}</p>` : ""}
+
+        ${
+          recipe.date || (recipe.vlogDate && !/^https?:\/\//i.test(String(recipe.vlogDate).trim()))
+            ? `
+              <div class="detail-meta-strip">
+                ${recipe.date ? `<span>投稿日：${escapeHtml(recipe.date)}</span>` : ""}
+                ${
+                  recipe.vlogDate && !/^https?:\/\//i.test(String(recipe.vlogDate).trim())
+                    ? `<span>Vlog撮影日：${escapeHtml(recipe.vlogDate)}</span>`
+                    : ""
+                }
+              </div>
+            `
+            : ""
+        }
+
+        ${recipe.summary ? `<p class="detail-summary">${escapeHtml(recipe.summary)}</p>` : ""}
+
+        ${
+          resolveImageSrc(recipe.image, "recipes")
+            ? `<div class="recipe-detail-photo"><img src="${escapeHtml(resolveImageSrc(recipe.image, "recipes"))}" alt="${escapeHtml(recipe.title)}" loading="lazy" onerror="this.parentElement.hidden=true;"></div>`
+            : ""
+        }
+
+        ${
+          hasReelUrl
+            ? `<div class="detail-cta-row"><a href="${escapeHtml(reelUrl)}" target="_blank" rel="noopener noreferrer" class="btn-minimal btn-minimal--accent btn-minimal--sm">リールを見る ↗</a></div>`
+            : ""
+        }
+
+        ${renderClickableRecipeTags(recipe)}
+
+        <section class="detail-section" aria-labelledby="ingredients-heading">
+          <div class="detail-subheading-row">
+            <h2 id="ingredients-heading" class="detail-subheading-text">材料</h2>
+            <button type="button" id="copy-shopping-memo" class="btn-minimal btn-minimal--sm">買い物メモ用にコピー</button>
+          </div>
+          ${ingredientsHtml}
+        </section>
+
+        <section class="detail-section" aria-labelledby="steps-heading">
+          <h2 id="steps-heading" class="detail-subheading">作り方</h2>
+          <ol class="steps-list">${stepsHtml}</ol>
+        </section>
+
+        ${tipsHtml}
+
+        ${usedGearHtml}
+      </article>
+    `;
+  }
+
+  function renderGearDetail(cat, item) {
+    const shareUrl = buildFullUrl(getItemUrlHash(cat, item));
+    const gearCatName = item.category && String(item.category).trim() ? String(item.category).trim() : "";
+    const backHref = gearCatName
+      ? `#/category/${encodeURIComponent(cat.id)}/${encodeURIComponent(gearCatName)}`
+      : `#/category/${encodeURIComponent(cat.id)}`;
+    const backLabel = gearCatName || cat.ja || cat.label;
+    const links = getItemLinks(item);
+
+    const relatedRecipes = getAllItemsByType("recipe").filter(
+      ({ item: r }) => Array.isArray(r.usedGearIds) && r.usedGearIds.includes(item.id)
+    );
+
+    const relatedRecipesHtml = `
+      <section class="detail-section" aria-labelledby="related-recipes-heading">
+        <h2 id="related-recipes-heading" class="detail-subheading">この道具を使っているレシピ</h2>
+        ${
+          relatedRecipes.length > 0
+            ? `
+              <ul class="latest-list">
+                ${relatedRecipes
+                  .map(({ cat: rCat, item: r }) => {
+                    const rHref = getItemUrlHash(rCat, r);
+                    const meta = [getRecipeTime(r), r.servings, r.date].filter(Boolean).join(" · ");
+                    return `
+                      <li class="latest-item">
+                        <a href="${escapeHtml(rHref)}" class="latest-row">
+                          <div class="latest-main">
+                            ${meta ? `<div class="latest-meta"><span>${escapeHtml(meta)}</span></div>` : ""}
+                            <div class="latest-title">${escapeHtml(r.title)}</div>
+                          </div>
+                          <span class="latest-arrow" aria-hidden="true">→</span>
+                        </a>
+                      </li>
+                    `;
+                  })
+                  .join("")}
+              </ul>
+            `
+            : `<p class="item-summary">この道具を紐づけたレシピはまだありません。</p>`
+        }
+      </section>
+    `;
+
+    els.appMain.innerHTML = `
+      <div class="page-topbar">
+        <a href="${escapeHtml(backHref)}" class="text-link-arrow"><span aria-hidden="true">←</span> ${escapeHtml(backLabel)}</a>
+        <button type="button" class="btn-minimal" data-copy-url="${escapeHtml(shareUrl)}">URLをコピー</button>
+      </div>
+
+      <article class="detail-article">
+        ${renderOptionalImage(item, item.name, "detail-hero", "gear")}
+
+        <div class="detail-kicker">
+          <span class="selvedge-dot" aria-hidden="true"></span>
+          <span>${escapeHtml([item.brand, item.category].filter(Boolean).join(" · ") || cat.label)}</span>
+        </div>
+        <h1 class="detail-title">${escapeHtml(item.name)}</h1>
+
+        <div class="detail-meta-strip">
+          ${item.category ? `<span>カテゴリー：${escapeHtml(item.category)}</span>` : ""}
+          ${item.featured ? `<span>定番愛用品</span>` : ""}
+        </div>
+
+        ${item.review ? `<p class="detail-summary">${escapeHtml(item.review)}</p>` : ""}
+
+        <div class="detail-cta-row">
+          ${renderAffiliateButtons(links)}
+          <button type="button" class="btn-minimal" data-copy-url="${escapeHtml(shareUrl)}">URLをコピー</button>
+        </div>
+
+        ${relatedRecipesHtml}
+      </article>
+    `;
+  }
+
+  function renderAppDetail(cat, app) {
+    const shareUrl = buildFullUrl(getItemUrlHash(cat, app));
+    const backHref = `#/category/${encodeURIComponent(cat.id)}`;
+    const backLabel = cat.ja || cat.label;
+
+    const featuresHtml = (app.features || [])
+      .map(
+        (feat) => `
+          <li class="feature-item">
+            <span class="selvedge-dot" aria-hidden="true"></span>
+            <span>${escapeHtml(feat)}</span>
+          </li>
+        `
+      )
+      .join("");
+
+    els.appMain.innerHTML = `
+      <div class="page-topbar">
+        <a href="${escapeHtml(backHref)}" class="text-link-arrow"><span aria-hidden="true">←</span> ${escapeHtml(backLabel)}</a>
+        <button type="button" class="btn-minimal" data-copy-url="${escapeHtml(shareUrl)}">URLをコピー</button>
+      </div>
+
+      <article class="detail-article">
+        ${renderOptionalImage(app, app.title, "detail-hero", "")}
+
+        <div class="detail-kicker">
+          <span class="selvedge-dot" aria-hidden="true"></span>
+          <span>${escapeHtml(app.platform || cat.label)}</span>
+        </div>
+        <h1 class="detail-title">${escapeHtml(app.title)}</h1>
+        ${app.subtitle ? `<p class="detail-subtitle">${escapeHtml(app.subtitle)}</p>` : ""}
+
+        <div class="detail-meta-strip">
+          ${app.status ? `<span>ステータス：${escapeHtml(app.status)}</span>` : ""}
+          ${app.platform ? `<span>環境：${escapeHtml(app.platform)}</span>` : ""}
+        </div>
+
+        ${app.summary ? `<p class="detail-summary">${escapeHtml(app.summary)}</p>` : ""}
+
+        <div class="detail-cta-row">
+          ${renderAffiliateButtons(getItemLinks(app))}
+          <button type="button" class="btn-minimal" data-copy-url="${escapeHtml(shareUrl)}">URLをコピー</button>
+        </div>
+
+        ${renderTagsRow(app.categoryTags)}
+
+        ${
+          featuresHtml
+            ? `
+              <section class="detail-section" aria-labelledby="features-heading">
+                <h2 id="features-heading" class="detail-subheading">主な特徴</h2>
+                <ul class="feature-list">${featuresHtml}</ul>
+              </section>
+            `
+            : ""
+        }
+      </article>
+    `;
+  }
+
+  function renderGenericDetail(cat, item) {
+    const shareUrl = buildFullUrl(getItemUrlHash(cat, item));
+    const backHref = `#/category/${encodeURIComponent(cat.id)}`;
+    const backLabel = cat.ja || cat.label;
+    const title = getItemTitle(item);
+    const bodyParagraphs = Array.isArray(item.body)
+      ? item.body
+      : typeof item.body === "string" && item.body.trim() !== ""
+        ? item.body.split("\n\n")
+        : [];
+    const listItems = item.points || item.features || item.items || [];
+    const links = getItemLinks(item);
+
+    els.appMain.innerHTML = `
+      <div class="page-topbar">
+        <a href="${escapeHtml(backHref)}" class="text-link-arrow"><span aria-hidden="true">←</span> ${escapeHtml(backLabel)}</a>
+        <button type="button" class="btn-minimal" data-copy-url="${escapeHtml(shareUrl)}">URLをコピー</button>
+      </div>
+
+      <article class="detail-article">
+        ${renderOptionalImage(item, title, "detail-hero", "")}
+
+        <div class="detail-kicker">
+          <span class="selvedge-dot" aria-hidden="true"></span>
+          <span>${escapeHtml(cat.label)}</span>
+        </div>
+        <h1 class="detail-title">${escapeHtml(title)}</h1>
+        ${item.subtitle ? `<p class="detail-subtitle">${escapeHtml(item.subtitle)}</p>` : ""}
+
+        ${
+          item.date || item.status
+            ? `
+              <div class="detail-meta-strip">
+                ${item.date ? `<span>${escapeHtml(item.date)}</span>` : ""}
+                ${item.status ? `<span>${escapeHtml(item.status)}</span>` : ""}
+              </div>
+            `
+            : ""
+        }
+
+        ${item.summary ? `<p class="detail-summary">${escapeHtml(item.summary)}</p>` : ""}
+        ${bodyParagraphs.map((p) => `<p class="detail-summary">${escapeHtml(p)}</p>`).join("")}
+
+        ${
+          links.length > 0
+            ? `<div class="detail-cta-row">${renderAffiliateButtons(links)}</div>`
+            : ""
+        }
+
+        ${renderTagsRow(getItemCategoryTags(item, cat))}
+
+        ${
+          Array.isArray(listItems) && listItems.length > 0
+            ? `
+              <section class="detail-section">
+                <ul class="feature-list">
+                  ${listItems
+                    .map(
+                      (pt) => `
+                        <li class="feature-item">
+                          <span class="selvedge-dot" aria-hidden="true"></span>
+                          <span>${escapeHtml(typeof pt === "string" ? pt : pt.label || pt.title || "")}</span>
+                        </li>
+                      `
+                    )
+                    .join("")}
+                </ul>
+              </section>
+            `
+            : ""
+        }
+      </article>
+    `;
+  }
+
+  function renderHaulItemCard(p) {
+    const imgSrc = resolveImageSrc(p.image, "ingredients");
+    const linkUrl = p.link ? safeUrl(p.link) : "#";
+    const hasLink = Boolean(p.link && linkUrl !== "#");
+    const linkLabel = (p.linkLabel && String(p.linkLabel).trim()) || "商品を見る";
+    const priceText = typeof p.price === "number" ? formatYen(p.price) : "";
+    const qtyParts = [p.quantity, p.unitPriceNote ? `（${p.unitPriceNote}）` : ""].filter(Boolean).join(" ");
+
+    return `
+      <article class="haul-item-card ${imgSrc ? "has-thumb" : "is-text-only"}">
+        ${
+          imgSrc
+            ? `<div class="haul-item-thumb"><img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.name || "")}" loading="lazy" onerror="const card=this.closest('.haul-item-card');this.parentElement.remove();if(card){card.classList.remove('has-thumb');card.classList.add('is-text-only');}"></div>`
+            : ""
+        }
+        <div class="haul-item-body">
+          ${p.brand ? `<div class="haul-item-brand">${escapeHtml(p.brand)}</div>` : ""}
+          <div class="haul-item-head">
+            <h3 class="haul-item-name">${escapeHtml(p.name || "")}</h3>
+            ${priceText ? `<span class="haul-item-price">${escapeHtml(priceText)}</span>` : ""}
+          </div>
+          ${qtyParts ? `<div class="haul-item-qty">${escapeHtml(qtyParts)}</div>` : ""}
+          ${p.memo ? `<p class="haul-item-memo">${escapeHtml(p.memo)}</p>` : ""}
+          ${
+            hasLink
+              ? `<div class="haul-item-actions"><a href="${escapeHtml(linkUrl)}" target="_blank" rel="noopener noreferrer" class="btn-minimal btn-minimal--sm"><span>${escapeHtml(linkLabel)}</span><span aria-hidden="true">↗</span></a></div>`
+              : ""
+          }
+        </div>
+      </article>
+    `;
+  }
+
+  function renderHaulDetail(cat, haul) {
+    const shareUrl = buildFullUrl(getItemUrlHash(cat, haul));
+    const backHref = `#/category/${encodeURIComponent(cat.id)}`;
+    const backLabel = cat.ja || cat.label;
+    const countText = formatHaulCountLabel(haul);
+
+    const summaryStats = [
+      typeof haul.subtotal === "number" ? { label: "小計（税抜）", value: formatYen(haul.subtotal) } : null,
+      typeof haul.tax === "number" ? { label: "消費税", value: formatYen(haul.tax) } : null,
+      haul.store ? { label: "購入店舗", value: haul.store } : null
+    ].filter(Boolean);
+
+    const sectionsHtml = (Array.isArray(haul.sections) ? haul.sections : [])
+      .map((sec) => {
+        const itemsHtml = (Array.isArray(sec.items) ? sec.items : []).map(renderHaulItemCard).join("");
+        return `
+          <section class="detail-section">
+            <h2 class="detail-subheading">${escapeHtml(sec.heading || "")}</h2>
+            ${sec.note ? `<p class="haul-section-note">${escapeHtml(sec.note)}</p>` : ""}
+            <div class="haul-items-list">${itemsHtml}</div>
+          </section>
+        `;
+      })
+      .join("");
+
+    els.appMain.innerHTML = `
+      <div class="page-topbar">
+        <a href="${escapeHtml(backHref)}" class="text-link-arrow"><span aria-hidden="true">←</span> ${escapeHtml(backLabel)}</a>
+        <button type="button" class="btn-minimal btn-minimal--sm" data-copy-url="${escapeHtml(shareUrl)}">URLをコピー</button>
+      </div>
+
+      <article class="detail-article">
+        <div class="detail-kicker">
+          <span class="selvedge-dot" aria-hidden="true"></span>
+          <span>${escapeHtml(cat.label)}</span>
+          ${haul.date ? `<span class="haul-detail-date">${escapeHtml(haul.date)}</span>` : ""}
+          ${haul.store ? `<span class="tag-label tag-label--sm">${escapeHtml(haul.store)}</span>` : ""}
+        </div>
+
+        <h1 class="detail-title">${escapeHtml(haul.title || "")}</h1>
+        ${haul.subtitle ? `<p class="detail-subtitle">${escapeHtml(haul.subtitle)}</p>` : ""}
+        ${renderTagsRow(haul.tags, true)}
+
+        <section class="haul-receipt-card" aria-label="お会計サマリー">
+          <div class="haul-receipt-top">
+            <div>
+              <div class="haul-receipt-label">お会計合計（税込）</div>
+              <div class="haul-receipt-total">${escapeHtml(typeof haul.totalPrice === "number" ? formatYen(haul.totalPrice) : "—")}</div>
+            </div>
+            <div class="haul-receipt-count">
+              <div class="haul-receipt-label">購入点数</div>
+              <div class="haul-receipt-count-val">${escapeHtml(countText)}</div>
+            </div>
+          </div>
+          ${
+            summaryStats.length > 0
+              ? `<div class="haul-receipt-grid">${summaryStats
+                  .map(
+                    (s) => `
+                      <div class="haul-receipt-stat">
+                        <span class="haul-receipt-stat-label">${escapeHtml(s.label)}</span>
+                        <span class="haul-receipt-stat-val">${escapeHtml(s.value)}</span>
+                      </div>
+                    `
+                  )
+                  .join("")}</div>`
+              : ""
+          }
+          ${
+            haul.discountText
+              ? `<div class="haul-receipt-discount"><span class="haul-receipt-discount-kicker">割引・特典</span><span>${escapeHtml(haul.discountText)}</span></div>`
+              : ""
+          }
+        </section>
+
+        ${haul.intro ? `<p class="detail-summary haul-intro">${escapeHtml(haul.intro)}</p>` : ""}
+
+        ${sectionsHtml}
+
+        ${
+          haul.summaryNote
+            ? `
+              <section class="detail-section" aria-labelledby="haul-summary-heading">
+                <h2 id="haul-summary-heading" class="detail-subheading">まとめ</h2>
+                <div class="tips-box">${escapeHtml(haul.summaryNote)}</div>
+              </section>
+            `
+            : ""
+        }
+      </article>
+    `;
+  }
+
+  function renderDetailByCategoryAndItem(cat, item) {
+    if (cat.type === "recipe") {
+      renderRecipeDetail(cat, item);
+    } else if (cat.type === "haul") {
+      renderHaulDetail(cat, item);
+    } else if (cat.type === "gear") {
+      renderGearDetail(cat, item);
+    } else if (cat.type === "app") {
+      renderAppDetail(cat, item);
+    } else {
+      renderGenericDetail(cat, item);
+    }
+  }
+
+  /* ---------- Story Links View (#/links) ---------- */
+
+  function buildLinksViewState() {
+    const visibleCategories = getVisibleCategories();
+    const selectedCat =
+      state.linksCategory === "all"
+        ? null
+        : visibleCategories.find((c) => c.id === state.linksCategory) || null;
+    if (state.linksCategory !== "all" && !selectedCat) {
+      state.linksCategory = "all";
+    }
+
+    const isRecipeCategorySelected = Boolean(selectedCat && selectedCat.type === "recipe");
+    const targetCategories = selectedCat ? [selectedCat] : visibleCategories;
+
+    const groups = [];
+    if (!selectedCat) {
+      groups.push({
+        title: "Home & Categories",
+        items: [
+          { title: "Home", hash: "#/", date: "" },
+          ...visibleCategories.map((cat) => ({
+            title: `${cat.label}${cat.ja ? `（${cat.ja}）` : ""}`,
+            hash: `#/category/${encodeURIComponent(cat.id)}`,
+            date: ""
+          }))
+        ]
+      });
+    }
+
+    targetCategories.forEach((cat) => {
+      if (cat.type === "gear") {
+        const allGearItems = getItems(cat.id);
+        const gearGroups = getGearCategoryGroups(allGearItems);
+        const gearCategoryUrls = [
+          {
+            title: `${cat.label} — カテゴリー選択`,
+            hash: `#/category/${encodeURIComponent(cat.id)}`,
+            date: ""
+          },
+          {
+            title: `${cat.label} — すべて表示（全${allGearItems.length}件）`,
+            hash: `#/category/${encodeURIComponent(cat.id)}/all`,
+            date: ""
+          },
+          ...gearGroups.map((grp) => ({
+            title: `${cat.label} — ${grp.name}（${grp.count}件）`,
+            hash: `#/category/${encodeURIComponent(cat.id)}/${encodeURIComponent(grp.name)}`,
+            date: ""
+          }))
+        ];
+        groups.push({
+          title: `${cat.label} カテゴリー別 URL`,
+          items: gearCategoryUrls
+        });
+      }
+
+      let items = [...getItems(cat.id)];
+
+      if (cat.type === "recipe" && isRecipeCategorySelected && state.linksRecipeTag !== "すべて") {
+        items = items.filter((item) => {
+          const tagSet = new Set([
+            ...(Array.isArray(item.tier1) ? item.tier1 : []),
+            ...(Array.isArray(item.categoryTags) ? item.categoryTags : [])
+          ]);
+          return tagSet.has(state.linksRecipeTag);
+        });
+      }
+
+      const hasDatedItems = items.some((it) => parseDateValue(it?.date) !== -Infinity);
+      if (cat.type === "recipe" || hasDatedItems) {
+        items.sort((a, b) => compareItemsByDate(a, b, state.linksSortOrder));
+      }
+
+      groups.push({
+        title: `${cat.label}${cat.ja ? ` — ${cat.ja}` : ""}`,
+        items: items.map((item) => ({
+          title: getItemTitle(item),
+          hash: getItemUrlHash(cat, item),
+          date: item.date ? String(item.date).trim() : ""
+        }))
+      });
+    });
+
+    const visibleGroups = groups.filter((g) => g.items.length > 0);
+    const totalCount = visibleGroups.reduce((sum, g) => sum + g.items.length, 0);
+    const showSortToggle =
+      !selectedCat ||
+      isRecipeCategorySelected ||
+      visibleGroups.some((g) => g.items.some((it) => it.date));
+
+    return {
+      visibleCategories,
+      isRecipeCategorySelected,
+      visibleGroups,
+      totalCount,
+      showSortToggle
+    };
+  }
+
+  function renderLinksControlsHtml(viewState) {
+    const { visibleCategories, isRecipeCategorySelected, totalCount, showSortToggle } = viewState;
+    const categoryChipsHtml = [
+      `<button type="button" class="chip ${state.linksCategory === "all" ? "is-active" : ""}" data-links-category="all">すべて</button>`,
+      ...visibleCategories.map((cat) => {
+        const activeClass = state.linksCategory === cat.id ? "is-active" : "";
+        return `<button type="button" class="chip ${activeClass}" data-links-category="${escapeHtml(cat.id)}">${escapeHtml(cat.label)}</button>`;
+      })
+    ].join("");
+
+    const tier1List = state.filters.tier1 || [];
+    const tier1BarHtml =
+      isRecipeCategorySelected && tier1List.length > 0
+        ? `
+          <div id="links-tier1-bar" class="subtag-bar links-subtag-bar" aria-label="レシピタグで絞り込み">
+            ${[
+              `<button type="button" class="chip chip--sm ${state.linksRecipeTag === "すべて" ? "is-active" : ""}" data-links-tier1="すべて">すべて</button>`,
+              ...tier1List.map((tag) => {
+                const activeClass = state.linksRecipeTag === tag ? "is-active" : "";
+                return `<button type="button" class="chip chip--sm ${activeClass}" data-links-tier1="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`;
+              })
+            ].join("")}
+          </div>
+        `
+        : "";
+
+    const sortToggleHtml = showSortToggle
+      ? `
+        <div class="sort-toggle" role="group" aria-label="投稿日付の並び順">
+          <button
+            type="button"
+            class="sort-btn ${state.linksSortOrder === "desc" ? "is-active" : ""}"
+            data-links-sort="desc"
+            aria-pressed="${state.linksSortOrder === "desc" ? "true" : "false"}"
+          >新しい順</button>
+          <button
+            type="button"
+            class="sort-btn ${state.linksSortOrder === "asc" ? "is-active" : ""}"
+            data-links-sort="asc"
+            aria-pressed="${state.linksSortOrder === "asc" ? "true" : "false"}"
+          >古い順</button>
+        </div>
+      `
+      : "";
+
+    return `
+      <div id="links-category-bar" class="subtag-bar" aria-label="カテゴリー選択">
+        ${categoryChipsHtml}
+      </div>
+      ${tier1BarHtml}
+      <div class="filter-status-row">
+        <div class="filter-status-left">
+          <span id="links-count-text" class="filter-count-text">${totalCount}件</span>
+          ${sortToggleHtml}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderLinksGroupsHtml(visibleGroups) {
+    if (visibleGroups.length === 0) {
+      return `<div class="empty-state">該当するリンクがありません。条件を変更してお試しください。</div>`;
+    }
+
+    return visibleGroups
+      .map((group) => {
+        const rowsHtml = group.items
+          .map((item) => {
+            const fullUrl = buildFullUrl(item.hash);
+            return `
+              <div class="link-row">
+                <div class="link-row-meta">
+                  <div class="link-row-head">
+                    ${item.date ? `<span class="link-row-date">${escapeHtml(item.date)}</span>` : ""}
+                    <span class="link-row-title">${escapeHtml(item.title)}</span>
+                  </div>
+                  <div class="link-row-url">${escapeHtml(fullUrl)}</div>
+                </div>
+                <div class="link-row-actions">
+                  <button type="button" class="btn-minimal btn-minimal--accent" data-copy-url="${escapeHtml(fullUrl)}">コピー</button>
+                  <a href="${escapeHtml(item.hash)}" class="btn-minimal">開く →</a>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        return `
+          <section class="links-group">
+            <div class="links-group-head">
+              <h2 class="links-group-title">${escapeHtml(group.title)}</h2>
+              <span class="links-group-count">${group.items.length}件</span>
+            </div>
+            <div class="link-list">${rowsHtml}</div>
+          </section>
+        `;
+      })
+      .join("");
+  }
+
+  function renderLinksView() {
+    const viewState = buildLinksViewState();
+
+    els.appMain.innerHTML = `
+      <div class="page-topbar">
+        <a href="#/" class="text-link-arrow"><span aria-hidden="true">←</span> Home</a>
+      </div>
+
+      <header class="page-header">
+        <h1 class="page-title">Story Links</h1>
+        <p class="page-subtitle">Instagram ストーリーズのリンクスタンプ用 URL 一覧</p>
+      </header>
+
+      <p class="links-intro">
+        各ページの直リンクを 1 タップでコピーできます。現在の公開 URL に合わせて自動生成されます。
+      </p>
+
+      <section id="links-controls" class="links-controls" aria-label="カテゴリー選択と並び順">
+        ${renderLinksControlsHtml(viewState)}
+      </section>
+
+      <div id="links-results">
+        ${renderLinksGroupsHtml(viewState.visibleGroups)}
+      </div>
+    `;
+  }
+
+  function updateLinksViewInPlace() {
+    const controlsEl = document.getElementById("links-controls");
+    const resultsEl = document.getElementById("links-results");
+    if (!controlsEl || !resultsEl) {
+      renderLinksView();
+      return;
+    }
+    const viewState = buildLinksViewState();
+    controlsEl.innerHTML = renderLinksControlsHtml(viewState);
+    resultsEl.innerHTML = renderLinksGroupsHtml(viewState.visibleGroups);
+  }
+
+  function renderNotFound(message) {
+    els.appMain.innerHTML = `
+      <div class="empty-state">
+        <p>${escapeHtml(message)}</p>
+        <a href="#/" class="btn-minimal">Home へ戻る →</a>
+      </div>
+    `;
+  }
+
+  /* ---------- Render Controller ---------- */
+
+  let lastRouteKey = "";
+
+  function render() {
+    const route = parseRoute();
+    const activeMeta = { view: route.view, id: route.id || null, catId: route.catId || null };
+
+    if (route.view === "home") {
+      renderHomeView();
+    } else if (route.view === "category") {
+      renderCategoryView(route.id, route.subCategory);
+    } else if (route.view === "recipeOrGearOrApp") {
+      const visibleEntries = getAllItemsByType(route.type);
+      const foundVisible = visibleEntries.find((e) => e.item.id === route.id);
+      if (foundVisible) {
+        activeMeta.catId = foundVisible.cat.id;
+        renderDetailByCategoryAndItem(foundVisible.cat, foundVisible.item);
+      } else {
+        const hiddenCat = getCategoriesByType(route.type, true).find((c) => !isCategoryVisible(c));
+        if (hiddenCat) {
+          renderNotFound(`「${hiddenCat.ja || hiddenCat.label}」は現在準備中です。`);
+        } else {
+          renderNotFound("指定されたページが見つかりませんでした。");
+        }
+      }
+    } else if (route.view === "item") {
+      const cat = getCategoryById(route.catId);
+      if (cat && !isCategoryVisible(cat)) {
+        renderNotFound(`「${cat.ja || cat.label}」は現在準備中です。`);
+      } else {
+        const item = cat ? getItems(cat.id).find((it) => it.id === route.id) : null;
+        if (cat && item) {
+          renderDetailByCategoryAndItem(cat, item);
+        } else {
+          renderNotFound("指定されたアイテムが見つかりませんでした。");
+        }
+      }
+    } else if (route.view === "links") {
+      renderLinksView();
+    } else {
+      renderHomeView();
+    }
+
+    renderDrawerNav(activeMeta);
+
+    const routeKey = `${route.view}:${route.type || ""}:${route.catId || ""}:${route.id || ""}:${route.subCategory || ""}`;
+    if (routeKey !== lastRouteKey) {
+      lastRouteKey = routeKey;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  /* ---------- Event Listeners ---------- */
+
+  function resetAllFilters() {
+    state.searchQuery = "";
+    state.activeSubTag = "すべて";
+    state.selectedTier1.clear();
+    state.selectedTier2.clear();
+    state.selectedIngredientStores.clear();
+    state.selectedIngredientCategories.clear();
+  }
+
+  function bindEvents() {
+    window.addEventListener("hashchange", () => {
+      if (state.preserveFiltersOnce) {
+        state.preserveFiltersOnce = false;
+      } else {
+        resetAllFilters();
+        state.tier2Open = false;
+        state.recipeSortOrder = "desc";
+        state.haulSortOrder = "desc";
+        state.linksCategory = "all";
+        state.linksRecipeTag = "すべて";
+        state.linksSortOrder = "desc";
+      }
+      closeDrawer();
+      render();
+    });
+
+    if (els.menuToggle) {
+      els.menuToggle.addEventListener("click", () => {
+        if (state.drawerOpen) closeDrawer();
+        else openDrawer();
+      });
+    }
+
+    if (els.drawerClose) {
+      els.drawerClose.addEventListener("click", closeDrawer);
+    }
+
+    if (els.drawerBackdrop) {
+      els.drawerBackdrop.addEventListener("click", closeDrawer);
+    }
+
+    if (els.drawerNav) {
+      els.drawerNav.addEventListener("click", (event) => {
+        if (event.target.closest("[data-drawer-close]")) {
+          closeDrawer();
+        }
+      });
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && state.drawerOpen) {
+        closeDrawer();
+      }
+    });
+
+    if (els.appMain) {
+      els.appMain.addEventListener("input", (event) => {
+        if (event.target && event.target.id === "cat-search-input") {
+          state.searchQuery = event.target.value || "";
+          const route = parseRoute();
+          if (route.view === "category") {
+            updateCategoryResultsInPlace(route.id, route.subCategory);
+          }
+        }
+      });
+
+      els.appMain.addEventListener("click", (event) => {
+        const clearBtn = event.target.closest("#cat-search-clear");
+        if (clearBtn) {
+          state.searchQuery = "";
+          const inputEl = document.getElementById("cat-search-input");
+          if (inputEl) {
+            inputEl.value = "";
+            inputEl.focus();
+          }
+          const route = parseRoute();
+          if (route.view === "category") {
+            updateCategoryResultsInPlace(route.id, route.subCategory);
+          }
+          return;
+        }
+
+        const resetBtn = event.target.closest("#filter-reset-btn");
+        if (resetBtn) {
+          resetAllFilters();
+          const inputEl = document.getElementById("cat-search-input");
+          if (inputEl) inputEl.value = "";
+          const route = parseRoute();
+          if (route.view === "category") {
+            updateCategoryResultsInPlace(route.id, route.subCategory);
+          }
+          return;
+        }
+
+        const clearAllChip = event.target.closest("[data-recipe-clear-all]");
+        if (clearAllChip) {
+          state.selectedTier1.clear();
+          state.selectedTier2.clear();
+          const route = parseRoute();
+          if (route.view === "category") {
+            updateCategoryResultsInPlace(route.id, route.subCategory);
+          }
+          return;
+        }
+
+        const tier1Chip = event.target.closest("[data-tier1-tag]");
+        if (tier1Chip) {
+          const tag = tier1Chip.getAttribute("data-tier1-tag");
+          if (tag) {
+            if (state.selectedTier1.has(tag)) {
+              state.selectedTier1.delete(tag);
+            } else {
+              state.selectedTier1.add(tag);
+            }
+            const route = parseRoute();
+            if (route.view === "category") {
+              updateCategoryResultsInPlace(route.id, route.subCategory);
+            }
+          }
+          return;
+        }
+
+        const tier2Toggle = event.target.closest("#tier2-toggle");
+        if (tier2Toggle) {
+          state.tier2Open = !state.tier2Open;
+          const route = parseRoute();
+          if (route.view === "category") {
+            updateCategoryResultsInPlace(route.id, route.subCategory);
+          }
+          return;
+        }
+
+        const tier2Chip = event.target.closest("[data-tier2-tag]");
+        if (tier2Chip) {
+          const tag = tier2Chip.getAttribute("data-tier2-tag");
+          if (tag) {
+            if (state.selectedTier2.has(tag)) {
+              state.selectedTier2.delete(tag);
+            } else {
+              state.selectedTier2.add(tag);
+            }
+            const route = parseRoute();
+            if (route.view === "category") {
+              updateCategoryResultsInPlace(route.id, route.subCategory);
+            }
+          }
+          return;
+        }
+
+        const ingClearAllChip = event.target.closest("[data-ing-clear-all]");
+        if (ingClearAllChip) {
+          state.selectedIngredientStores.clear();
+          state.selectedIngredientCategories.clear();
+          const route = parseRoute();
+          if (route.view === "category") {
+            updateCategoryResultsInPlace(route.id, route.subCategory);
+          }
+          return;
+        }
+
+        const ingStoreChip = event.target.closest("[data-ing-store]");
+        if (ingStoreChip) {
+          const store = ingStoreChip.getAttribute("data-ing-store");
+          if (store) {
+            if (state.selectedIngredientStores.has(store)) {
+              state.selectedIngredientStores.delete(store);
+            } else {
+              state.selectedIngredientStores.add(store);
+            }
+            const route = parseRoute();
+            if (route.view === "category") {
+              updateCategoryResultsInPlace(route.id, route.subCategory);
+            }
+          }
+          return;
+        }
+
+        const ingCategoryChip = event.target.closest("[data-ing-category]");
+        if (ingCategoryChip) {
+          const catName = ingCategoryChip.getAttribute("data-ing-category");
+          if (catName) {
+            if (state.selectedIngredientCategories.has(catName)) {
+              state.selectedIngredientCategories.delete(catName);
+            } else {
+              state.selectedIngredientCategories.add(catName);
+            }
+            const route = parseRoute();
+            if (route.view === "category") {
+              updateCategoryResultsInPlace(route.id, route.subCategory);
+            }
+          }
+          return;
+        }
+
+        const recipeSortBtn = event.target.closest("[data-recipe-sort]");
+        if (recipeSortBtn) {
+          const order = recipeSortBtn.getAttribute("data-recipe-sort");
+          if (order === "asc" || order === "desc") {
+            state.recipeSortOrder = order;
+            const route = parseRoute();
+            if (route.view === "category") {
+              updateCategoryResultsInPlace(route.id, route.subCategory);
+            }
+          }
+          return;
+        }
+
+        const haulSortBtn = event.target.closest("[data-haul-sort]");
+        if (haulSortBtn) {
+          const order = haulSortBtn.getAttribute("data-haul-sort");
+          if (order === "asc" || order === "desc") {
+            state.haulSortOrder = order;
+            const route = parseRoute();
+            if (route.view === "category") {
+              updateCategoryResultsInPlace(route.id, route.subCategory);
+            }
+          }
+          return;
+        }
+
+        const linksCatBtn = event.target.closest("[data-links-category]");
+        if (linksCatBtn) {
+          const catId = linksCatBtn.getAttribute("data-links-category") || "all";
+          if (state.linksCategory !== catId) {
+            state.linksCategory = catId;
+            state.linksRecipeTag = "すべて";
+          }
+          updateLinksViewInPlace();
+          return;
+        }
+
+        const linksTier1Btn = event.target.closest("[data-links-tier1]");
+        if (linksTier1Btn) {
+          const tag = linksTier1Btn.getAttribute("data-links-tier1") || "すべて";
+          state.linksRecipeTag = state.linksRecipeTag === tag ? "すべて" : tag;
+          updateLinksViewInPlace();
+          return;
+        }
+
+        const linksSortBtn = event.target.closest("[data-links-sort]");
+        if (linksSortBtn) {
+          const order = linksSortBtn.getAttribute("data-links-sort");
+          if (order === "asc" || order === "desc") {
+            state.linksSortOrder = order;
+            updateLinksViewInPlace();
+          }
+          return;
+        }
+
+        const chip = event.target.closest("[data-subtag]");
+        if (chip) {
+          state.activeSubTag = chip.getAttribute("data-subtag") || "すべて";
+          const route = parseRoute();
+          if (route.view === "category") {
+            updateCategoryResultsInPlace(route.id, route.subCategory);
+          }
+          return;
+        }
+
+        const jumpTagBtn = event.target.closest("[data-jump-recipe-tag]");
+        if (jumpTagBtn) {
+          const tag = jumpTagBtn.getAttribute("data-jump-recipe-tag");
+          const tier = jumpTagBtn.getAttribute("data-jump-tier");
+          if (tag) {
+            resetAllFilters();
+            if (tier === "1") {
+              state.selectedTier1.add(tag);
+              state.tier2Open = false;
+            } else {
+              state.selectedTier2.add(tag);
+              state.tier2Open = true;
+            }
+            state.preserveFiltersOnce = true;
+            window.location.hash = "#/category/recipes";
+          }
+          return;
+        }
+
+        const memoCopyBtn = event.target.closest("#copy-shopping-memo");
+        if (memoCopyBtn) {
+          const article = memoCopyBtn.closest(".detail-article");
+          const title = article ? article.getAttribute("data-recipe-title") || "レシピ" : "レシピ";
+          const servings = article ? article.getAttribute("data-recipe-servings") || "" : "";
+          const { count, text } = buildShoppingMemoText(title, servings);
+          if (count === 0) {
+            showToast("コピーする材料が選択されていません");
+            return;
+          }
+          copyToClipboard(text, `買い物メモ用にコピーしました（${count}件）`);
+          return;
+        }
+
+        const copyBtn = event.target.closest("[data-copy-url]");
+        if (copyBtn) {
+          const url = copyBtn.getAttribute("data-copy-url");
+          if (url) copyToClipboard(url);
+        }
+      });
+
+      els.appMain.addEventListener("change", (event) => {
+        const checkbox = event.target.closest(".ingredient-check");
+        if (checkbox) {
+          const item = checkbox.closest(".ingredient-item");
+          if (item) {
+            item.classList.toggle("is-selected", checkbox.checked);
+          }
+        }
+      });
+    }
+  }
+
+  /* ---------- Bootstrap ---------- */
+
+  async function init() {
+    bindEvents();
+
+    try {
+      await loadAllData();
+      hydrateSiteChrome();
+      render();
+    } catch (error) {
+      console.error(error);
+      if (els.appMain) {
+        els.appMain.innerHTML = `
+          <div class="empty-state">
+            データの読み込みに失敗しました。<br>
+            ローカルで確認する場合は HTTP サーバー（例：<code>python3 -m http.server</code>）経由で開いてください。
+          </div>
+        `;
+      }
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();

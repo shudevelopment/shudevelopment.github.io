@@ -1,0 +1,145 @@
+[
+  {
+    "id": "ing-01",
+    "title": "ハタ鉱泉",
+    "store": "シャンメリー ホワイト 360ml",
+    "foodCategory": "イオン",
+    "summary": "飲料・その他",
+    "affiliateLinks": [
+      {
+        "label": "税抜¥198（8%対象）",
+        "url": "¥213"
+      }
+    ]
+  },
+  {
+    "id": "ing-02",
+    "title": "トップバリュ",
+    "store": "ひとくちモッツァレラチーズ（フレッシュ）",
+    "foodCategory": "イオン",
+    "summary": "乳製品・卵",
+    "affiliateLinks": [
+      {
+        "label": "税抜¥298（8%対象）",
+        "url": "¥321"
+      }
+    ]
+  },
+  {
+    "id": "ing-03",
+    "title": "イオン（生鮮）",
+    "store": "ミニトマト",
+    "foodCategory": "イオン",
+    "summary": "野菜・果物",
+    "affiliateLinks": [
+      {
+        "label": "税抜¥298（8%対象）",
+        "url": "¥321"
+      }
+    ]
+  },
+  {
+    "id": "ing-04",
+    "title": "トップバリュ ベストプライス",
+    "store": "スポンジケーキ台 プレーン 4号",
+    "foodCategory": "イオン",
+    "summary": "お菓子",
+    "affiliateLinks": [
+      {
+        "label": "1個あたり税抜¥338（2個購入・8%対象）",
+        "url": "¥365"
+      }
+    ]
+  },
+  {
+    "id": "ing-05",
+    "title": "タカナシ乳業",
+    "store": "特選北海道純生クリーム35（200ml）",
+    "foodCategory": "イオン",
+    "summary": "乳製品・卵",
+    "affiliateLinks": [
+      {
+        "label": "税抜¥358（8%対象）",
+        "url": "¥386"
+      }
+    ]
+  },
+  {
+    "id": "ing-06",
+    "title": "雪印メグミルク",
+    "store": "雪印北海道100 マスカルポーネ 100g",
+    "foodCategory": "イオン",
+    "summary": "乳製品・卵",
+    "affiliateLinks": [
+      {
+        "label": "税抜¥358（8%対象）",
+        "url": "¥386"
+      }
+    ]
+  },
+  {
+    "id": "ing-07",
+    "title": "ダミーゴ（D'Amico）",
+    "store": "ジェノベーゼソース 130g",
+    "foodCategory": "イオン",
+    "summary": "調味料・スパイス",
+    "affiliateLinks": [
+      {
+        "label": "税抜¥358（8%対象）",
+        "url": "¥386"
+      }
+    ]
+  },
+  {
+    "id": "ing-08",
+    "title": "日本ハム",
+    "store": "石窯工房EX トリュフ薫る5種のフォルマッジ 1枚",
+    "foodCategory": "イオン",
+    "summary": "加工食品",
+    "affiliateLinks": [
+      {
+        "label": "税抜¥398（8%対象）",
+        "url": "¥429"
+      }
+    ]
+  },
+  {
+    "id": "ing-09",
+    "title": "日本ハム",
+    "store": "石窯工房EX マルゲリータピザ 1枚",
+    "foodCategory": "イオン",
+    "summary": "加工食品",
+    "affiliateLinks": [
+      {
+        "label": "税抜¥398（8%対象）",
+        "url": "¥429"
+      }
+    ]
+  },
+  {
+    "id": "ing-10",
+    "title": "イオン（冷凍・惣菜）",
+    "store": "カニ甲羅グラタン（加熱用）",
+    "foodCategory": "イオン",
+    "summary": "加工食品",
+    "affiliateLinks": [
+      {
+        "label": "税抜¥400（8%対象）",
+        "url": "¥432"
+      }
+    ]
+  },
+  {
+    "id": "ing-11",
+    "title": "トップバリュ グリーンアイナチュラル",
+    "store": "純輝鶏 骨付きもも",
+    "foodCategory": "イオン",
+    "summary": "肉・加工肉",
+    "affiliateLinks": [
+      {
+        "label": "税抜¥998（8%対象）",
+        "url": "¥1,077"
+      }
+    ]
+  }
+]

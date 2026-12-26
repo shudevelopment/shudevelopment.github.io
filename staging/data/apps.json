@@ -1,0 +1,42 @@
+[
+  {
+    "id": "daily-vlog-studio",
+    "title": "Daily Vlog Studio",
+    "subtitle": "Android動画編集・AI自動解析アプリ",
+    "categoryTags": ["Android", "動画編集", "AI"],
+    "status": "開発・運用中",
+    "platform": "Android / Kotlin + Python",
+    "summary": "撮影素材をAIで解析し、見どころの抽出から縦型タイムライン編集までを完結する自作アプリ。",
+    "features": [
+      "撮影クリップの自動スコアリングとハイライト抽出",
+      "料理・日常Vlog向けのテンポ感のあるカット割り",
+      "縦型動画（9:16）向けテロップ・BGM調整"
+    ],
+    "links": [
+      {
+        "label": "開発ログを見る",
+        "url": "https://www.instagram.com/shu_dailyvlog/"
+      }
+    ]
+  },
+  {
+    "id": "instagram-consulting",
+    "title": "Instagram Consulting",
+    "subtitle": "リール分析・運用支援アプリ",
+    "categoryTags": ["Android", "Instagram", "分析"],
+    "status": "検証中",
+    "platform": "Android / Analytics",
+    "summary": "リール投稿の視聴維持や保存率を整理し、次の企画につなげるためのパーソナル運用ツール。",
+    "features": [
+      "投稿ごとのリーチ・保存数・反応の推移整理",
+      "伸びた構成・導入フックの振り返りメモ",
+      "企画ストックと投稿スケジュールの管理"
+    ],
+    "links": [
+      {
+        "label": "Instagramを見る",
+        "url": "https://www.instagram.com/shu_dailyvlog/"
+      }
+    ]
+  }
+]
