@@ -75,7 +75,7 @@
     "subCategory": "照明",
     "featured": true,
     "date": "2026-12-26",
-    "image": "./assets/gear/gear-colbor-w60.jpg",
+    "image": "./assets/gear/gear-colbor-w60.jpg?v=2",
     "review": "手元の照明として斜めから照射して使用しています。窓からの日差しが無いときは COLBOR CL220 と併用しています。",
     "links": [
       {
@@ -92,7 +92,7 @@
     "subCategory": "照明",
     "featured": true,
     "date": "2026-12-26",
-    "image": "./assets/gear/gear-colbor-cl220.jpg",
+    "image": "./assets/gear/gear-colbor-cl220.jpg?v=2",
     "review": "窓からの日差しが無い場合に、太陽のような強い光を演出するために使用しています。手元照明は COLBOR W60 を斜めから照射しています。",
     "links": [
       {
@@ -126,7 +126,7 @@
     "subCategory": "三脚",
     "featured": true,
     "date": "2026-12-26",
-    "image": "./assets/gear/gear-moft-8in1-compatible.jpg",
+    "image": "./assets/gear/gear-moft-8in1-compatible.jpg?v=2",
     "review": "互換品ですが問題なく使用できています。ヒンジもしっかりしており壊れる心配もありません。いつでもどこでも撮影できます。",
     "links": [
       {
