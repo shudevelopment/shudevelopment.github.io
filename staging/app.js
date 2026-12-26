@@ -2104,36 +2104,33 @@
       ({ item: r }) => Array.isArray(r.usedGearIds) && r.usedGearIds.includes(item.id)
     );
 
-    const relatedRecipesHtml = `
+    const relatedRecipesHtml =
+      relatedRecipes.length > 0
+        ? `
       <section class="detail-section" aria-labelledby="related-recipes-heading">
         <h2 id="related-recipes-heading" class="detail-subheading">この道具を使っているレシピ</h2>
-        ${
-          relatedRecipes.length > 0
-            ? `
-              <ul class="latest-list">
-                ${relatedRecipes
-                  .map(({ cat: rCat, item: r }) => {
-                    const rHref = getItemUrlHash(rCat, r);
-                    const meta = [getRecipeTime(r), r.servings, r.date].filter(Boolean).join(" · ");
-                    return `
-                      <li class="latest-item">
-                        <a href="${escapeHtml(rHref)}" class="latest-row">
-                          <div class="latest-main">
-                            ${meta ? `<div class="latest-meta"><span>${escapeHtml(meta)}</span></div>` : ""}
-                            <div class="latest-title">${escapeHtml(r.title)}</div>
-                          </div>
-                          <span class="latest-arrow" aria-hidden="true">→</span>
-                        </a>
-                      </li>
-                    `;
-                  })
-                  .join("")}
-              </ul>
-            `
-            : `<p class="item-summary">この道具を紐づけたレシピはまだありません。</p>`
-        }
+        <ul class="latest-list">
+          ${relatedRecipes
+            .map(({ cat: rCat, item: r }) => {
+              const rHref = getItemUrlHash(rCat, r);
+              const meta = [getRecipeTime(r), r.servings, r.date].filter(Boolean).join(" · ");
+              return `
+                <li class="latest-item">
+                  <a href="${escapeHtml(rHref)}" class="latest-row">
+                    <div class="latest-main">
+                      ${meta ? `<div class="latest-meta"><span>${escapeHtml(meta)}</span></div>` : ""}
+                      <div class="latest-title">${escapeHtml(r.title)}</div>
+                    </div>
+                    <span class="latest-arrow" aria-hidden="true">→</span>
+                  </a>
+                </li>
+              `;
+            })
+            .join("")}
+        </ul>
       </section>
-    `;
+    `
+        : "";
 
     els.appMain.innerHTML = `
       <div class="page-topbar">
