@@ -256,13 +256,36 @@
     if (Array.isArray(item.categoryTags) && item.categoryTags.length > 0) {
       return item.categoryTags;
     }
-    if (cat.type === "gear" && item.category) {
-      return [item.category];
+    if (cat.type === "gear") {
+      if (item.subCategory && String(item.subCategory).trim()) {
+        return [String(item.subCategory).trim()];
+      }
+      if (item.category && String(item.category).trim()) {
+        return [String(item.category).trim()];
+      }
+      return [];
     }
     if (Array.isArray(item.tags) && item.tags.length > 0) {
       return item.tags;
     }
     return [];
+  }
+
+  function hasGearDetailContent(item) {
+    if (!item) return false;
+    const textFields = [item.detail, item.details, item.longReview, item.description];
+    if (textFields.some((v) => typeof v === "string" && v.trim().length > 0)) {
+      return true;
+    }
+    if (Array.isArray(item.specs) && item.specs.length > 0) return true;
+    if (item.specs && typeof item.specs === "object" && Object.keys(item.specs).length > 0) return true;
+    if (Array.isArray(item.pros) && item.pros.length > 0) return true;
+    if (Array.isArray(item.cons) && item.cons.length > 0) return true;
+    if (Array.isArray(item.points) && item.points.length > 0) return true;
+    const relatedRecipes = getAllItemsByType("recipe").filter(
+      ({ item: r }) => Array.isArray(r.usedGearIds) && r.usedGearIds.includes(item.id)
+    );
+    return relatedRecipes.length > 0;
   }
 
   function parseDateValue(dateStr) {
@@ -1048,6 +1071,7 @@
         item.review,
         item.brand,
         item.category,
+        item.subCategory,
         item.platform,
         itemTags.join(" ")
       ];
@@ -1210,9 +1234,10 @@
 
     let metaHtml = "";
     if (cat.type === "gear") {
+      const gearTagLabel = item.subCategory || item.category || "";
       metaHtml = `
         ${item.brand ? `<span class="item-kicker">${escapeHtml(item.brand)}</span>` : ""}
-        ${item.category ? `<span>${escapeHtml(item.category)}</span>` : ""}
+        ${gearTagLabel ? `<span>${escapeHtml(gearTagLabel)}</span>` : ""}
       `;
     } else if (cat.type === "app") {
       metaHtml = `
@@ -1226,31 +1251,44 @@
         .join("");
     }
 
-    const actionsHtml =
-      cat.type === "gear" && links.length > 0
-        ? `
-          <div class="item-actions">
-            ${renderAffiliateButtons(links)}
+    const isGear = cat.type === "gear";
+    const gearHasDetail = isGear ? hasGearDetailContent(item) : true;
+    const mediaClass = isGear ? "item-card-media item-card-media--square" : "item-card-media";
+
+    let footerHtml = "";
+    if (isGear) {
+      if (links.length > 0 || gearHasDetail) {
+        footerHtml = `
+          <div class="item-card-footer">
+            ${links.length > 0 ? `<div class="item-actions">${renderAffiliateButtons(links)}</div>` : "<div></div>"}
+            ${gearHasDetail ? `<a href="${escapeHtml(href)}" class="text-link-arrow">詳細を見る <span aria-hidden="true">→</span></a>` : ""}
           </div>
-          <a href="${escapeHtml(href)}" class="text-link-arrow">詳細を見る <span aria-hidden="true">→</span></a>
-        `
-        : `
+        `;
+      }
+    } else {
+      footerHtml = `
+        <div class="item-card-footer">
           <div>${renderTagsRow(tags)}</div>
           <a href="${escapeHtml(href)}" class="text-link-arrow">開く <span aria-hidden="true">→</span></a>
-        `;
+        </div>
+      `;
+    }
+
+    const titleHtml =
+      !isGear || gearHasDetail
+        ? `<a href="${escapeHtml(href)}">${escapeHtml(title)}</a>`
+        : escapeHtml(title);
 
     return `
       <article class="item-card">
-        ${renderOptionalImage(item, title, "item-card-media", folder)}
+        ${renderOptionalImage(item, title, mediaClass, folder)}
         <div class="item-card-body">
           ${metaHtml ? `<div class="item-meta-row">${metaHtml}</div>` : ""}
           <h2 class="item-title">
-            <a href="${escapeHtml(href)}">${escapeHtml(title)}</a>
+            ${titleHtml}
           </h2>
           ${summary ? `<p class="item-summary">${escapeHtml(summary)}</p>` : ""}
-          <div class="item-card-footer">
-            ${actionsHtml}
-          </div>
+          ${footerHtml}
         </div>
       </article>
     `;
@@ -1571,6 +1609,18 @@
     if (cat.type === "gear") {
       const isAll = subCategory === "all";
       const scopedItems = getGearScopedItems(allItems, subCategory);
+      const subCatCounts = new Map();
+      scopedItems.forEach((item) => {
+        const sub = item.subCategory && String(item.subCategory).trim();
+        if (sub) {
+          subCatCounts.set(sub, (subCatCounts.get(sub) || 0) + 1);
+        }
+      });
+      const subCats = Array.from(subCatCounts.keys());
+      if (state.activeSubTag !== "すべて" && !subCats.includes(state.activeSubTag)) {
+        state.activeSubTag = "すべて";
+      }
+
       const filtered = filterCategoryItems(cat, scopedItems);
       const displayTitle = isAll ? "すべて表示" : subCategory;
       const countLabel = `${filtered.length} / ${scopedItems.length}件`;
@@ -1582,10 +1632,21 @@
             ? `<div class="item-list">${filtered.map((item) => renderCategoryItemCard(cat, item)).join("")}</div>`
             : `<div class="empty-state">該当する項目がありません。検索条件を変更してお試しください。</div>`;
 
+      const subCatChipsHtml =
+        subCats.length > 0
+          ? [
+              `<button type="button" class="chip ${state.activeSubTag === "すべて" ? "is-active" : ""}" data-subtag="すべて">すべて (${scopedItems.length})</button>`,
+              ...subCats.map((sub) => {
+                const activeClass = state.activeSubTag === sub ? "is-active" : "";
+                return `<button type="button" class="chip ${activeClass}" data-subtag="${escapeHtml(sub)}">${escapeHtml(sub)} (${subCatCounts.get(sub)})</button>`;
+              })
+            ].join("")
+          : "";
+
       const searchControlsHtml =
         scopedItems.length > 0
           ? `
-            <section class="filter-controls" aria-label="検索">
+            <section class="filter-controls" aria-label="検索と絞り込み">
               <div class="search-wrap">
                 <input
                   type="search"
@@ -1598,6 +1659,7 @@
                 >
                 <button type="button" id="cat-search-clear" class="search-clear" aria-label="検索をクリア" ${state.searchQuery ? "" : "hidden"}>×</button>
               </div>
+              ${subCatChipsHtml ? `<div id="cat-subtag-bar" class="subtag-bar" aria-label="カテゴリー絞り込み">${subCatChipsHtml}</div>` : ""}
             </section>
           `
           : "";
@@ -2104,63 +2166,67 @@
       ({ item: r }) => Array.isArray(r.usedGearIds) && r.usedGearIds.includes(item.id)
     );
 
-    const relatedRecipesHtml = `
+    const relatedRecipesHtml =
+      relatedRecipes.length > 0
+        ? `
       <section class="detail-section" aria-labelledby="related-recipes-heading">
         <h2 id="related-recipes-heading" class="detail-subheading">この道具を使っているレシピ</h2>
-        ${
-          relatedRecipes.length > 0
-            ? `
-              <ul class="latest-list">
-                ${relatedRecipes
-                  .map(({ cat: rCat, item: r }) => {
-                    const rHref = getItemUrlHash(rCat, r);
-                    const meta = [getRecipeTime(r), r.servings, r.date].filter(Boolean).join(" · ");
-                    return `
-                      <li class="latest-item">
-                        <a href="${escapeHtml(rHref)}" class="latest-row">
-                          <div class="latest-main">
-                            ${meta ? `<div class="latest-meta"><span>${escapeHtml(meta)}</span></div>` : ""}
-                            <div class="latest-title">${escapeHtml(r.title)}</div>
-                          </div>
-                          <span class="latest-arrow" aria-hidden="true">→</span>
-                        </a>
-                      </li>
-                    `;
-                  })
-                  .join("")}
-              </ul>
-            `
-            : `<p class="item-summary">この道具を紐づけたレシピはまだありません。</p>`
-        }
+        <ul class="latest-list">
+          ${relatedRecipes
+            .map(({ cat: rCat, item: r }) => {
+              const rHref = getItemUrlHash(rCat, r);
+              const meta = [getRecipeTime(r), r.servings, r.date].filter(Boolean).join(" · ");
+              return `
+                <li class="latest-item">
+                  <a href="${escapeHtml(rHref)}" class="latest-row">
+                    <div class="latest-main">
+                      ${meta ? `<div class="latest-meta"><span>${escapeHtml(meta)}</span></div>` : ""}
+                      <div class="latest-title">${escapeHtml(r.title)}</div>
+                    </div>
+                    <span class="latest-arrow" aria-hidden="true">→</span>
+                  </a>
+                </li>
+              `;
+            })
+            .join("")}
+        </ul>
       </section>
-    `;
+    `
+        : "";
+
+    const kickerText = [item.brand, item.subCategory || item.category].filter(Boolean).join(" · ") || cat.label;
+    const ctaHtml =
+      links.length > 0
+        ? `
+        <div class="detail-cta-row">
+          ${renderAffiliateButtons(links)}
+        </div>
+      `
+        : "";
 
     els.appMain.innerHTML = `
       <div class="page-topbar">
         <a href="${escapeHtml(backHref)}" class="text-link-arrow"><span aria-hidden="true">←</span> ${escapeHtml(backLabel)}</a>
-        <button type="button" class="btn-minimal" data-copy-url="${escapeHtml(shareUrl)}">URLをコピー</button>
       </div>
 
       <article class="detail-article">
-        ${renderOptionalImage(item, item.name, "detail-hero", "gear")}
+        ${renderOptionalImage(item, item.name, "detail-hero detail-hero--square", "gear")}
 
         <div class="detail-kicker">
           <span class="selvedge-dot" aria-hidden="true"></span>
-          <span>${escapeHtml([item.brand, item.category].filter(Boolean).join(" · ") || cat.label)}</span>
+          <span>${escapeHtml(kickerText)}</span>
         </div>
         <h1 class="detail-title">${escapeHtml(item.name)}</h1>
 
         <div class="detail-meta-strip">
           ${item.category ? `<span>カテゴリー：${escapeHtml(item.category)}</span>` : ""}
+          ${item.subCategory ? `<span>種別：${escapeHtml(item.subCategory)}</span>` : ""}
           ${item.featured ? `<span>定番愛用品</span>` : ""}
         </div>
 
         ${item.review ? `<p class="detail-summary">${escapeHtml(item.review)}</p>` : ""}
 
-        <div class="detail-cta-row">
-          ${renderAffiliateButtons(links)}
-          <button type="button" class="btn-minimal" data-copy-url="${escapeHtml(shareUrl)}">URLをコピー</button>
-        </div>
+        ${ctaHtml}
 
         ${relatedRecipesHtml}
       </article>

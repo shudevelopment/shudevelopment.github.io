@@ -1,1 +1,150 @@
-[]
+[
+  {
+    "id": "gear-xiaomi-17t-pro",
+    "name": "Xiaomi 17T Pro",
+    "brand": "Xiaomi",
+    "category": "撮影機材",
+    "subCategory": "カメラ",
+    "featured": true,
+    "date": "2026-12-26",
+    "image": "./assets/gear/gear-xiaomi-17t-pro.jpg",
+    "review": "外での撮影はスマホ（Xiaomi 17T Pro）、家での撮影はミラーレス（α7C）と使い分けています。",
+    "links": [
+      {
+        "label": "Amazonで見る",
+        "url": "https://link.amazon/B0crbamFZ"
+      }
+    ]
+  },
+  {
+    "id": "gear-sony-a7c",
+    "name": "SONY α7C",
+    "brand": "SONY",
+    "category": "撮影機材",
+    "subCategory": "カメラ",
+    "featured": true,
+    "date": "2026-12-26",
+    "image": "./assets/gear/gear-sony-a7c.jpg",
+    "review": "家での撮影に使用しているミラーレスカメラです。外での撮影はスマホ（Xiaomi 17T Pro）と使い分けています。",
+    "links": [
+      {
+        "label": "Amazonで見る",
+        "url": "https://link.amazon/B0i3S4Vrj"
+      }
+    ]
+  },
+  {
+    "id": "gear-sigma-28-70-f28",
+    "name": "SIGMA 28-70mm F2.8 DG DN | Contemporary（Sony Eマウント）",
+    "brand": "SIGMA",
+    "category": "撮影機材",
+    "subCategory": "カメラ",
+    "featured": false,
+    "date": "2026-12-26",
+    "image": "./assets/gear/gear-sigma-28-70-f28.jpg",
+    "review": "SONY α7C と組み合わせて使用している標準ズームレンズです。",
+    "links": [
+      {
+        "label": "Amazonで見る",
+        "url": "https://link.amazon/B0dT7ztMc"
+      }
+    ]
+  },
+  {
+    "id": "gear-hollyland-lark-m2",
+    "name": "Hollyland Lark M2",
+    "brand": "Hollyland",
+    "category": "撮影機材",
+    "subCategory": "マイク",
+    "featured": true,
+    "date": "2026-12-26",
+    "image": "./assets/gear/gear-hollyland-lark-m2.jpg",
+    "review": "付属のシールや自己癒着テープを使ってライトを目隠しし、磁石で体にマウントしても目立ちづらくしています。スマホ用の受信機、カメラ用受信機が2つついているので利便性も良いです。",
+    "links": [
+      {
+        "label": "Amazonで見る",
+        "url": "https://link.amazon/B0cBMLCar"
+      }
+    ]
+  },
+  {
+    "id": "gear-colbor-w60",
+    "name": "COLBOR W60",
+    "brand": "COLBOR",
+    "category": "撮影機材",
+    "subCategory": "照明",
+    "featured": true,
+    "date": "2026-12-26",
+    "image": "./assets/gear/gear-colbor-w60.jpg?v=2",
+    "review": "手元の照明として斜めから照射して使用しています。窓からの日差しが無いときは COLBOR CL220 と併用しています。",
+    "links": [
+      {
+        "label": "Amazonで見る",
+        "url": "https://link.amazon/B0ia8Mjsr"
+      }
+    ]
+  },
+  {
+    "id": "gear-colbor-cl220",
+    "name": "COLBOR CL220",
+    "brand": "COLBOR",
+    "category": "撮影機材",
+    "subCategory": "照明",
+    "featured": true,
+    "date": "2026-12-26",
+    "image": "./assets/gear/gear-colbor-cl220.jpg?v=2",
+    "review": "窓からの日差しが無い場合に、太陽のような強い光を演出するために使用しています。手元照明は COLBOR W60 を斜めから照射しています。",
+    "links": [
+      {
+        "label": "Amazonで見る",
+        "url": "https://link.amazon/B08TvuMmE"
+      }
+    ]
+  },
+  {
+    "id": "gear-synco-xview-m4",
+    "name": "SYNCO XView M4",
+    "brand": "SYNCO",
+    "category": "撮影機材",
+    "subCategory": "外部モニター",
+    "featured": true,
+    "date": "2026-12-26",
+    "image": "./assets/gear/gear-synco-xview-m4.jpg",
+    "review": "スマホを置いて撮影したり、画面が見えないときに使用しています。ペアリングも早く重宝しています。",
+    "links": [
+      {
+        "label": "Amazonで見る",
+        "url": "https://link.amazon/B0jjepG32"
+      }
+    ]
+  },
+  {
+    "id": "gear-moft-8in1-compatible",
+    "name": "MOFT 8-in-1（互換品）",
+    "brand": "TORAGO",
+    "category": "撮影機材",
+    "subCategory": "三脚",
+    "featured": true,
+    "date": "2026-12-26",
+    "image": "./assets/gear/gear-moft-8in1-compatible.jpg?v=2",
+    "review": "互換品ですが問題なく使用できています。ヒンジもしっかりしており壊れる心配もありません。いつでもどこでも撮影できます。",
+    "links": [
+      {
+        "label": "Amazonで見る",
+        "url": "https://link.amazon/B0d8g82qo"
+      }
+    ]
+  },
+  {
+    "id": "gear-daily-vlog-studio",
+    "name": "Daily Vlog Studio（自作アプリ）",
+    "brand": "自作アプリ",
+    "category": "撮影機材",
+    "subCategory": "動画編集",
+    "featured": true,
+    "date": "2026-12-26",
+    "image": "./assets/gear/gear-daily-vlog-studio.svg",
+    "review": "AIで作成したスマホ動画編集アプリです。様々な動画編集に役立つ機能を搭載し、自分の編集スタイルに特化させています。",
+    "links": []
+  }
+]
