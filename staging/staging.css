@@ -51,3 +51,85 @@
     padding-top: calc(var(--header-height) + var(--staging-banner-height) + 56px);
   }
 }
+
+/* 試験環境ホーム：実装予定メモ */
+.roadmap-section {
+  border-top: 1px dashed rgba(80, 84, 86, 0.25);
+  padding-top: 24px;
+}
+
+.roadmap-heading-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.roadmap-heading-row .section-heading {
+  margin-bottom: 0;
+}
+
+.roadmap-sub-badge {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  color: #92400E;
+  background-color: rgba(180, 83, 9, 0.12);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.roadmap-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.roadmap-card {
+  background-color: var(--surface, #DBDBDA);
+  border: 1px solid rgba(80, 84, 86, 0.14);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.roadmap-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.roadmap-status {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--accent, #7C8E96);
+  color: #FFFFFF;
+}
+
+.roadmap-status--testing {
+  background-color: #B45309;
+}
+
+.roadmap-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text, #505456);
+}
+
+.roadmap-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text, #505456);
+  opacity: 0.9;
+}
+

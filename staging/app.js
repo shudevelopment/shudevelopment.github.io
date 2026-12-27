@@ -40,6 +40,7 @@
     site: null,
     categories: [],
     categoryData: {},
+    roadmap: [],
     filters: { tier1: [], tier2Groups: [] },
     searchQuery: "",
     activeSubTag: "すべて",
@@ -234,6 +235,7 @@
     if (cat.type === "recipe") return `#/recipe/${encodeURIComponent(item.id)}`;
     if (cat.type === "haul") return `#/haul/${encodeURIComponent(item.id)}`;
     if (cat.type === "gear") return `#/gear/${encodeURIComponent(item.id)}`;
+    if (cat.type === "saving") return `#/saving/${encodeURIComponent(item.id)}`;
     if (cat.type === "app") return `#/app/${encodeURIComponent(item.id)}`;
     return `#/item/${encodeURIComponent(cat.id)}/${encodeURIComponent(item.id)}`;
   }
@@ -450,6 +452,12 @@
       }
       return { view: "category", id: "gear", subCategory: null };
     }
+    if (parts[0] === "saving") {
+      if (parts[1]) {
+        return { view: "recipeOrGearOrApp", type: "saving", id: safeDecodeURIComponent(parts[1]) };
+      }
+      return { view: "category", id: "saving", subCategory: null };
+    }
     if (parts[0] === "apps") {
       return { view: "category", id: "apps", subCategory: null };
     }
@@ -486,12 +494,14 @@
   }
 
   async function loadAllData() {
-    const [site, filters] = await Promise.all([
+    const [site, filters, roadmap] = await Promise.all([
       fetchJson("./data/site.json"),
-      fetchJson("./data/filters.json").catch(() => ({ tier1: [], tier2Groups: [] }))
+      fetchJson("./data/filters.json").catch(() => ({ tier1: [], tier2Groups: [] })),
+      fetchJson("./data/roadmap.json").catch(() => [])
     ]);
 
     state.site = site || {};
+    state.roadmap = Array.isArray(roadmap) ? roadmap : [];
     state.filters = {
       tier1: Array.isArray(filters?.tier1) ? filters.tier1 : [],
       tier2Groups: Array.isArray(filters?.tier2Groups) ? filters.tier2Groups : []
@@ -511,7 +521,7 @@
           const list = Array.isArray(data) ? data : [];
           return [
             cat.id,
-            cat.type === "recipe" || cat.type === "haul"
+            cat.type === "recipe" || cat.type === "haul" || cat.type === "saving"
               ? [...list].sort(compareItemsByDateDesc)
               : cat.type === "ingredients"
                 ? [...list].sort(compareIngredientItems)
@@ -874,6 +884,36 @@
           ${latestHtml}
         </ul>
       </section>
+
+      ${
+        Array.isArray(state.roadmap) && state.roadmap.length > 0
+          ? `
+            <section class="home-section roadmap-section" aria-labelledby="heading-roadmap">
+              <div class="roadmap-heading-row">
+                <h2 id="heading-roadmap" class="section-heading">実装予定メモ</h2>
+                <span class="roadmap-sub-badge">試験環境メモ</span>
+              </div>
+              <ul class="roadmap-list">
+                ${state.roadmap
+                  .map((rm) => {
+                    const statusText = rm.status || "予定";
+                    const isTesting = statusText === "検証中";
+                    return `
+                      <li class="roadmap-card">
+                        <div class="roadmap-card-head">
+                          <span class="roadmap-status ${isTesting ? "roadmap-status--testing" : ""}">${escapeHtml(statusText)}</span>
+                          <span class="roadmap-title">${escapeHtml(rm.title || "")}</span>
+                        </div>
+                        ${rm.note ? `<p class="roadmap-note">${escapeHtml(rm.note)}</p>` : ""}
+                      </li>
+                    `;
+                  })
+                  .join("")}
+              </ul>
+            </section>
+          `
+          : ""
+      }
     `;
   }
 
@@ -2494,6 +2534,121 @@
     `;
   }
 
+  function renderSavingDetail(cat, item) {
+    const backHref = `#/category/${encodeURIComponent(cat.id)}`;
+    const backLabel = cat.ja || cat.label;
+    const tags = Array.isArray(item.tags) ? item.tags : [];
+
+    const tableHtml =
+      item.comparisonTable &&
+      Array.isArray(item.comparisonTable.headers) &&
+      Array.isArray(item.comparisonTable.rows)
+        ? `
+          <section class="detail-section" aria-labelledby="saving-table-heading">
+            <h2 id="saving-table-heading" class="detail-subheading">3パターン比較表</h2>
+            <div class="saving-table-wrap">
+              <table class="saving-table">
+                <thead>
+                  <tr>
+                    ${item.comparisonTable.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${item.comparisonTable.rows
+                    .map(
+                      (row) => `
+                        <tr>
+                          ${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}
+                        </tr>
+                      `
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+            ${
+              item.comparisonTable.caption
+                ? `<p class="saving-table-caption">${escapeHtml(item.comparisonTable.caption)}</p>`
+                : ""
+            }
+          </section>
+        `
+        : "";
+
+    const sectionsHtml = (Array.isArray(item.sections) ? item.sections : [])
+      .map((sec) => {
+        const parasHtml = (Array.isArray(sec.paragraphs) ? sec.paragraphs : [])
+          .map((p) => `<p class="saving-paragraph">${escapeHtml(p)}</p>`)
+          .join("");
+        const bulletsHtml =
+          Array.isArray(sec.bullets) && sec.bullets.length > 0
+            ? `<ul class="saving-bullets">${sec.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`
+            : "";
+        return `
+          <section class="detail-section">
+            <h2 class="detail-subheading">${escapeHtml(sec.heading || "")}</h2>
+            ${parasHtml}
+            ${bulletsHtml}
+          </section>
+        `;
+      })
+      .join("");
+
+    els.appMain.innerHTML = `
+      <div class="page-topbar">
+        <a href="${escapeHtml(backHref)}" class="text-link-arrow"><span aria-hidden="true">←</span> ${escapeHtml(backLabel)}</a>
+      </div>
+
+      <article class="detail-article">
+        <header class="detail-header">
+          <div class="detail-meta-row">
+            <span class="detail-kicker">${escapeHtml(cat.label)}</span>
+            ${item.date ? `<span class="detail-date">${escapeHtml(item.date)}</span>` : ""}
+          </div>
+          <h1 class="detail-title">${escapeHtml(getItemTitle(item))}</h1>
+          ${item.subtitle ? `<p class="detail-subtitle">${escapeHtml(item.subtitle)}</p>` : ""}
+          ${tags.length > 0 ? renderTagsRow(tags) : ""}
+        </header>
+
+        ${
+          item.background
+            ? `
+              <div class="saving-callout">
+                <div class="saving-callout-label">比較してみた経緯</div>
+                <p class="saving-callout-text">${escapeHtml(item.background)}</p>
+              </div>
+            `
+            : ""
+        }
+
+        ${
+          item.conclusion
+            ? `
+              <div class="saving-callout saving-callout--conclusion">
+                <div class="saving-callout-label">結論</div>
+                <p class="saving-callout-text">${escapeHtml(item.conclusion)}</p>
+              </div>
+            `
+            : ""
+        }
+
+        ${tableHtml}
+        ${sectionsHtml}
+
+        ${
+          item.summaryNote
+            ? `
+              <section class="detail-section" aria-labelledby="saving-summary-heading">
+                <h2 id="saving-summary-heading" class="detail-subheading">まとめ</h2>
+                <div class="tips-box">${escapeHtml(item.summaryNote)}</div>
+              </section>
+            `
+            : ""
+        }
+      </article>
+    `;
+  }
+
   function renderDetailByCategoryAndItem(cat, item) {
     if (cat.type === "recipe") {
       renderRecipeDetail(cat, item);
@@ -2501,6 +2656,8 @@
       renderHaulDetail(cat, item);
     } else if (cat.type === "gear") {
       renderGearDetail(cat, item);
+    } else if (cat.type === "saving") {
+      renderSavingDetail(cat, item);
     } else if (cat.type === "app") {
       renderAppDetail(cat, item);
     } else {
