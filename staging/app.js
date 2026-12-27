@@ -24,15 +24,20 @@
   ];
 
   const INGREDIENT_CATEGORY_ORDER = [
-    "調味料・スパイス",
-    "肉・加工肉",
-    "乳製品・卵",
-    "パン・麺・穀物",
-    "加工食品",
-    "納豆・豆腐・大豆",
-    "冷凍食品",
-    "お菓子",
     "野菜・果物",
+    "魚介・海藻",
+    "肉・加工肉",
+    "豆腐・納豆・練り物",
+    "乳製品・卵",
+    "パン・米・麺",
+    "冷凍食品",
+    "加工食品",
+    "調味料・だし",
+    "調味料・スパイス",
+    "お菓子",
+    "飲料",
+    "日用品",
+    "クリスマス",
     "その他"
   ];
 
@@ -434,7 +439,8 @@
       return {
         view: "category",
         id: safeDecodeURIComponent(parts[1]),
-        subCategory: parts[2] ? safeDecodeURIComponent(parts[2]) : null
+        subCategory: parts[2] ? safeDecodeURIComponent(parts[2]) : null,
+        subSubCategory: parts[3] ? safeDecodeURIComponent(parts[3]) : null
       };
     }
     if (parts[0] === "recipes") {
@@ -1628,7 +1634,202 @@
     `;
   }
 
-  function renderCategoryView(catId, subCategory = null) {
+  function renderIngredientsStoreIndexView(cat) {
+    const allItems = getItems(cat.id);
+    const storeCounts = new Map();
+    allItems.forEach((item) => {
+      const store = getIngredientStore(item);
+      storeCounts.set(store, (storeCounts.get(store) || 0) + 1);
+    });
+
+    const orderedStores = Array.from(storeCounts.keys()).sort((a, b) => {
+      const ia = INGREDIENT_STORE_ORDER.indexOf(a);
+      const ib = INGREDIENT_STORE_ORDER.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.localeCompare(b, "ja");
+    });
+
+    const allRowHtml =
+      allItems.length > 0
+        ? `
+          <li class="category-list-item category-list-item--all">
+            <a href="#/category/${encodeURIComponent(cat.id)}/all" class="category-row">
+              <span class="category-row-left">
+                <span class="selvedge-dot" aria-hidden="true"></span>
+                <span class="category-name-ja">すべて</span>
+                <span class="category-ja">絞り込み検索</span>
+              </span>
+              <span class="category-row-right">
+                <span>全${allItems.length}件</span>
+                <span class="category-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </li>
+        `
+        : "";
+
+    const storeRowsHtml = orderedStores
+      .map((store) => {
+        const count = storeCounts.get(store) || 0;
+        return `
+          <li class="category-list-item">
+            <a href="#/category/${encodeURIComponent(cat.id)}/${encodeURIComponent(store)}" class="category-row">
+              <span class="category-row-left">
+                <span class="selvedge-dot" aria-hidden="true"></span>
+                <span class="category-name-ja">${escapeHtml(store)}</span>
+              </span>
+              <span class="category-row-right">
+                <span>${count}件</span>
+                <span class="category-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </li>
+        `;
+      })
+      .join("");
+
+    els.appMain.innerHTML = `
+      <div class="page-topbar">
+        <a href="#/" class="text-link-arrow"><span aria-hidden="true">←</span> Home</a>
+      </div>
+
+      <header class="page-header">
+        <div class="page-title-row">
+          <h1 class="page-title">${escapeHtml(cat.label)}</h1>
+          <span class="page-count">${allItems.length}件</span>
+        </div>
+        ${cat.ja ? `<p class="page-subtitle">${escapeHtml(cat.ja)}</p>` : ""}
+        ${renderCategoryConcept(cat.concept)}
+      </header>
+
+      <section aria-labelledby="ing-store-heading">
+        <h2 id="ing-store-heading" class="section-heading">スーパー別・絞り込み検索</h2>
+        ${
+          allItems.length > 0
+            ? `<ul class="category-list">${allRowHtml}${storeRowsHtml}</ul>`
+            : `<div class="empty-state">食材データがありません。</div>`
+        }
+      </section>
+    `;
+  }
+
+  function renderIngredientsFoodCategoryIndexView(cat, storeName) {
+    const allItems = getItems(cat.id);
+    const storeItems = allItems.filter((item) => getIngredientStore(item) === storeName);
+    const foodCatCounts = new Map();
+    storeItems.forEach((item) => {
+      const fc = getIngredientFoodCategory(item);
+      foodCatCounts.set(fc, (foodCatCounts.get(fc) || 0) + 1);
+    });
+
+    const orderedFoodCats = Array.from(foodCatCounts.keys()).sort((a, b) => {
+      const ia = INGREDIENT_CATEGORY_ORDER.indexOf(a);
+      const ib = INGREDIENT_CATEGORY_ORDER.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.localeCompare(b, "ja");
+    });
+
+    const foodCatRowsHtml = orderedFoodCats
+      .map((fc) => {
+        const count = foodCatCounts.get(fc) || 0;
+        return `
+          <li class="category-list-item">
+            <a href="#/category/${encodeURIComponent(cat.id)}/${encodeURIComponent(storeName)}/${encodeURIComponent(fc)}" class="category-row">
+              <span class="category-row-left">
+                <span class="selvedge-dot" aria-hidden="true"></span>
+                <span class="category-name-ja">${escapeHtml(fc)}</span>
+              </span>
+              <span class="category-row-right">
+                <span>${count}件</span>
+                <span class="category-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </li>
+        `;
+      })
+      .join("");
+
+    const storeAllRowHtml =
+      storeItems.length > 0
+        ? `
+          <li class="category-list-item category-list-item--all">
+            <a href="#/category/${encodeURIComponent(cat.id)}/${encodeURIComponent(storeName)}/all" class="category-row">
+              <span class="category-row-left">
+                <span class="selvedge-dot" aria-hidden="true"></span>
+                <span class="category-name-ja">${escapeHtml(storeName)}のすべてを表示</span>
+              </span>
+              <span class="category-row-right">
+                <span>全${storeItems.length}件</span>
+                <span class="category-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </li>
+        `
+        : "";
+
+    els.appMain.innerHTML = `
+      <div class="page-topbar">
+        <a href="#/category/${encodeURIComponent(cat.id)}" class="text-link-arrow"><span aria-hidden="true">←</span> ${escapeHtml(cat.ja || cat.label)}</a>
+      </div>
+
+      <header class="page-header">
+        <div class="page-title-row">
+          <h1 class="page-title">${escapeHtml(storeName)}</h1>
+          <span class="page-count">${storeItems.length}件</span>
+        </div>
+        <p class="page-subtitle">${escapeHtml(cat.ja || cat.label)}｜カテゴリー別</p>
+      </header>
+
+      <section aria-labelledby="ing-foodcat-heading">
+        <h2 id="ing-foodcat-heading" class="section-heading">食材カテゴリー</h2>
+        ${
+          storeItems.length > 0
+            ? `<ul class="category-list">${foodCatRowsHtml}${storeAllRowHtml}</ul>`
+            : `<div class="empty-state">該当する店舗の食材がありません。</div>`
+        }
+      </section>
+    `;
+  }
+
+  function renderIngredientsScopedListView(cat, storeName, foodCatName) {
+    const allItems = getItems(cat.id);
+    const isAllInStore = foodCatName === "all";
+    const scopedItems = allItems.filter((item) => {
+      if (getIngredientStore(item) !== storeName) return false;
+      if (isAllInStore) return true;
+      return getIngredientFoodCategory(item) === foodCatName;
+    });
+
+    const displayTitle = isAllInStore ? `${storeName}（すべて）` : foodCatName;
+    const cardsHtml =
+      scopedItems.length > 0
+        ? `<div class="ing-list">${scopedItems.map((item) => renderIngredientCard(item)).join("")}</div>`
+        : `<div class="empty-state">該当する食材がありません。</div>`;
+
+    els.appMain.innerHTML = `
+      <div class="page-topbar">
+        <a href="#/category/${encodeURIComponent(cat.id)}/${encodeURIComponent(storeName)}" class="text-link-arrow"><span aria-hidden="true">←</span> ${escapeHtml(storeName)}</a>
+      </div>
+
+      <header class="page-header">
+        <div class="page-title-row">
+          <h1 class="page-title">${escapeHtml(displayTitle)}</h1>
+          <span class="page-count">${scopedItems.length}件</span>
+        </div>
+        <p class="page-subtitle">${escapeHtml(storeName)}｜${escapeHtml(cat.ja || cat.label)}</p>
+      </header>
+
+      <div id="cat-results">
+        ${cardsHtml}
+      </div>
+    `;
+  }
+
+  function renderCategoryView(catId, subCategory = null, subSubCategory = null) {
     const cat = getCategoryById(catId);
     if (!cat) {
       renderNotFound("指定されたカテゴリーが見つかりませんでした。");
@@ -1642,6 +1843,21 @@
     if (cat.type === "gear" && !subCategory) {
       renderGearCategoryIndexView(cat);
       return;
+    }
+
+    if (cat.type === "ingredients") {
+      if (!subCategory) {
+        renderIngredientsStoreIndexView(cat);
+        return;
+      }
+      if (subCategory !== "all") {
+        if (!subSubCategory) {
+          renderIngredientsFoodCategoryIndexView(cat, subCategory);
+          return;
+        }
+        renderIngredientsScopedListView(cat, subCategory, subSubCategory);
+        return;
+      }
     }
 
     const allItems = getItems(cat.id);
@@ -1798,18 +2014,27 @@
           ? `全${allItems.length}件中 ${filtered.length}件`
           : `${filtered.length} / ${allItems.length}件`;
 
+    const isIngredientsAll = cat.type === "ingredients";
+    const topbarHtml = isIngredientsAll
+      ? `<a href="#/category/${encodeURIComponent(cat.id)}" class="text-link-arrow"><span aria-hidden="true">←</span> ${escapeHtml(cat.ja || cat.label)}</a>`
+      : `<a href="#/" class="text-link-arrow"><span aria-hidden="true">←</span> Home</a>`;
+    const headerTitle = isIngredientsAll ? "すべて" : cat.label;
+    const headerSubtitle = isIngredientsAll
+      ? `${cat.ja || cat.label}｜絞り込み検索`
+      : cat.ja || "";
+
     els.appMain.innerHTML = `
       <div class="page-topbar">
-        <a href="#/" class="text-link-arrow"><span aria-hidden="true">←</span> Home</a>
+        ${topbarHtml}
       </div>
 
       <header class="page-header">
         <div class="page-title-row">
-          <h1 class="page-title">${escapeHtml(cat.label)}</h1>
+          <h1 class="page-title">${escapeHtml(headerTitle)}</h1>
           <span class="page-count">${escapeHtml(countLabel)}</span>
         </div>
-        ${cat.ja ? `<p class="page-subtitle">${escapeHtml(cat.ja)}</p>` : ""}
-        ${renderCategoryConcept(cat.concept)}
+        ${headerSubtitle ? `<p class="page-subtitle">${escapeHtml(headerSubtitle)}</p>` : ""}
+        ${isIngredientsAll ? "" : renderCategoryConcept(cat.concept)}
       </header>
 
       ${filterControlsHtml}
@@ -2924,7 +3149,7 @@
     if (route.view === "home") {
       renderHomeView();
     } else if (route.view === "category") {
-      renderCategoryView(route.id, route.subCategory);
+      renderCategoryView(route.id, route.subCategory, route.subSubCategory);
     } else if (route.view === "recipeOrGearOrApp") {
       const visibleEntries = getAllItemsByType(route.type);
       const foundVisible = visibleEntries.find((e) => e.item.id === route.id);
