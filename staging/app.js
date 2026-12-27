@@ -1189,11 +1189,19 @@
     `;
   }
 
+  function parsePurchaseDateMs(dateStr) {
+    if (!dateStr) return 0;
+    const m = String(dateStr).trim().match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+    if (!m) return 0;
+    return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+
   function renderIngredientCard(item) {
     const title = getItemTitle(item);
     const store = getIngredientStore(item);
     const foodCategory = getIngredientFoodCategory(item);
     const summary = (item.summary && String(item.summary).trim()) || "";
+    const lastPurchased = (item.lastPurchased && String(item.lastPurchased).trim()) || "";
     const links = getItemLinks(item);
 
     return `
@@ -1205,6 +1213,11 @@
               <span class="tag-label tag-label--sm">${escapeHtml(store)}</span>
               <span class="ing-card-meta-sep" aria-hidden="true">·</span>
               <span class="tag-label tag-label--sm">${escapeHtml(foodCategory)}</span>
+              ${
+                lastPurchased
+                  ? `<span class="ing-card-meta-sep" aria-hidden="true">·</span><span class="ing-card-date">購入 ${escapeHtml(lastPurchased)}</span>`
+                  : ""
+              }
             </div>
           </div>
           ${links.length > 0 ? `<div class="ing-card-actions">${renderAffiliateButtons(links, true)}</div>` : ""}
@@ -1212,6 +1225,70 @@
         ${summary ? `<p class="ing-card-summary">${escapeHtml(summary)}</p>` : ""}
       </article>
     `;
+  }
+
+  function renderGroupedIngredientList(items, referenceItems = items) {
+    if (!Array.isArray(items) || items.length === 0) {
+      return "";
+    }
+    const refList = Array.isArray(referenceItems) && referenceItems.length > 0 ? referenceItems : items;
+    let latestMs = 0;
+    refList.forEach((it) => {
+      const ms = parsePurchaseDateMs(it?.lastPurchased);
+      if (ms > latestMs) latestMs = ms;
+    });
+
+    // 購入日データが全くない場合は従来通り1リストで返す
+    if (latestMs === 0) {
+      return `<div class="ing-list">${items.map((item) => renderIngredientCard(item)).join("")}</div>`;
+    }
+
+    const RECENT_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+    const cutoffMs = latestMs - RECENT_WINDOW_MS;
+
+    const recent = [];
+    const older = [];
+    items.forEach((item) => {
+      const ms = parsePurchaseDateMs(item?.lastPurchased);
+      if (ms > 0 && ms >= cutoffMs) {
+        recent.push(item);
+      } else {
+        older.push(item);
+      }
+    });
+
+    older.sort((a, b) => parsePurchaseDateMs(b?.lastPurchased) - parsePurchaseDateMs(a?.lastPurchased));
+
+    const blocks = [];
+    if (recent.length > 0) {
+      blocks.push(`
+        <section class="ing-purchase-group ing-purchase-group--recent" aria-label="直近買ったもの">
+          <div class="ing-purchase-group-head">
+            <h2 class="ing-purchase-group-title">
+              <span class="ing-purchase-group-dot" aria-hidden="true"></span>
+              <span>直近買ったもの</span>
+            </h2>
+            <span class="ing-purchase-group-count">${recent.length}件</span>
+          </div>
+          <div class="ing-list">${recent.map((item) => renderIngredientCard(item)).join("")}</div>
+        </section>
+      `);
+    }
+    if (older.length > 0) {
+      blocks.push(`
+        <section class="ing-purchase-group ing-purchase-group--older" aria-label="最近買っていないもの">
+          <div class="ing-purchase-group-head">
+            <h2 class="ing-purchase-group-title">
+              <span class="ing-purchase-group-dot" aria-hidden="true"></span>
+              <span>最近買っていないもの</span>
+            </h2>
+            <span class="ing-purchase-group-count">${older.length}件</span>
+          </div>
+          <div class="ing-list">${older.map((item) => renderIngredientCard(item)).join("")}</div>
+        </section>
+      `);
+    }
+    return blocks.join("");
   }
 
   function getHaulPreviewItems(haul, limit = 4) {
@@ -1827,17 +1904,16 @@
 
   function renderIngredientsScopedListView(cat, storeName, foodCatName) {
     const allItems = getItems(cat.id);
+    const storeItems = allItems.filter((item) => getIngredientStore(item) === storeName);
     const isAllInStore = foodCatName === "all";
-    const scopedItems = allItems.filter((item) => {
-      if (getIngredientStore(item) !== storeName) return false;
-      if (isAllInStore) return true;
-      return getIngredientFoodCategory(item) === foodCatName;
-    });
+    const scopedItems = isAllInStore
+      ? storeItems
+      : storeItems.filter((item) => getIngredientFoodCategory(item) === foodCatName);
 
     const displayTitle = isAllInStore ? `${storeName}（すべて）` : foodCatName;
     const cardsHtml =
       scopedItems.length > 0
-        ? `<div class="ing-list">${scopedItems.map((item) => renderIngredientCard(item)).join("")}</div>`
+        ? renderGroupedIngredientList(scopedItems, storeItems)
         : `<div class="empty-state">該当する食材がありません。</div>`;
 
     els.appMain.innerHTML = `
@@ -1988,7 +2064,9 @@
 
     const cardsHtml =
       filtered.length > 0
-        ? `<div class="${listClass}">${filtered.map((item) => renderCategoryItemCard(cat, item)).join("")}</div>`
+        ? cat.type === "ingredients"
+          ? renderGroupedIngredientList(filtered, allItems)
+          : `<div class="${listClass}">${filtered.map((item) => renderCategoryItemCard(cat, item)).join("")}</div>`
         : `<div class="empty-state">${
             cat.type === "ingredients"
               ? "該当する食材がありません。条件を変更してお試しください。"
@@ -2182,7 +2260,7 @@
       if (resultsEl) {
         resultsEl.innerHTML =
           filtered.length > 0
-            ? `<div class="ing-list">${filtered.map((item) => renderCategoryItemCard(cat, item)).join("")}</div>`
+            ? renderGroupedIngredientList(filtered, allItems)
             : `<div class="empty-state">該当する食材がありません。条件を変更してお試しください。</div>`;
       }
       return;

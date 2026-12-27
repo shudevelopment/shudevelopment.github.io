@@ -2633,3 +2633,68 @@ button {
   color: var(--text);
 }
 
+/* =========================================================
+   Ingredients：直近購入 / 最近買っていない グルーピング
+   ========================================================= */
+
+.ing-purchase-group {
+  margin-top: 24px;
+}
+
+.ing-purchase-group:first-child {
+  margin-top: 0;
+}
+
+.ing-purchase-group--older {
+  padding-top: 20px;
+  border-top: 1px dashed var(--border);
+}
+
+.ing-purchase-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ing-purchase-group-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ing-purchase-group-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.ing-purchase-group--older .ing-purchase-group-dot {
+  background-color: rgba(80, 84, 86, 0.35);
+}
+
+.ing-purchase-group-count {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.ing-purchase-group--older .ing-card {
+  opacity: 0.82;
+}
+
+.ing-card-date {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  color: var(--text-sub);
+}
+
+
