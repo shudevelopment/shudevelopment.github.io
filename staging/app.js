@@ -857,6 +857,62 @@
       })
       .join("");
 
+    const roadmapItems = Array.isArray(state.roadmap) ? state.roadmap : [];
+    const testingItems = roadmapItems.filter((rm) => rm.kind === "testing" || rm.status === "試験中" || rm.status === "検証中");
+    const plannedItems = roadmapItems.filter((rm) => rm.kind !== "testing" && rm.status !== "試験中" && rm.status !== "検証中");
+
+    const renderRoadmapCard = (rm, isTesting) => {
+      const statusText = rm.status || (isTesting ? "試験中" : "予定");
+      const categoryBadge = rm.category
+        ? `<span class="roadmap-cat">${escapeHtml(rm.category)}</span>`
+        : "";
+      const innerHtml = `
+        <div class="roadmap-card-body">
+          <div class="roadmap-card-head">
+            <span class="roadmap-status ${isTesting ? "roadmap-status--testing" : ""}">${escapeHtml(statusText)}</span>
+            ${categoryBadge}
+            <span class="roadmap-title">${escapeHtml(rm.title || "")}</span>
+          </div>
+          ${rm.note ? `<p class="roadmap-note">${escapeHtml(rm.note)}</p>` : ""}
+        </div>
+        ${rm.href ? `<span class="roadmap-arrow" aria-hidden="true">→</span>` : ""}
+      `;
+      if (rm.href) {
+        return `<li class="roadmap-item"><a href="${escapeHtml(rm.href)}" class="roadmap-card roadmap-card--link">${innerHtml}</a></li>`;
+      }
+      return `<li class="roadmap-item"><div class="roadmap-card">${innerHtml}</div></li>`;
+    };
+
+    const testingSectionHtml =
+      testingItems.length > 0
+        ? `
+          <section class="home-section roadmap-section roadmap-section--testing" aria-labelledby="heading-staging-testing">
+            <div class="roadmap-heading-row">
+              <h2 id="heading-staging-testing" class="section-heading">試験中の機能・記事</h2>
+              <span class="roadmap-sub-badge">試験環境限定（${testingItems.length}件）</span>
+            </div>
+            <ul class="roadmap-list">
+              ${testingItems.map((rm) => renderRoadmapCard(rm, true)).join("")}
+            </ul>
+          </section>
+        `
+        : "";
+
+    const plannedSectionHtml =
+      plannedItems.length > 0
+        ? `
+          <section class="home-section roadmap-section" aria-labelledby="heading-roadmap">
+            <div class="roadmap-heading-row">
+              <h2 id="heading-roadmap" class="section-heading">実装予定メモ</h2>
+              <span class="roadmap-sub-badge">今後の予定（${plannedItems.length}件）</span>
+            </div>
+            <ul class="roadmap-list">
+              ${plannedItems.map((rm) => renderRoadmapCard(rm, false)).join("")}
+            </ul>
+          </section>
+        `
+        : "";
+
     els.appMain.innerHTML = `
       <section class="home-profile" aria-label="プロフィール">
         <div class="home-profile-top">
@@ -877,6 +933,8 @@
         </div>
       </section>
 
+      ${testingSectionHtml}
+
       <section class="home-section" aria-labelledby="heading-categories">
         <h2 id="heading-categories" class="section-heading">Categories</h2>
         <ul class="category-list">
@@ -891,35 +949,7 @@
         </ul>
       </section>
 
-      ${
-        Array.isArray(state.roadmap) && state.roadmap.length > 0
-          ? `
-            <section class="home-section roadmap-section" aria-labelledby="heading-roadmap">
-              <div class="roadmap-heading-row">
-                <h2 id="heading-roadmap" class="section-heading">実装予定メモ</h2>
-                <span class="roadmap-sub-badge">試験環境メモ</span>
-              </div>
-              <ul class="roadmap-list">
-                ${state.roadmap
-                  .map((rm) => {
-                    const statusText = rm.status || "予定";
-                    const isTesting = statusText === "検証中";
-                    return `
-                      <li class="roadmap-card">
-                        <div class="roadmap-card-head">
-                          <span class="roadmap-status ${isTesting ? "roadmap-status--testing" : ""}">${escapeHtml(statusText)}</span>
-                          <span class="roadmap-title">${escapeHtml(rm.title || "")}</span>
-                        </div>
-                        ${rm.note ? `<p class="roadmap-note">${escapeHtml(rm.note)}</p>` : ""}
-                      </li>
-                    `;
-                  })
-                  .join("")}
-              </ul>
-            </section>
-          `
-          : ""
-      }
+      ${plannedSectionHtml}
     `;
   }
 
