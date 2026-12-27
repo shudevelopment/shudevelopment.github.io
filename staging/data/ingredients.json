@@ -1,145 +1,658 @@
 [
   {
+    "id": "ing-12",
+    "title": "ベビーリーフ（大パック）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜・果物",
+    "summary": "税抜¥197（税込目安¥212）｜3回購入の定番",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-13",
+    "title": "トップバリュ もやし",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜・果物",
+    "summary": "トップバリュ｜税抜¥27（税込目安¥29）｜2回購入の定番",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-14",
+    "title": "えのき茸",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜・果物",
+    "summary": "税抜¥97（税込目安¥104）｜2回購入の定番",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-15",
+    "title": "カットバナナ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜・果物",
+    "summary": "税抜¥99（税込目安¥106）｜2回購入の定番",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-16",
+    "title": "キウイフルーツ グリーン",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜・果物",
+    "summary": "税抜¥97（税込目安¥104）｜2回購入の定番",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-17",
+    "title": "こまつな",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜・果物",
+    "summary": "税抜¥97（税込目安¥104）｜2回購入の定番",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-18",
+    "title": "にら",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜・果物",
+    "summary": "税抜¥97〜¥137｜2回購入の定番",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-19",
+    "title": "八女みかん",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜・果物",
+    "summary": "税抜¥297〜¥377｜2回購入の定番",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-20",
+    "title": "いちご",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜・果物",
+    "summary": "税抜¥397（税込目安¥428）｜2回購入の定番",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-21",
+    "title": "白ねぎ（束）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜・果物",
+    "summary": "税抜¥137（税込目安¥147）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-22",
+    "title": "ぶなしめじ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜・果物",
+    "summary": "税抜¥97（税込目安¥104）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-23",
+    "title": "りんご（赤）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜・果物",
+    "summary": "税抜¥157（税込目安¥169）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-24",
+    "title": "きざみねぎ（大）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜・果物",
+    "summary": "税抜¥97（税込目安¥104）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-25",
+    "title": "じゃがいも（バラ）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜・果物",
+    "summary": "税抜¥27（税込目安¥29）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-26",
+    "title": "たまねぎ（バラ）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜・果物",
+    "summary": "税抜¥37（税込目安¥39）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-27",
+    "title": "塩干バラ売り",
+    "store": "ザ・ビッグ",
+    "foodCategory": "魚介・海藻",
+    "summary": "税抜¥127（税込目安¥137）｜3回購入の定番",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-28",
+    "title": "三杯酢もずく",
+    "store": "ザ・ビッグ",
+    "foodCategory": "魚介・海藻",
+    "summary": "税抜¥99（税込目安¥106）｜2回購入の定番",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-29",
+    "title": "黒酢もずく",
+    "store": "ザ・ビッグ",
+    "foodCategory": "魚介・海藻",
+    "summary": "税抜¥99（税込目安¥106）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-30",
+    "title": "生さんま",
+    "store": "ザ・ビッグ",
+    "foodCategory": "魚介・海藻",
+    "summary": "税抜¥127（税込目安¥137）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-31",
+    "title": "ロースハム",
+    "store": "ザ・ビッグ",
+    "foodCategory": "肉・加工肉",
+    "summary": "税抜¥197（税込目安¥212）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-32",
+    "title": "新鮮ロースハム 3連",
+    "store": "ザ・ビッグ",
+    "foodCategory": "肉・加工肉",
+    "summary": "税抜¥187（税込目安¥201）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-33",
+    "title": "和日彩々 絹厚揚げ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "豆腐・納豆・練り物",
+    "summary": "トップバリュ 和日彩々｜税抜¥77（税込目安¥83）｜3回購入の定番",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-34",
+    "title": "にがり仕込み 木綿豆腐",
+    "store": "ザ・ビッグ",
+    "foodCategory": "豆腐・納豆・練り物",
+    "summary": "税抜¥57（税込目安¥61）｜2回購入の定番",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-35",
+    "title": "しそ海苔納豆",
+    "store": "ザ・ビッグ",
+    "foodCategory": "豆腐・納豆・練り物",
+    "summary": "税抜¥127（税込目安¥137）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-36",
+    "title": "元気こんにゃく 徳用糸こんにゃく（黒）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "豆腐・納豆・練り物",
+    "summary": "税抜¥127（税込目安¥137）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-37",
+    "title": "白バラ牛乳 200ml",
+    "store": "ザ・ビッグ",
+    "foodCategory": "乳製品・卵",
+    "summary": "大山乳業｜税抜¥97（税込目安¥104）｜2回購入の定番",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-38",
+    "title": "トップバリュ ベストプライス とろけるモッツァレラチーズ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "乳製品・卵",
+    "summary": "トップバリュ ベストプライス｜税抜¥697（税込目安¥752）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-39",
+    "title": "ファミリーエッグ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "乳製品・卵",
+    "summary": "税抜¥237（税込目安¥255）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-40",
+    "title": "ヨーグルト",
+    "store": "ザ・ビッグ",
+    "foodCategory": "乳製品・卵",
+    "summary": "税抜¥138（税込目安¥149）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-41",
+    "title": "トップバリュ ベストプライス ヨーグルト",
+    "store": "ザ・ビッグ",
+    "foodCategory": "乳製品・卵",
+    "summary": "トップバリュ ベストプライス｜税抜¥127（税込目安¥137）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-42",
+    "title": "トップバリュ ベストプライス バター風味クリーム",
+    "store": "ザ・ビッグ",
+    "foodCategory": "乳製品・卵",
+    "summary": "トップバリュ ベストプライス｜税抜¥197（税込目安¥212）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-43",
+    "title": "朝のひかり食パン",
+    "store": "ザ・ビッグ",
+    "foodCategory": "パン・米・麺",
+    "summary": "税抜¥95（税込目安¥102）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-44",
+    "title": "しあわせごはん 国内産（お米）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "パン・米・麺",
+    "summary": "税抜¥2,970（税込目安¥3,207）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-45",
+    "title": "和日彩々 さぬきうどん",
+    "store": "ザ・ビッグ",
+    "foodCategory": "パン・米・麺",
+    "summary": "トップバリュ 和日彩々｜税抜¥137（税込目安¥147）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-46",
+    "title": "トップバリュ ベストプライス スパゲッティ 1.7mm",
+    "store": "ザ・ビッグ",
+    "foodCategory": "パン・米・麺",
+    "summary": "トップバリュ ベストプライス｜税抜¥237（税込目安¥255）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-47",
+    "title": "うまかっちゃん 濃厚新味（5食パック）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "パン・米・麺",
+    "summary": "ハウス食品｜税抜¥357（税込目安¥385）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-48",
+    "title": "ロイヤルブレッド 6枚",
+    "store": "ザ・ビッグ",
+    "foodCategory": "パン・米・麺",
+    "summary": "山崎製パン｜税抜¥187（税込目安¥201）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-49",
+    "title": "かぼちゃコロッケ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "冷凍食品",
+    "summary": "税抜¥97（税込目安¥104）｜3回購入の定番",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-50",
+    "title": "トップバリュ ベストプライス 3種のおかず（冷凍）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "冷凍食品",
+    "summary": "トップバリュ ベストプライス｜税抜¥147（税込目安¥158）｜3回購入の定番",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-51",
+    "title": "ミニ春巻（冷凍）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "冷凍食品",
+    "summary": "税抜¥147（税込目安¥158）｜2回購入の定番",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-52",
+    "title": "ミニハンバーグ（冷凍）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "冷凍食品",
+    "summary": "税抜¥147（税込目安¥158）｜2回購入の定番",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-53",
+    "title": "からあげチキン（冷凍）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "冷凍食品",
+    "summary": "税抜¥147（税込目安¥158）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-54",
+    "title": "ニッスイ ちくわの磯辺揚げ（冷凍）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "冷凍食品",
+    "summary": "ニッスイ｜税抜¥147（税込目安¥158）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-55",
+    "title": "とり天 のり塩味（冷凍）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "冷凍食品",
+    "summary": "税抜¥147（税込目安¥158）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-56",
+    "title": "じゃがいもコロッケ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "冷凍食品",
+    "summary": "税抜¥97（税込目安¥104）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-57",
+    "title": "トップバリュ ベストプライス チルド肉餃子",
+    "store": "ザ・ビッグ",
+    "foodCategory": "加工食品",
+    "summary": "トップバリュ ベストプライス｜税抜¥177（税込目安¥191）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-58",
+    "title": "トップバリュ ベストプライス カットトマト",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "トップバリュ ベストプライス｜税抜¥117（税込目安¥126）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-59",
+    "title": "トップバリュ ベストプライス みりんタイプ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "トップバリュ ベストプライス｜税抜¥177（税込目安¥191）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-60",
+    "title": "トップバリュ ベストプライス 特級こいくちしょうゆ（西）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "トップバリュ ベストプライス｜税抜¥177（税込目安¥191）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-61",
+    "title": "トップバリュ ベストプライス 海苔とたまごのふりかけ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "トップバリュ ベストプライス｜税抜¥157（税込目安¥169）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-62",
+    "title": "トップバリュ ベストプライス みそ汁 わかめ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "トップバリュ ベストプライス｜税抜¥87（税込目安¥93）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-63",
+    "title": "焙煎ごまドレッシング",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "税抜¥497（税込目安¥536）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-64",
+    "title": "トップバリュ ベストプライス カレールウ 中辛",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "トップバリュ ベストプライス｜税抜¥117（税込目安¥126）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-65",
+    "title": "トップバリュ すりごま 白（大）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "トップバリュ｜税抜¥177（税込目安¥191）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-66",
+    "title": "トップバリュ ベストプライス 和風だし",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "トップバリュ ベストプライス｜税抜¥117（税込目安¥126）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-67",
+    "title": "レモン果汁",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "税抜¥97（税込目安¥104）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-68",
+    "title": "無限のり",
+    "store": "ザ・ビッグ",
+    "foodCategory": "お菓子",
+    "summary": "亀田製菓｜税抜¥157（税込目安¥169）｜2回購入の定番",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-69",
+    "title": "トップバリュ ベストプライス ポテトチップス のりしお味",
+    "store": "ザ・ビッグ",
+    "foodCategory": "お菓子",
+    "summary": "トップバリュ ベストプライス｜税抜¥85（税込目安¥91）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-70",
+    "title": "無限エビ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "お菓子",
+    "summary": "亀田製菓｜税抜¥157（税込目安¥169）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-71",
+    "title": "雪の宿 サラダ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "お菓子",
+    "summary": "三幸製菓｜税抜¥197（税込目安¥212）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-72",
+    "title": "トップバリュ ベストプライス ポテトチップス うすしお味",
+    "store": "ザ・ビッグ",
+    "foodCategory": "お菓子",
+    "summary": "トップバリュ ベストプライス｜税抜¥85（税込目安¥91）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-73",
+    "title": "トップバリュ ベストプライス ひとくちチョコレート",
+    "store": "ザ・ビッグ",
+    "foodCategory": "お菓子",
+    "summary": "トップバリュ ベストプライス｜税抜¥257（税込目安¥277）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-74",
+    "title": "トップバリュ ベストプライス ポテトチップス コンソメ味",
+    "store": "ザ・ビッグ",
+    "foodCategory": "お菓子",
+    "summary": "トップバリュ ベストプライス｜税抜¥85（税込目安¥91）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-75",
+    "title": "トップバリュ ベストプライス ポテトチップス サワークリーム味",
+    "store": "ザ・ビッグ",
+    "foodCategory": "お菓子",
+    "summary": "トップバリュ ベストプライス｜税抜¥97（税込目安¥104）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-76",
+    "title": "トップバリュ ベストプライス 半生ミックス 245g",
+    "store": "ザ・ビッグ",
+    "foodCategory": "お菓子",
+    "summary": "トップバリュ ベストプライス｜税抜¥327（税込目安¥353）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-77",
+    "title": "コカ・コーラ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "飲料",
+    "summary": "コカ・コーラ｜税抜¥69（税込目安¥74）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-78",
+    "title": "ジンジャーエール",
+    "store": "ザ・ビッグ",
+    "foodCategory": "飲料",
+    "summary": "税抜¥69（税込目安¥74）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-79",
+    "title": "トップバリュ ベストプライス ラベルレス天然水（ケース）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "飲料",
+    "summary": "トップバリュ ベストプライス｜税抜¥697（税込目安¥752）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-80",
+    "title": "トップバリュ ベストプライス 天然水（ケース）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "飲料",
+    "summary": "トップバリュ ベストプライス｜税抜¥340（税込目安¥367）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-81",
+    "title": "炭酸水",
+    "store": "ザ・ビッグ",
+    "foodCategory": "飲料",
+    "summary": "税抜¥77（税込目安¥83）",
+    "affiliateLinks": []
+  },
+  {
+    "id": "ing-82",
+    "title": "フリーザーバッグ S",
+    "store": "ザ・ビッグ",
+    "foodCategory": "日用品",
+    "summary": "税抜¥87（税込目安¥95）",
+    "affiliateLinks": []
+  },
+  {
     "id": "ing-01",
-    "title": "ハタ鉱泉",
-    "store": "シャンメリー ホワイト 360ml",
-    "foodCategory": "イオン",
-    "summary": "飲料・その他",
-    "affiliateLinks": [
-      {
-        "label": "税抜¥198（8%対象）",
-        "url": "¥213"
-      }
-    ]
+    "title": "シャンメリー ホワイト 360ml",
+    "store": "イオン",
+    "foodCategory": "飲料",
+    "summary": "ハタ鉱泉｜税抜¥198（税込¥213）",
+    "affiliateLinks": []
   },
   {
     "id": "ing-02",
-    "title": "トップバリュ",
-    "store": "ひとくちモッツァレラチーズ（フレッシュ）",
-    "foodCategory": "イオン",
-    "summary": "乳製品・卵",
-    "affiliateLinks": [
-      {
-        "label": "税抜¥298（8%対象）",
-        "url": "¥321"
-      }
-    ]
+    "title": "ひとくちモッツァレラチーズ（フレッシュ）",
+    "store": "イオン",
+    "foodCategory": "乳製品・卵",
+    "summary": "トップバリュ｜税抜¥298（税込¥321）",
+    "affiliateLinks": []
   },
   {
     "id": "ing-03",
-    "title": "イオン（生鮮）",
-    "store": "ミニトマト",
-    "foodCategory": "イオン",
-    "summary": "野菜・果物",
-    "affiliateLinks": [
-      {
-        "label": "税抜¥298（8%対象）",
-        "url": "¥321"
-      }
-    ]
+    "title": "ミニトマト",
+    "store": "イオン",
+    "foodCategory": "野菜・果物",
+    "summary": "イオン（生鮮）｜税抜¥298（税込¥321）",
+    "affiliateLinks": []
   },
   {
     "id": "ing-04",
-    "title": "トップバリュ ベストプライス",
-    "store": "スポンジケーキ台 プレーン 4号",
-    "foodCategory": "イオン",
-    "summary": "お菓子",
-    "affiliateLinks": [
-      {
-        "label": "1個あたり税抜¥338（2個購入・8%対象）",
-        "url": "¥365"
-      }
-    ]
+    "title": "スポンジケーキ台 プレーン 4号",
+    "store": "イオン",
+    "foodCategory": "お菓子",
+    "summary": "トップバリュ ベストプライス｜税抜¥338（税込¥365）",
+    "affiliateLinks": []
   },
   {
     "id": "ing-05",
-    "title": "タカナシ乳業",
-    "store": "特選北海道純生クリーム35（200ml）",
-    "foodCategory": "イオン",
-    "summary": "乳製品・卵",
-    "affiliateLinks": [
-      {
-        "label": "税抜¥358（8%対象）",
-        "url": "¥386"
-      }
-    ]
+    "title": "特選北海道純生クリーム35（200ml）",
+    "store": "イオン",
+    "foodCategory": "乳製品・卵",
+    "summary": "タカナシ乳業｜税抜¥358（税込¥386）",
+    "affiliateLinks": []
   },
   {
     "id": "ing-06",
-    "title": "雪印メグミルク",
-    "store": "雪印北海道100 マスカルポーネ 100g",
-    "foodCategory": "イオン",
-    "summary": "乳製品・卵",
-    "affiliateLinks": [
-      {
-        "label": "税抜¥358（8%対象）",
-        "url": "¥386"
-      }
-    ]
+    "title": "雪印北海道100 マスカルポーネ 100g",
+    "store": "イオン",
+    "foodCategory": "乳製品・卵",
+    "summary": "雪印メグミルク｜税抜¥358（税込¥386）",
+    "affiliateLinks": []
   },
   {
     "id": "ing-07",
-    "title": "ダミーゴ（D'Amico）",
-    "store": "ジェノベーゼソース 130g",
-    "foodCategory": "イオン",
-    "summary": "調味料・スパイス",
-    "affiliateLinks": [
-      {
-        "label": "税抜¥358（8%対象）",
-        "url": "¥386"
-      }
-    ]
+    "title": "ジェノベーゼソース 130g",
+    "store": "イオン",
+    "foodCategory": "調味料・だし",
+    "summary": "ダミーゴ（D'Amico）｜税抜¥358（税込¥386）",
+    "affiliateLinks": []
   },
   {
     "id": "ing-08",
-    "title": "日本ハム",
-    "store": "石窯工房EX トリュフ薫る5種のフォルマッジ 1枚",
-    "foodCategory": "イオン",
-    "summary": "加工食品",
-    "affiliateLinks": [
-      {
-        "label": "税抜¥398（8%対象）",
-        "url": "¥429"
-      }
-    ]
+    "title": "石窯工房EX トリュフ薫る5種のフォルマッジ 1枚",
+    "store": "イオン",
+    "foodCategory": "加工食品",
+    "summary": "日本ハム｜税抜¥398（税込¥429）",
+    "affiliateLinks": []
   },
   {
     "id": "ing-09",
-    "title": "日本ハム",
-    "store": "石窯工房EX マルゲリータピザ 1枚",
-    "foodCategory": "イオン",
-    "summary": "加工食品",
-    "affiliateLinks": [
-      {
-        "label": "税抜¥398（8%対象）",
-        "url": "¥429"
-      }
-    ]
+    "title": "石窯工房EX マルゲリータピザ 1枚",
+    "store": "イオン",
+    "foodCategory": "加工食品",
+    "summary": "日本ハム｜税抜¥398（税込¥429）",
+    "affiliateLinks": []
   },
   {
     "id": "ing-10",
-    "title": "イオン（冷凍・惣菜）",
-    "store": "カニ甲羅グラタン（加熱用）",
-    "foodCategory": "イオン",
-    "summary": "加工食品",
-    "affiliateLinks": [
-      {
-        "label": "税抜¥400（8%対象）",
-        "url": "¥432"
-      }
-    ]
+    "title": "カニ甲羅グラタン（加熱用）",
+    "store": "イオン",
+    "foodCategory": "冷凍食品",
+    "summary": "イオン（冷凍・惣菜）｜税抜¥400（税込¥432）",
+    "affiliateLinks": []
   },
   {
     "id": "ing-11",
-    "title": "トップバリュ グリーンアイナチュラル",
-    "store": "純輝鶏 骨付きもも",
-    "foodCategory": "イオン",
-    "summary": "肉・加工肉",
-    "affiliateLinks": [
-      {
-        "label": "税抜¥998（8%対象）",
-        "url": "¥1,077"
-      }
-    ]
+    "title": "純輝鶏 骨付きもも",
+    "store": "イオン",
+    "foodCategory": "肉・加工肉",
+    "summary": "トップバリュ グリーンアイナチュラル｜税抜¥998（税込¥1,077）",
+    "affiliateLinks": []
   }
 ]

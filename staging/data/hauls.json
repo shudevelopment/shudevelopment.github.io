@@ -181,5 +181,1310 @@
       }
     ],
     "summaryNote": "イオンで11品目（12点・税込 ¥5,079／iAEONアプリクーポン -¥40 ＆ 株主優待3%キャッシュバック対象）、ザ・ビッグでいちごさん2パック（税込 ¥1,288）を購入し、合計12品目（14点）で税込 ¥6,367 でした。調理の手間を抑えつつ、お家でゆっくり楽しめるクリスマスパーティーの買い出しになりました。"
+  },
+  {
+    "id": "haul-20261223-big",
+    "date": "2026/12/23",
+    "title": "ザ・ビッグ買い出しまとめ（12/23）",
+    "subtitle": "お米や野菜・冷凍おかず・調味料などの定番まとめ買い全31品目（合計 ¥7,626）",
+    "store": "ザ・ビッグ安江",
+    "subtotal": 7114,
+    "tax": 572,
+    "totalPrice": 7626,
+    "discountText": "ザ・ビッグ店舗限定5%OFFクーポン適用・無限エビクーポン -¥60適用（税込小計 ¥7,686 → お支払 ¥7,626／株主優待オーナーズ対象）",
+    "itemCount": 37,
+    "uniqueCount": 31,
+    "tags": [
+      "ザ・ビッグ",
+      "まとめ買い",
+      "定番食材"
+    ],
+    "intro": "2026年12月23日にザ・ビッグ安江で購入した定番食材の買い出し記録です。お米（しあわせごはん国内産）やもやし・野菜類、お弁当用の冷凍おかず、調味料・お菓子までまとめて購入しました。",
+    "sections": [
+      {
+        "heading": "野菜・果物",
+        "note": "",
+        "items": [
+          {
+            "id": "haul-20261223-big-20",
+            "brand": "ザ・ビッグ（生鮮）",
+            "name": "白ねぎ（束）",
+            "quantity": "1個",
+            "price": 130,
+            "unitPriceNote": "税抜¥137（割引 -¥7 → 税抜¥130）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261223-big-21",
+            "brand": "ザ・ビッグ（生鮮）",
+            "name": "ベビーリーフ（大パック）",
+            "quantity": "1個",
+            "price": 187,
+            "unitPriceNote": "税抜¥197（割引 -¥10 → 税抜¥187）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261223-big-22",
+            "brand": "トップバリュ",
+            "name": "トップバリュ もやし",
+            "quantity": "3個",
+            "price": 75,
+            "unitPriceNote": "税抜¥27 × 3（割引 -¥6 → 税抜¥75）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261223-big-25",
+            "brand": "ザ・ビッグ（生鮮）",
+            "name": "えのき茸",
+            "quantity": "1個",
+            "price": 92,
+            "unitPriceNote": "税抜¥97（割引 -¥5 → 税抜¥92）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261223-big-26",
+            "brand": "ザ・ビッグ（生鮮）",
+            "name": "ぶなしめじ",
+            "quantity": "1個",
+            "price": 92,
+            "unitPriceNote": "税抜¥97（割引 -¥5 → 税抜¥92）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261223-big-27",
+            "brand": "ザ・ビッグ（生鮮）",
+            "name": "カットバナナ",
+            "quantity": "1個",
+            "price": 94,
+            "unitPriceNote": "税抜¥99（割引 -¥5 → 税抜¥94）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261223-big-28",
+            "brand": "ザ・ビッグ（生鮮）",
+            "name": "キウイフルーツ グリーン",
+            "quantity": "1個",
+            "price": 92,
+            "unitPriceNote": "税抜¥97（割引 -¥5 → 税抜¥92）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          }
+        ]
+      },
+      {
+        "heading": "魚介・肉・豆腐・練り物",
+        "note": "",
+        "items": [
+          {
+            "id": "haul-20261223-big-16",
+            "brand": "",
+            "name": "ロースハム",
+            "quantity": "1個",
+            "price": 187,
+            "unitPriceNote": "税抜¥197（割引 -¥10 → 税抜¥187）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261223-big-17",
+            "brand": "",
+            "name": "三杯酢もずく",
+            "quantity": "1個",
+            "price": 94,
+            "unitPriceNote": "税抜¥99（割引 -¥5 → 税抜¥94）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261223-big-18",
+            "brand": "ザ・ビッグ（鮮魚）",
+            "name": "塩干バラ売り",
+            "quantity": "2個",
+            "price": 240,
+            "unitPriceNote": "税抜¥127 × 2（割引 -¥14 → 税抜¥240）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261223-big-19",
+            "brand": "",
+            "name": "しそ海苔納豆",
+            "quantity": "1個",
+            "price": 120,
+            "unitPriceNote": "税抜¥127（割引 -¥7 → 税抜¥120）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261223-big-23",
+            "brand": "トップバリュ 和日彩々",
+            "name": "和日彩々 絹厚揚げ",
+            "quantity": "2個",
+            "price": 146,
+            "unitPriceNote": "税抜¥77 × 2（割引 -¥8 → 税抜¥146）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261223-big-24",
+            "brand": "",
+            "name": "にがり仕込み 木綿豆腐",
+            "quantity": "1個",
+            "price": 54,
+            "unitPriceNote": "税抜¥57（割引 -¥3 → 税抜¥54）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          }
+        ]
+      },
+      {
+        "heading": "パン・米・麺・乳製品",
+        "note": "",
+        "items": [
+          {
+            "id": "haul-20261223-big-03",
+            "brand": "",
+            "name": "朝のひかり食パン",
+            "quantity": "2個",
+            "price": 180,
+            "unitPriceNote": "税抜¥95 × 2（割引 -¥10 → 税抜¥180）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261223-big-04",
+            "brand": "",
+            "name": "しあわせごはん 国内産（お米）",
+            "quantity": "1個",
+            "price": 2821,
+            "unitPriceNote": "税抜¥2,970（割引 -¥149 → 税抜¥2,821）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261223-big-08",
+            "brand": "大山乳業",
+            "name": "白バラ牛乳 200ml",
+            "quantity": "1個",
+            "price": 92,
+            "unitPriceNote": "税抜¥97（割引 -¥5 → 税抜¥92）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261223-big-09",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス とろけるモッツァレラチーズ",
+            "quantity": "1個",
+            "price": 662,
+            "unitPriceNote": "税抜¥697（割引 -¥35 → 税抜¥662）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          }
+        ]
+      },
+      {
+        "heading": "冷凍食品・お弁当おかず",
+        "note": "",
+        "items": [
+          {
+            "id": "haul-20261223-big-05",
+            "brand": "",
+            "name": "かぼちゃコロッケ",
+            "quantity": "1個",
+            "price": 92,
+            "unitPriceNote": "税抜¥97（割引 -¥5 → 税抜¥92）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261223-big-06",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス 3種のおかず（冷凍）",
+            "quantity": "1個",
+            "price": 139,
+            "unitPriceNote": "税抜¥147（割引 -¥8 → 税抜¥139）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261223-big-07",
+            "brand": "",
+            "name": "ミニ春巻（冷凍）",
+            "quantity": "1個",
+            "price": 139,
+            "unitPriceNote": "税抜¥147（割引 -¥8 → 税抜¥139）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          }
+        ]
+      },
+      {
+        "heading": "調味料・だし・レトルト",
+        "note": "",
+        "items": [
+          {
+            "id": "haul-20261223-big-10",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス カットトマト",
+            "quantity": "1個",
+            "price": 111,
+            "unitPriceNote": "税抜¥117（割引 -¥6 → 税抜¥111）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261223-big-14",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス みりんタイプ",
+            "quantity": "1個",
+            "price": 168,
+            "unitPriceNote": "税抜¥177（割引 -¥9 → 税抜¥168）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261223-big-15",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス 特級こいくちしょうゆ（西）",
+            "quantity": "1個",
+            "price": 168,
+            "unitPriceNote": "税抜¥177（割引 -¥9 → 税抜¥168）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          }
+        ]
+      },
+      {
+        "heading": "お菓子・飲料・日用品",
+        "note": "",
+        "items": [
+          {
+            "id": "haul-20261223-big-01",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス ポテトチップス のりしお味",
+            "quantity": "1個",
+            "price": 80,
+            "unitPriceNote": "税抜¥85（割引 -¥5 → 税抜¥80）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261223-big-02",
+            "brand": "ザ・ビッグ",
+            "name": "フリーザーバッグ S",
+            "quantity": "2個",
+            "price": 164,
+            "unitPriceNote": "税抜¥87 × 2（割引 -¥10 → 税抜¥164）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261223-big-11",
+            "brand": "亀田製菓",
+            "name": "無限のり",
+            "quantity": "1個",
+            "price": 149,
+            "unitPriceNote": "税抜¥157（割引 -¥8 → 税抜¥149）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261223-big-12",
+            "brand": "亀田製菓",
+            "name": "無限エビ",
+            "quantity": "1個",
+            "price": 149,
+            "unitPriceNote": "税抜¥157（割引 -¥8 → 税抜¥149）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261223-big-13",
+            "brand": "三幸製菓",
+            "name": "雪の宿 サラダ",
+            "quantity": "1個",
+            "price": 187,
+            "unitPriceNote": "税抜¥197（割引 -¥10 → 税抜¥187）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261223-big-29",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス ポテトチップス うすしお味",
+            "quantity": "1個",
+            "price": 80,
+            "unitPriceNote": "税抜¥85（割引 -¥5 → 税抜¥80）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261223-big-30",
+            "brand": "コカ・コーラ",
+            "name": "コカ・コーラ",
+            "quantity": "1個",
+            "price": 65,
+            "unitPriceNote": "税抜¥69（割引 -¥4 → 税抜¥65）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261223-big-31",
+            "brand": "",
+            "name": "ジンジャーエール",
+            "quantity": "1個",
+            "price": 65,
+            "unitPriceNote": "税抜¥69（割引 -¥4 → 税抜¥65）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "haul-20261215-big",
+    "date": "2026/12/15",
+    "title": "ザ・ビッグ買い出しまとめ（12/15）",
+    "subtitle": "野菜・果物や天然水ケース、冷凍おかずなどの買い出し全28品目（合計 ¥5,540）",
+    "store": "ザ・ビッグ安江",
+    "subtotal": 5208,
+    "tax": 412,
+    "totalPrice": 5540,
+    "discountText": "ザ・ビッグ山陰限定5%OFF・たまごクーポン -¥50・無限エビクーポン -¥30適用（有料レジ袋 LL ¥5 / L ¥3 含むお支払 ¥5,540／オーナーズ対象）",
+    "itemCount": 32,
+    "uniqueCount": 28,
+    "tags": [
+      "ザ・ビッグ",
+      "まとめ買い",
+      "定番食材"
+    ],
+    "intro": "2026年12月15日にザ・ビッグ安江で購入した食材の買い出し記録です。ラベルレス天然水・天然水ケースのストック補充に加え、野菜・果物・豆腐類・冷凍おかずなどをまとめて購入しました。",
+    "sections": [
+      {
+        "heading": "野菜・果物",
+        "note": "",
+        "items": [
+          {
+            "id": "haul-20261215-big-01",
+            "brand": "トップバリュ",
+            "name": "トップバリュ もやし",
+            "quantity": "2個",
+            "price": 50,
+            "unitPriceNote": "税抜¥27 × 2（割引 -¥4 → 税抜¥50）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261215-big-06",
+            "brand": "ザ・ビッグ（生鮮）",
+            "name": "こまつな",
+            "quantity": "1個",
+            "price": 92,
+            "unitPriceNote": "税抜¥97（割引 -¥5 → 税抜¥92）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261215-big-07",
+            "brand": "ザ・ビッグ（生鮮）",
+            "name": "えのき茸",
+            "quantity": "1個",
+            "price": 92,
+            "unitPriceNote": "税抜¥97（割引 -¥5 → 税抜¥92）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261215-big-08",
+            "brand": "ザ・ビッグ（生鮮）",
+            "name": "にら",
+            "quantity": "1個",
+            "price": 130,
+            "unitPriceNote": "税抜¥137（割引 -¥7 → 税抜¥130）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261215-big-09",
+            "brand": "ザ・ビッグ（生鮮）",
+            "name": "りんご（赤）",
+            "quantity": "1個",
+            "price": 149,
+            "unitPriceNote": "税抜¥157（割引 -¥8 → 税抜¥149）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261215-big-10",
+            "brand": "ザ・ビッグ（生鮮）",
+            "name": "八女みかん",
+            "quantity": "1個",
+            "price": 358,
+            "unitPriceNote": "税抜¥377（割引 -¥19 → 税抜¥358）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261215-big-11",
+            "brand": "ザ・ビッグ（生鮮）",
+            "name": "いちご",
+            "quantity": "1個",
+            "price": 377,
+            "unitPriceNote": "税抜¥397（割引 -¥20 → 税抜¥377）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261215-big-12",
+            "brand": "ザ・ビッグ（生鮮）",
+            "name": "きざみねぎ（大）",
+            "quantity": "1個",
+            "price": 92,
+            "unitPriceNote": "税抜¥97（割引 -¥5 → 税抜¥92）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261215-big-13",
+            "brand": "ザ・ビッグ（生鮮）",
+            "name": "ベビーリーフ（大パック）",
+            "quantity": "1個",
+            "price": 187,
+            "unitPriceNote": "税抜¥197（割引 -¥10 → 税抜¥187）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          }
+        ]
+      },
+      {
+        "heading": "魚介・肉・豆腐・練り物",
+        "note": "",
+        "items": [
+          {
+            "id": "haul-20261215-big-02",
+            "brand": "ザ・ビッグ（鮮魚）",
+            "name": "塩干バラ売り",
+            "quantity": "2個",
+            "price": 240,
+            "unitPriceNote": "税抜¥127 × 2（割引 -¥14 → 税抜¥240）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261215-big-03",
+            "brand": "",
+            "name": "元気こんにゃく 徳用糸こんにゃく（黒）",
+            "quantity": "1個",
+            "price": 120,
+            "unitPriceNote": "税抜¥127（割引 -¥7 → 税抜¥120）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261215-big-04",
+            "brand": "トップバリュ 和日彩々",
+            "name": "和日彩々 絹厚揚げ",
+            "quantity": "2個",
+            "price": 146,
+            "unitPriceNote": "税抜¥77 × 2（割引 -¥8 → 税抜¥146）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261215-big-05",
+            "brand": "",
+            "name": "にがり仕込み 木綿豆腐",
+            "quantity": "1個",
+            "price": 54,
+            "unitPriceNote": "税抜¥57（割引 -¥3 → 税抜¥54）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261215-big-14",
+            "brand": "",
+            "name": "黒酢もずく",
+            "quantity": "2個",
+            "price": 188,
+            "unitPriceNote": "税抜¥99 × 2（割引 -¥10 → 税抜¥188）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261215-big-15",
+            "brand": "",
+            "name": "新鮮ロースハム 3連",
+            "quantity": "1個",
+            "price": 159,
+            "unitPriceNote": "税抜¥187（割引 -¥28 → 税抜¥159）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261215-big-16",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス チルド肉餃子",
+            "quantity": "1個",
+            "price": 168,
+            "unitPriceNote": "税抜¥177（割引 -¥9 → 税抜¥168）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          }
+        ]
+      },
+      {
+        "heading": "パン・米・麺・乳製品",
+        "note": "",
+        "items": [
+          {
+            "id": "haul-20261215-big-17",
+            "brand": "トップバリュ 和日彩々",
+            "name": "和日彩々 さぬきうどん",
+            "quantity": "1個",
+            "price": 130,
+            "unitPriceNote": "税抜¥137（割引 -¥7 → 税抜¥130）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261215-big-18",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス スパゲッティ 1.7mm",
+            "quantity": "1個",
+            "price": 225,
+            "unitPriceNote": "税抜¥237（割引 -¥12 → 税抜¥225）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261215-big-20",
+            "brand": "",
+            "name": "ファミリーエッグ",
+            "quantity": "1個",
+            "price": 225,
+            "unitPriceNote": "税抜¥237（割引 -¥12 → 税抜¥225）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261215-big-21",
+            "brand": "",
+            "name": "ヨーグルト",
+            "quantity": "1個",
+            "price": 131,
+            "unitPriceNote": "税抜¥138（割引 -¥7 → 税抜¥131）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          }
+        ]
+      },
+      {
+        "heading": "冷凍食品・お弁当おかず",
+        "note": "",
+        "items": [
+          {
+            "id": "haul-20261215-big-22",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス 3種のおかず（冷凍）",
+            "quantity": "1個",
+            "price": 139,
+            "unitPriceNote": "税抜¥147（割引 -¥8 → 税抜¥139）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261215-big-23",
+            "brand": "",
+            "name": "からあげチキン（冷凍）",
+            "quantity": "1個",
+            "price": 139,
+            "unitPriceNote": "税抜¥147（割引 -¥8 → 税抜¥139）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261215-big-24",
+            "brand": "",
+            "name": "かぼちゃコロッケ",
+            "quantity": "1個",
+            "price": 92,
+            "unitPriceNote": "税抜¥97（割引 -¥5 → 税抜¥92）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261215-big-25",
+            "brand": "",
+            "name": "ミニハンバーグ（冷凍）",
+            "quantity": "1個",
+            "price": 139,
+            "unitPriceNote": "税抜¥147（割引 -¥8 → 税抜¥139）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          }
+        ]
+      },
+      {
+        "heading": "お菓子・飲料・日用品",
+        "note": "",
+        "items": [
+          {
+            "id": "haul-20261215-big-19",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス ラベルレス天然水（ケース）",
+            "quantity": "1個",
+            "price": 662,
+            "unitPriceNote": "税抜¥697（割引 -¥35 → 税抜¥662）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261215-big-26",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス 天然水（ケース）",
+            "quantity": "1個",
+            "price": 323,
+            "unitPriceNote": "税抜¥340（割引 -¥17 → 税抜¥323）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261215-big-27",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス ひとくちチョコレート",
+            "quantity": "1個",
+            "price": 244,
+            "unitPriceNote": "税抜¥257（割引 -¥13 → 税抜¥244）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261215-big-28",
+            "brand": "亀田製菓",
+            "name": "無限のり",
+            "quantity": "1個",
+            "price": 149,
+            "unitPriceNote": "税抜¥157（割引 -¥8 → 税抜¥149）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "haul-20261201-big",
+    "date": "2026/12/01",
+    "title": "ザ・ビッグ買い出しまとめ（12/01）",
+    "subtitle": "生さんま・野菜・果物・お弁当冷凍おかず・調味料のまとめ買い全36品目（合計 ¥6,189）",
+    "store": "ザ・ビッグ安江",
+    "subtotal": 5731,
+    "tax": 458,
+    "totalPrice": 6189,
+    "discountText": "ザ・ビッグ山陰限定5%OFFクーポン全品適用（外税8% ¥458／株主優待オーナーズ対象）",
+    "itemCount": 42,
+    "uniqueCount": 36,
+    "tags": [
+      "ザ・ビッグ",
+      "まとめ買い",
+      "定番食材"
+    ],
+    "intro": "2026年12月1日にザ・ビッグ安江で購入した食材の買い出し記録です。生さんまや塩干などの魚介類、野菜・果物、お弁当用の冷凍おかず、トップバリュの調味料・お菓子まで幅広く購入しました。",
+    "sections": [
+      {
+        "heading": "野菜・果物",
+        "note": "",
+        "items": [
+          {
+            "id": "haul-20261201-big-18",
+            "brand": "ザ・ビッグ（生鮮）",
+            "name": "にら",
+            "quantity": "1個",
+            "price": 92,
+            "unitPriceNote": "税抜¥97（割引 -¥5 → 税抜¥92）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-19",
+            "brand": "ザ・ビッグ（生鮮）",
+            "name": "こまつな",
+            "quantity": "1個",
+            "price": 92,
+            "unitPriceNote": "税抜¥97（割引 -¥5 → 税抜¥92）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-20",
+            "brand": "ザ・ビッグ（生鮮）",
+            "name": "いちご",
+            "quantity": "1個",
+            "price": 377,
+            "unitPriceNote": "税抜¥397（割引 -¥20 → 税抜¥377）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-21",
+            "brand": "ザ・ビッグ（生鮮）",
+            "name": "カットバナナ",
+            "quantity": "1個",
+            "price": 94,
+            "unitPriceNote": "税抜¥99（割引 -¥5 → 税抜¥94）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-22",
+            "brand": "ザ・ビッグ（生鮮）",
+            "name": "キウイフルーツ グリーン",
+            "quantity": "1個",
+            "price": 92,
+            "unitPriceNote": "税抜¥97（割引 -¥5 → 税抜¥92）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-23",
+            "brand": "ザ・ビッグ（生鮮）",
+            "name": "じゃがいも（バラ）",
+            "quantity": "2個",
+            "price": 50,
+            "unitPriceNote": "税抜¥27 × 2（割引 -¥4 → 税抜¥50）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-24",
+            "brand": "ザ・ビッグ（生鮮）",
+            "name": "たまねぎ（バラ）",
+            "quantity": "1個",
+            "price": 35,
+            "unitPriceNote": "税抜¥37（割引 -¥2 → 税抜¥35）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-25",
+            "brand": "ザ・ビッグ（生鮮）",
+            "name": "八女みかん",
+            "quantity": "1個",
+            "price": 282,
+            "unitPriceNote": "税抜¥297（割引 -¥15 → 税抜¥282）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-36",
+            "brand": "ザ・ビッグ（生鮮）",
+            "name": "ベビーリーフ（大パック）",
+            "quantity": "1個",
+            "price": 187,
+            "unitPriceNote": "税抜¥197（割引 -¥10 → 税抜¥187）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          }
+        ]
+      },
+      {
+        "heading": "魚介・肉・豆腐・練り物",
+        "note": "",
+        "items": [
+          {
+            "id": "haul-20261201-big-14",
+            "brand": "",
+            "name": "三杯酢もずく",
+            "quantity": "2個",
+            "price": 188,
+            "unitPriceNote": "税抜¥99 × 2（割引 -¥10 → 税抜¥188）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-15",
+            "brand": "ザ・ビッグ（鮮魚）",
+            "name": "塩干バラ売り",
+            "quantity": "2個",
+            "price": 240,
+            "unitPriceNote": "税抜¥127 × 2（割引 -¥14 → 税抜¥240）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-16",
+            "brand": "ザ・ビッグ（鮮魚）",
+            "name": "生さんま",
+            "quantity": "2個",
+            "price": 240,
+            "unitPriceNote": "税抜¥127 × 2（割引 -¥14 → 税抜¥240）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-17",
+            "brand": "トップバリュ 和日彩々",
+            "name": "和日彩々 絹厚揚げ",
+            "quantity": "2個",
+            "price": 146,
+            "unitPriceNote": "税抜¥77 × 2（割引 -¥8 → 税抜¥146）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          }
+        ]
+      },
+      {
+        "heading": "パン・米・麺・乳製品",
+        "note": "",
+        "items": [
+          {
+            "id": "haul-20261201-big-01",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス ヨーグルト",
+            "quantity": "1個",
+            "price": 120,
+            "unitPriceNote": "税抜¥127（割引 -¥7 → 税抜¥120）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-02",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス バター風味クリーム",
+            "quantity": "1個",
+            "price": 187,
+            "unitPriceNote": "税抜¥197（割引 -¥10 → 税抜¥187）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-04",
+            "brand": "ハウス食品",
+            "name": "うまかっちゃん 濃厚新味（5食パック）",
+            "quantity": "1個",
+            "price": 339,
+            "unitPriceNote": "税抜¥357（割引 -¥18 → 税抜¥339）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-27",
+            "brand": "大山乳業",
+            "name": "白バラ牛乳 200ml",
+            "quantity": "1個",
+            "price": 92,
+            "unitPriceNote": "税抜¥97（割引 -¥5 → 税抜¥92）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-35",
+            "brand": "山崎製パン",
+            "name": "ロイヤルブレッド 6枚",
+            "quantity": "1個",
+            "price": 177,
+            "unitPriceNote": "税抜¥187（割引 -¥10 → 税抜¥177）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          }
+        ]
+      },
+      {
+        "heading": "冷凍食品・お弁当おかず",
+        "note": "",
+        "items": [
+          {
+            "id": "haul-20261201-big-28",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス 3種のおかず（冷凍）",
+            "quantity": "1個",
+            "price": 139,
+            "unitPriceNote": "税抜¥147（割引 -¥8 → 税抜¥139）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-29",
+            "brand": "",
+            "name": "ミニ春巻（冷凍）",
+            "quantity": "1個",
+            "price": 139,
+            "unitPriceNote": "税抜¥147（割引 -¥8 → 税抜¥139）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-30",
+            "brand": "ニッスイ",
+            "name": "ニッスイ ちくわの磯辺揚げ（冷凍）",
+            "quantity": "1個",
+            "price": 139,
+            "unitPriceNote": "税抜¥147（割引 -¥8 → 税抜¥139）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-31",
+            "brand": "",
+            "name": "とり天 のり塩味（冷凍）",
+            "quantity": "1個",
+            "price": 139,
+            "unitPriceNote": "税抜¥147（割引 -¥8 → 税抜¥139）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-32",
+            "brand": "",
+            "name": "かぼちゃコロッケ",
+            "quantity": "1個",
+            "price": 92,
+            "unitPriceNote": "税抜¥97（割引 -¥5 → 税抜¥92）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-33",
+            "brand": "",
+            "name": "じゃがいもコロッケ",
+            "quantity": "1個",
+            "price": 92,
+            "unitPriceNote": "税抜¥97（割引 -¥5 → 税抜¥92）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-34",
+            "brand": "",
+            "name": "ミニハンバーグ（冷凍）",
+            "quantity": "1個",
+            "price": 139,
+            "unitPriceNote": "税抜¥147（割引 -¥8 → 税抜¥139）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          }
+        ]
+      },
+      {
+        "heading": "調味料・だし・レトルト",
+        "note": "",
+        "items": [
+          {
+            "id": "haul-20261201-big-03",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス 海苔とたまごのふりかけ",
+            "quantity": "1個",
+            "price": 149,
+            "unitPriceNote": "税抜¥157（割引 -¥8 → 税抜¥149）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-08",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス みそ汁 わかめ",
+            "quantity": "2個",
+            "price": 164,
+            "unitPriceNote": "税抜¥87 × 2（割引 -¥10 → 税抜¥164）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-09",
+            "brand": "",
+            "name": "焙煎ごまドレッシング",
+            "quantity": "1個",
+            "price": 472,
+            "unitPriceNote": "税抜¥497（割引 -¥25 → 税抜¥472）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-10",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス カレールウ 中辛",
+            "quantity": "1個",
+            "price": 111,
+            "unitPriceNote": "税抜¥117（割引 -¥6 → 税抜¥111）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-11",
+            "brand": "トップバリュ",
+            "name": "トップバリュ すりごま 白（大）",
+            "quantity": "1個",
+            "price": 168,
+            "unitPriceNote": "税抜¥177（割引 -¥9 → 税抜¥168）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-12",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス 和風だし",
+            "quantity": "1個",
+            "price": 111,
+            "unitPriceNote": "税抜¥117（割引 -¥6 → 税抜¥111）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-26",
+            "brand": "",
+            "name": "レモン果汁",
+            "quantity": "1個",
+            "price": 92,
+            "unitPriceNote": "税抜¥97（割引 -¥5 → 税抜¥92）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          }
+        ]
+      },
+      {
+        "heading": "お菓子・飲料・日用品",
+        "note": "",
+        "items": [
+          {
+            "id": "haul-20261201-big-05",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス ポテトチップス コンソメ味",
+            "quantity": "1個",
+            "price": 80,
+            "unitPriceNote": "税抜¥85（割引 -¥5 → 税抜¥80）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-06",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス ポテトチップス サワークリーム味",
+            "quantity": "1個",
+            "price": 92,
+            "unitPriceNote": "税抜¥97（割引 -¥5 → 税抜¥92）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-07",
+            "brand": "",
+            "name": "炭酸水",
+            "quantity": "1個",
+            "price": 73,
+            "unitPriceNote": "税抜¥77（割引 -¥4 → 税抜¥73）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "haul-20261201-big-13",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス 半生ミックス 245g",
+            "quantity": "1個",
+            "price": 310,
+            "unitPriceNote": "税抜¥327（割引 -¥17 → 税抜¥310）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          }
+        ]
+      }
+    ]
   }
 ]
