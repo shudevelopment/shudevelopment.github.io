@@ -5,10 +5,7 @@
     "title": "冬のお風呂でガスファンヒーターを使ったらどれだけ安くなるのか検証",
     "subtitle": "",
     "tags": [
-      "光熱費",
-      "ガス代",
-      "お風呂",
-      "暖房"
+      "光熱費"
     ],
     "monthlyImpact": {
       "heading": "お得になる金額の目安（平均）",
@@ -38,6 +35,14 @@
             { "period": "年間", "amount": "約28,600円", "highlight": true }
           ]
         }
+      ]
+    },
+    "retirementBox": {
+      "heading": "30歳〜65歳（35年間）で貯まる老後資金",
+      "rows": [
+        { "label": "都市ガス", "simple": "約159万円", "invest": "約429万円" },
+        { "label": "プロパンガス", "simple": "約257万円", "invest": "約695万円" },
+        { "label": "エコキュート", "simple": "約100万円", "invest": "約271万円" }
       ]
     },
     "heroImage": {

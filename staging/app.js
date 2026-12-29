@@ -3074,6 +3074,39 @@
       })
       .join("");
 
+    const retirementHtml =
+      item.retirementBox && Array.isArray(item.retirementBox.rows) && item.retirementBox.rows.length > 0
+        ? `
+          <section class="saving-retire" aria-labelledby="saving-retire-heading">
+            <h2 id="saving-retire-heading" class="saving-retire-heading">${escapeHtml(item.retirementBox.heading || "30歳〜65歳（35年間）で貯まる老後資金")}</h2>
+            <div class="saving-retire-table-wrap">
+              <table class="saving-retire-table">
+                <thead>
+                  <tr>
+                    <th>種類</th>
+                    <th>貯金のみ</th>
+                    <th>年利5%積立</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${item.retirementBox.rows
+                    .map(
+                      (r) => `
+                        <tr>
+                          <td>${escapeHtml(r.label || "")}</td>
+                          <td><strong>${escapeHtml(r.simple || "")}</strong></td>
+                          <td class="saving-retire-invest"><strong>${escapeHtml(r.invest || "")}</strong></td>
+                        </tr>
+                      `
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `
+        : "";
+
     els.appMain.innerHTML = `
       <div class="page-topbar">
         <a href="${escapeHtml(backHref)}" class="text-link-arrow"><span aria-hidden="true">←</span> ${escapeHtml(backLabel)}</a>
@@ -3092,6 +3125,7 @@
 
         ${renderSavingFigure(item.heroImage)}
         ${monthlyImpactHtml}
+        ${retirementHtml}
         ${
           item.background
             ? `
