@@ -2876,7 +2876,7 @@
     return `
       <figure class="saving-figure">
         <img src="${escapeHtml(safeUrl(fig.src))}" alt="${escapeHtml(fig.alt || "")}" class="saving-figure-img" loading="lazy">
-        ${fig.caption ? `<figcaption class="saving-figure-caption">${escapeHtml(fig.caption)}</figcaption>` : ""}
+        ${fig.caption ? `<figcaption class="saving-figure-caption">${formatInlineBold(fig.caption)}</figcaption>` : ""}
       </figure>
     `;
   }
