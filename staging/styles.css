@@ -3180,9 +3180,48 @@ button {
   background-color: rgba(124, 142, 150, 0.14);
 }
 
+/* Saving：日常シャワー × 非日常湯船 2カード対比 */
+.saving-gap-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
 
+.saving-gap-item {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
 
+.saving-gap-item--special {
+  background-color: rgba(124, 142, 150, 0.14);
+  border-color: rgba(124, 142, 150, 0.45);
+}
 
+.saving-gap-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
 
+.saving-gap-label {
+  font-size: clamp(12px, 3.4vw, 14px);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+}
 
-
+.saving-gap-note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text);
+  text-align: center;
+}

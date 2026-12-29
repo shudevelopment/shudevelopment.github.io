@@ -2577,7 +2577,7 @@
       Array.isArray(item.conditions) && item.conditions.length > 0
         ? `
           <section class="detail-section" aria-labelledby="saving-cond-heading">
-            <h2 id="saving-cond-heading" class="detail-subheading">比較の設定条件</h2>
+            <h2 id="saving-cond-heading" class="detail-subheading">${escapeHtml(item.conditionsHeading || "比較の設定条件")}</h2>
             <dl class="saving-conditions">
               ${item.conditions
                 .map(
@@ -2613,49 +2613,82 @@
         `
         : "";
 
+    function buildSavingTableSection(tableObj, headingId, defaultHeading, includeVisuals) {
+      if (!tableObj || !Array.isArray(tableObj.headers) || !Array.isArray(tableObj.rows)) return "";
+      return `
+        <section class="detail-section" aria-labelledby="${headingId}">
+          <h2 id="${headingId}" class="detail-subheading">${escapeHtml(tableObj.heading || defaultHeading)}</h2>
+          ${includeVisuals ? renderSavingFigure(item.tableImage) : ""}
+          ${includeVisuals ? highlightsHtml : ""}
+          <div class="saving-table-wrap">
+            <table class="saving-table">
+              <thead>
+                <tr>
+                  ${tableObj.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}
+                </tr>
+              </thead>
+              <tbody>
+                ${tableObj.rows
+                  .map(
+                    (row) => `
+                      <tr>
+                        ${row.map((cell) => `<td>${formatInlineBold(cell)}</td>`).join("")}
+                      </tr>
+                    `
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+          ${
+            tableObj.caption
+              ? `<p class="saving-table-caption">${formatInlineBold(tableObj.caption)}</p>`
+              : ""
+          }
+        </section>
+      `;
+    }
+
+    const dailyTableHtml = buildSavingTableSection(
+      item.dailyComparisonTable,
+      "saving-daily-table-heading",
+      "1日あたりの総額比較（1回）",
+      true
+    );
     const tableHtml =
-      item.comparisonTable &&
-      Array.isArray(item.comparisonTable.headers) &&
-      Array.isArray(item.comparisonTable.rows)
+      buildSavingTableSection(
+        item.comparisonTable,
+        "saving-table-heading",
+        "1ヶ月あたりの総額比較（30日）",
+        !dailyTableHtml
+      ) || (!dailyTableHtml ? highlightsHtml : "");
+
+    const gapCardHtml =
+      item.gapCard && item.gapCard.daily && item.gapCard.special
         ? `
-          <section class="detail-section" aria-labelledby="saving-table-heading">
-            <h2 id="saving-table-heading" class="detail-subheading">${escapeHtml(item.comparisonTable.heading || "金額の比較表")}</h2>
-            ${renderSavingFigure(item.tableImage)}
-            ${highlightsHtml}
-            <div class="saving-table-wrap">
-              <table class="saving-table">
-                <thead>
-                  <tr>
-                    ${item.comparisonTable.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}
-                  </tr>
-                </thead>
-                <tbody>
-                  ${item.comparisonTable.rows
-                    .map(
-                      (row) => `
-                        <tr>
-                          ${row.map((cell) => `<td>${formatInlineBold(cell)}</td>`).join("")}
-                        </tr>
-                      `
-                    )
-                    .join("")}
-                </tbody>
-              </table>
+          <section class="detail-section" aria-labelledby="saving-gap-heading">
+            <h2 id="saving-gap-heading" class="detail-subheading">${escapeHtml(item.gapCard.heading || "普段はシャワー、たまに湯船で「非日常」")}</h2>
+            ${renderSavingFigure(item.gapCard.image)}
+            <div class="saving-gap-pair">
+              <div class="saving-gap-item">
+                <span class="saving-gap-kicker">${escapeHtml(item.gapCard.daily.kicker || "日常")}</span>
+                <span class="saving-gap-label">${escapeHtml(item.gapCard.daily.label || "")}</span>
+              </div>
+              <div class="saving-gap-item saving-gap-item--special">
+                <span class="saving-gap-kicker">${escapeHtml(item.gapCard.special.kicker || "非日常")}</span>
+                <span class="saving-gap-label">${escapeHtml(item.gapCard.special.label || "")}</span>
+              </div>
             </div>
-            ${
-              item.comparisonTable.caption
-                ? `<p class="saving-table-caption">${formatInlineBold(item.comparisonTable.caption)}</p>`
-                : ""
-            }
+            ${item.gapCard.note ? `<p class="saving-gap-note">${formatInlineBold(item.gapCard.note)}</p>` : ""}
           </section>
         `
-        : highlightsHtml;
+        : "";
 
     const prosConsHtml =
       Array.isArray(item.prosCons) && item.prosCons.length > 0
         ? `
           <section class="detail-section" aria-labelledby="saving-proscons-heading">
-            <h2 id="saving-proscons-heading" class="detail-subheading">メリット・デメリット</h2>
+            <h2 id="saving-proscons-heading" class="detail-subheading">${escapeHtml(item.prosConsHeading || "メリット・デメリット")}</h2>
             <div class="saving-proscons-grid">
               ${item.prosCons
                 .map(
@@ -2764,22 +2797,24 @@
         </header>
 
         ${renderSavingFigure(item.heroImage)}
-        ${monthlyImpactHtml}
-        ${retirementHtml}
         ${
           item.background
             ? `
               <div class="saving-callout">
-                <div class="saving-callout-label">比較してみた経緯</div>
+                <div class="saving-callout-label">${escapeHtml(item.backgroundLabel || "はじめに（序論）")}</div>
                 <p class="saving-callout-text">${formatInlineBold(item.background)}</p>
               </div>
             `
             : ""
         }
+        ${monthlyImpactHtml}
+        ${retirementHtml}
 
-        ${conditionsHtml}
+        ${dailyTableHtml}
         ${tableHtml}
+        ${gapCardHtml}
         ${prosConsHtml}
+        ${conditionsHtml}
         ${sectionsHtml}
 
         ${
