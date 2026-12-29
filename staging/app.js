@@ -3066,8 +3066,8 @@
           ${tags.length > 0 ? renderTagsRow(tags) : ""}
         </header>
 
-        ${monthlyImpactHtml}
         ${renderSavingFigure(item.heroImage)}
+        ${monthlyImpactHtml}
         ${
           item.background
             ? `
@@ -3103,6 +3103,19 @@
               <section class="detail-section" aria-labelledby="saving-summary-heading">
                 <h2 id="saving-summary-heading" class="detail-subheading">まとめ</h2>
                 <div class="tips-box">${formatInlineBold(item.summaryNote)}</div>
+              </section>
+            `
+            : ""
+        }
+
+        ${
+          item.nextArticle && item.nextArticle.title
+            ? `
+              <section class="detail-section" aria-labelledby="saving-next-heading">
+                <div class="saving-next-card">
+                  <div id="saving-next-heading" class="saving-next-label">${escapeHtml(item.nextArticle.label || "次回記事（予定）")}</div>
+                  <div class="saving-next-title">${escapeHtml(item.nextArticle.title)}</div>
+                </div>
               </section>
             `
             : ""
