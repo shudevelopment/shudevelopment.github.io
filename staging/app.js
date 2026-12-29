@@ -2887,6 +2887,268 @@
     `;
   }
 
+
+  function renderSavingBlocks(blocks) {
+    if (!Array.isArray(blocks) || blocks.length === 0) return "";
+
+    function renderParagraphs(list) {
+      if (!Array.isArray(list) || list.length === 0) return "";
+      return list.map((p) => `<p class="saving-paragraph">${formatInlineBold(p)}</p>`).join("");
+    }
+
+    function renderBullets(list) {
+      if (!Array.isArray(list) || list.length === 0) return "";
+      return `<ul class="saving-bullets">${list.map((b) => `<li>${formatInlineBold(b)}</li>`).join("")}</ul>`;
+    }
+
+    function renderCallout(c) {
+      if (!c) return "";
+      return `
+        <div class="saving-callout saving-callout--note">
+          ${c.title ? `<div class="saving-callout-label">${escapeHtml(c.title)}</div>` : ""}
+          ${c.text ? `<p class="saving-callout-text">${formatInlineBold(c.text)}</p>` : ""}
+          ${renderBullets(c.bullets)}
+        </div>
+      `;
+    }
+
+    function renderTableBlock(t) {
+      if (!t || !Array.isArray(t.headers) || !Array.isArray(t.rows)) return "";
+      const vClass = t.variant ? ` saving-table--${escapeHtml(t.variant)}` : "";
+      return `
+        <div class="saving-table-block">
+          ${t.subheading ? `<h3 class="saving-table-subheading">${escapeHtml(t.subheading)}</h3>` : ""}
+          <div class="saving-table-wrap">
+            <table class="saving-table${vClass}">
+              <thead>
+                <tr>${t.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr>
+              </thead>
+              <tbody>
+                ${t.rows
+                  .map(
+                    (row) => `<tr>${row.map((cell) => `<td>${formatInlineBold(cell)}</td>`).join("")}</tr>`
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBarChart(chart) {
+      if (!chart || !Array.isArray(chart.bars)) return "";
+      return `
+        <div class="saving-barchart">
+          ${chart.caption ? `<div class="saving-barchart-caption">${escapeHtml(chart.caption)}</div>` : ""}
+          <div class="saving-barchart-bars">
+            ${chart.bars
+              .map(
+                (b) => `
+                  <div class="saving-barchart-col">
+                    <div class="saving-barchart-val ${b.accent ? "saving-barchart-val--accent" : ""}">${escapeHtml(b.value)}</div>
+                    <div class="saving-barchart-bar ${b.accent ? "saving-barchart-bar--accent" : ""}" style="height:${Math.round((Number(b.pct) || 50) * 1.15)}px;"></div>
+                  </div>
+                `
+              )
+              .join("")}
+          </div>
+          <div class="saving-barchart-labels">
+            ${chart.bars.map((b) => `<div class="saving-barchart-label">${escapeHtml(b.label)}</div>`).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLineChart35() {
+      return `
+        <figure class="saving-linechart" aria-label="35年間の貯まり方イメージ（貯金のみ vs 年利5%運用）">
+          <div class="saving-linechart-title">35年間の貯まり方の違い（プロパンガスの目安）</div>
+          <svg viewBox="0 0 340 170" class="saving-linechart-svg" role="img">
+            <line x1="36" y1="138" x2="316" y2="138" stroke="rgba(80,84,86,0.28)" stroke-width="1.5" />
+            <line x1="36" y1="22" x2="36" y2="138" stroke="rgba(80,84,86,0.28)" stroke-width="1.5" />
+            <line x1="36" y1="99" x2="316" y2="99" stroke="rgba(80,84,86,0.12)" stroke-dasharray="3 3" />
+            <line x1="36" y1="60" x2="316" y2="60" stroke="rgba(80,84,86,0.12)" stroke-dasharray="3 3" />
+            <!-- 貯金のみ（直線：0 -> 285万円） -->
+            <path d="M 36 138 L 304 95" fill="none" stroke="#7C8E96" stroke-width="3" stroke-linecap="round" />
+            <circle cx="304" cy="95" r="4.5" fill="#7C8E96" />
+            <text x="296" y="114" text-anchor="end" font-size="11" font-weight="700" fill="#505456">貯金のみ 約285万円</text>
+            <!-- 年利5%（曲線：0 -> 771万円） -->
+            <path d="M 36 138 Q 190 124, 304 26" fill="none" stroke="#505456" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="304" cy="26" r="5.5" fill="#505456" />
+            <text x="292" y="24" text-anchor="end" font-size="12" font-weight="800" fill="#505456">年利5% 最大約771万円</text>
+            <!-- X軸ラベル -->
+            <text x="36" y="156" text-anchor="start" font-size="10.5" font-weight="600" fill="#505456">30歳</text>
+            <text x="170" y="156" text-anchor="middle" font-size="10.5" font-weight="600" fill="#505456">45歳</text>
+            <text x="304" y="156" text-anchor="end" font-size="10.5" font-weight="600" fill="#505456">65歳（35年後）</text>
+          </svg>
+        </figure>
+      `;
+    }
+
+    function renderVsBanner(vs) {
+      if (!vs) return "";
+      return `
+        <div class="saving-vs-banner">
+          <div class="saving-vs-col">
+            <div class="saving-vs-head">${escapeHtml(vs.leftTitle)}</div>
+            <ul class="saving-vs-list">
+              ${(vs.leftPoints || []).map((pt) => `<li><span class="saving-vs-mark">×</span>${escapeHtml(pt)}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="saving-vs-col saving-vs-col--good">
+            <div class="saving-vs-head">${escapeHtml(vs.rightTitle)}</div>
+            <ul class="saving-vs-list">
+              ${(vs.rightPoints || []).map((pt) => `<li><span class="saving-vs-mark saving-vs-mark--good">○</span>${escapeHtml(pt)}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProsCons(list) {
+      if (!Array.isArray(list) || list.length === 0) return "";
+      return `
+        <div class="saving-proscons-grid">
+          ${list
+            .map(
+              (pc) => `
+                <div class="saving-proscons-card">
+                  <h3 class="saving-proscons-title">${escapeHtml(pc.title || "")}</h3>
+                  ${
+                    Array.isArray(pc.pros) && pc.pros.length > 0
+                      ? `
+                        <div class="saving-proscons-block">
+                          <div class="saving-proscons-badge saving-proscons-badge--pro">${escapeHtml(pc.proLabel || "良い点")}</div>
+                          <ul class="saving-proscons-list">
+                            ${pc.pros.map((p) => `<li>${formatInlineBold(p)}</li>`).join("")}
+                          </ul>
+                        </div>
+                      `
+                      : ""
+                  }
+                  ${
+                    Array.isArray(pc.cons) && pc.cons.length > 0
+                      ? `
+                        <div class="saving-proscons-block">
+                          <div class="saving-proscons-badge saving-proscons-badge--con">${escapeHtml(pc.conLabel || "気になる点")}</div>
+                          <ul class="saving-proscons-list">
+                            ${pc.cons.map((c) => `<li>${formatInlineBold(c)}</li>`).join("")}
+                          </ul>
+                        </div>
+                      `
+                      : ""
+                  }
+                </div>
+              `
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
+    function renderGapPair(gp) {
+      if (!gp || !gp.daily || !gp.special) return "";
+      return `
+        <div class="saving-gap-pair">
+          <div class="saving-gap-item">
+            <span class="saving-gap-kicker">${escapeHtml(gp.daily.kicker || "普段")}</span>
+            <span class="saving-gap-label">${escapeHtml(gp.daily.label || "")}</span>
+          </div>
+          <div class="saving-gap-item saving-gap-item--special">
+            <span class="saving-gap-kicker">${escapeHtml(gp.special.kicker || "特別な日")}</span>
+            <span class="saving-gap-label">${escapeHtml(gp.special.label || "")}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCheckCards(cards) {
+      if (!Array.isArray(cards) || cards.length === 0) return "";
+      return `
+        <div class="saving-check-grid">
+          ${cards
+            .map(
+              (c) => `
+                <div class="saving-check-card">
+                  <div class="saving-check-head">
+                    <span class="saving-check-num">${escapeHtml(c.num || "")}</span>
+                    <h3 class="saving-check-title">${escapeHtml(c.title || "")}</h3>
+                  </div>
+                  <p class="saving-check-text">${formatInlineBold(c.text || "")}</p>
+                </div>
+              `
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
+    function renderCostCards(cards) {
+      if (!Array.isArray(cards) || cards.length === 0) return "";
+      return `
+        <div class="saving-cost-grid">
+          ${cards
+            .map(
+              (c) => `
+                <div class="saving-cost-card ${c.free ? "saving-cost-card--free" : ""}">
+                  <div class="saving-cost-label">${escapeHtml(c.label || "")}</div>
+                  <div class="saving-cost-val">${escapeHtml(c.value || "")}</div>
+                </div>
+              `
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
+    return blocks
+      .map((blk, idx) => {
+        const headingId = `saving-blk-${idx}`;
+        const secClass =
+          blk.type === "summary"
+            ? "detail-section saving-sec-summary"
+            : blk.type === "bonus"
+              ? "detail-section saving-sec-bonus"
+              : "detail-section";
+        const headingHtml = blk.heading
+          ? blk.type === "intro"
+            ? `<h2 id="${headingId}" class="saving-intro-heading">${escapeHtml(blk.heading)}</h2>`
+            : `<h2 id="${headingId}" class="detail-subheading">${escapeHtml(blk.heading)}</h2>`
+          : "";
+
+        const inner = `
+          ${headingHtml}
+          ${blk.figure ? renderSavingFigure(blk.figure) : ""}
+          ${blk.barChart ? renderBarChart(blk.barChart) : ""}
+          ${blk.lineChart35 ? renderLineChart35() : ""}
+          ${blk.vsBanner ? renderVsBanner(blk.vsBanner) : ""}
+          ${blk.gapPair ? renderGapPair(blk.gapPair) : ""}
+          ${blk.costCards ? renderCostCards(blk.costCards) : ""}
+          ${renderParagraphs(blk.paragraphs)}
+          ${renderBullets(blk.bullets)}
+          ${blk.table ? renderTableBlock(blk.table) : ""}
+          ${Array.isArray(blk.tables) ? blk.tables.map(renderTableBlock).join("") : ""}
+          ${renderProsCons(blk.prosCons)}
+          ${renderCheckCards(blk.checkCards)}
+          ${renderParagraphs(blk.afterParagraphs)}
+          ${renderCallout(blk.callout)}
+          ${
+            blk.subBox
+              ? `
+                <div class="saving-subbox">
+                  ${blk.subBox.heading ? `<h3 class="saving-subbox-title">${escapeHtml(blk.subBox.heading)}</h3>` : ""}
+                  ${renderBullets(blk.subBox.bullets)}
+                </div>
+              `
+              : ""
+          }
+        `;
+        return `<section class="${secClass}" ${blk.heading ? `aria-labelledby="${headingId}"` : ""}>${inner}</section>`;
+      })
+      .join("");
+  }
+
   function renderSavingDetail(cat, item) {
     const backHref = `#/category/${encodeURIComponent(cat.id)}`;
     const backLabel = cat.ja || cat.label;
@@ -3163,6 +3425,7 @@
         </header>
 
         ${renderSavingFigure(item.heroImage)}
+        ${Array.isArray(item.blocks) && item.blocks.length > 0 ? renderSavingBlocks(item.blocks) : ""}
         ${
           item.background
             ? `

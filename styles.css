@@ -2986,8 +2986,8 @@ button {
   color: var(--text-sub);
   text-align: center;
   white-space: pre-line;
-  word-break: auto-phrase;
-  overflow-wrap: anywhere;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 /* 日本語の文節途中の不自然な改行とはみ出しを防止 */
@@ -3019,8 +3019,8 @@ button {
 .saving-callout-text,
 .saving-table-caption,
 .saving-next-card {
-  word-break: auto-phrase;
-  overflow-wrap: anywhere;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .saving-next-card {
@@ -3193,4 +3193,434 @@ button {
 
 .saving-table .saving-em {
   white-space: normal;
+}
+
+/* =========================================================
+   Saving：新構成ブロック群＆改行余白バランス最適化
+   ========================================================= */
+
+/* 本文・段落・箇条書きは通常の折り返し＋text-wrap: pretty で行末の余白過多を防止 */
+.saving-paragraph,
+.saving-bullets,
+.saving-bullets li,
+.saving-callout-text,
+.saving-proscons-list li,
+.saving-check-text,
+.saving-table-caption,
+.saving-figure-caption {
+  word-break: normal;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+  color: var(--text);
+}
+
+/* 見出しは左右バランス良く折り返し */
+.detail-article .detail-title,
+.detail-article .detail-subheading,
+.saving-intro-heading,
+.saving-table-subheading {
+  word-break: normal;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.saving-intro-heading {
+  margin: 0 0 12px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--border-strong);
+}
+
+.saving-callout--note {
+  margin-top: 14px;
+  background-color: var(--surface);
+  border-left: 3px solid var(--selvedge);
+  padding: 13px 15px;
+  border-radius: 6px;
+}
+
+.saving-callout--note .saving-callout-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.saving-callout--note .saving-callout-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.72;
+}
+
+.saving-callout--note .saving-bullets {
+  margin: 4px 0 0;
+}
+
+.saving-subbox {
+  margin-top: 14px;
+  padding: 13px 15px;
+  background-color: rgba(124, 142, 150, 0.10);
+  border: 1px solid rgba(124, 142, 150, 0.30);
+  border-radius: 8px;
+}
+
+.saving-subbox-title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.saving-table-block {
+  margin-top: 14px;
+}
+
+.saving-table-subheading {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* 4列の節約額表：スマホ幅375pxでも1行にすっきり収まる列幅と適度な余白 */
+.saving-table--savings4 {
+  table-layout: auto;
+  font-size: clamp(10.5px, 2.85vw, 13px);
+}
+
+.saving-table--savings4 th,
+.saving-table--savings4 td {
+  padding: 9px 5px;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.saving-table--savings4 th:first-child,
+.saving-table--savings4 td:first-child {
+  text-align: left;
+  padding-left: 8px;
+}
+
+.saving-table--savings4 th:last-child,
+.saving-table--savings4 td:last-child {
+  padding-right: 8px;
+}
+
+.saving-table--retire3 th:nth-child(1),
+.saving-table--retire3 td:nth-child(1) {
+  width: 34%;
+  text-align: left;
+}
+
+.saving-table--retire3 th:nth-child(2),
+.saving-table--retire3 td:nth-child(2),
+.saving-table--retire3 th:nth-child(3),
+.saving-table--retire3 td:nth-child(3) {
+  width: 33%;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* 図解②：年間節約額の棒グラフ */
+.saving-barchart {
+  margin: 0 0 16px;
+  padding: 16px 14px 14px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.saving-barchart-caption {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.saving-barchart-bars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  align-items: end;
+  border-bottom: 2px solid rgba(80, 84, 86, 0.28);
+  padding: 0 6px;
+}
+
+.saving-barchart-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.saving-barchart-val {
+  font-size: clamp(12px, 3.4vw, 15px);
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.saving-barchart-val--accent {
+  font-size: clamp(13px, 3.7vw, 16px);
+}
+
+.saving-barchart-bar {
+  width: 100%;
+  max-width: 72px;
+  border-radius: 6px 6px 0 0;
+  background-color: var(--selvedge);
+}
+
+.saving-barchart-bar--accent {
+  background-color: var(--text);
+}
+
+.saving-barchart-labels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  padding: 8px 6px 0;
+}
+
+.saving-barchart-label {
+  font-size: clamp(11px, 3vw, 12.5px);
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* 図解⑤：35年間の貯まり方 SVG折れ線グラフ */
+.saving-linechart {
+  margin: 0 0 16px;
+  padding: 14px 12px 10px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.saving-linechart-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.saving-linechart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 図解⑥：〇×の2カラム視覚対比 */
+.saving-vs-banner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 14px;
+}
+
+.saving-vs-col {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 11px;
+}
+
+.saving-vs-col--good {
+  background-color: rgba(124, 142, 150, 0.14);
+  border-color: rgba(124, 142, 150, 0.45);
+}
+
+.saving-vs-head {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.saving-vs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: clamp(11.5px, 3.1vw, 13px);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.saving-vs-mark {
+  display: inline-block;
+  width: 16px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+/* 図解⑧：チェックポイント2カード */
+.saving-check-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.saving-check-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 13px 14px;
+}
+
+.saving-check-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.saving-check-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--selvedge);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.saving-check-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.saving-check-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.72;
+}
+
+/* 図解⑨：我が家の費用まとめ4カード */
+.saving-cost-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.saving-cost-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.saving-cost-card--free {
+  background-color: rgba(124, 142, 150, 0.14);
+  border-color: rgba(124, 142, 150, 0.45);
+}
+
+.saving-cost-label {
+  font-size: clamp(11px, 3vw, 12.5px);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.saving-cost-val {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.saving-sec-bonus {
+  background-color: rgba(124, 142, 150, 0.08);
+  border: 1.5px solid rgba(124, 142, 150, 0.35);
+  border-radius: 12px;
+  padding: 18px 15px;
+}
+
+.saving-sec-bonus .detail-subheading {
+  margin-top: 0;
+}
+
+/* Saving：目視検収フィードバック修正（見切れゼロ・1行収まり・バッジ視認性・自然な改行） */
+.detail-article .detail-subheading {
+  text-wrap: normal;
+  font-size: clamp(13px, 3.6vw, 15px);
+}
+
+.saving-intro-heading {
+  text-wrap: normal;
+  font-size: clamp(14.5px, 4.0vw, 16px);
+}
+
+.saving-barchart-caption {
+  font-size: clamp(11px, 3.0vw, 12.5px);
+  white-space: nowrap;
+}
+
+.saving-table--savings4 {
+  table-layout: auto;
+  font-size: clamp(10px, 2.65vw, 12.5px);
+}
+
+.saving-table--savings4 th,
+.saving-table--savings4 td {
+  padding: 9px 4px;
+  white-space: nowrap;
+}
+
+.saving-table--savings4 .saving-em {
+  white-space: nowrap;
+}
+
+.saving-table--retire3 {
+  table-layout: fixed;
+  font-size: clamp(10.5px, 2.95vw, 13px);
+}
+
+.saving-table--retire3 th:nth-child(1),
+.saving-table--retire3 td:nth-child(1) {
+  width: 31%;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.saving-table--retire3 th:nth-child(2),
+.saving-table--retire3 td:nth-child(2) {
+  width: 26%;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.saving-table--retire3 th:nth-child(3),
+.saving-table--retire3 td:nth-child(3) {
+  width: 43%;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.saving-proscons-badge--pro {
+  background-color: var(--selvedge) !important;
+  color: #FFFFFF !important;
+}
+
+.saving-proscons-badge--con {
+  background-color: rgba(80, 84, 86, 0.16) !important;
+  color: var(--text) !important;
 }
