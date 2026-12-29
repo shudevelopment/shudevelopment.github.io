@@ -2572,38 +2572,43 @@ button {
   min-width: 0;
   table-layout: fixed;
   border-collapse: collapse;
-  font-size: 12.5px;
-  line-height: 1.55;
+  font-size: 11.5px;
+  line-height: 1.6;
   color: var(--text);
 }
 
 .saving-table th,
 .saving-table td {
-  padding: 10px 8px;
+  padding: 10px 6px;
   text-align: left;
   vertical-align: top;
   border-bottom: 1px solid var(--border);
   white-space: pre-line;
-  word-break: break-word;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .saving-table th:nth-child(1),
 .saving-table td:nth-child(1) {
-  width: 30%;
+  width: 31%;
 }
 
 .saving-table th:nth-child(2),
-.saving-table td:nth-child(2),
+.saving-table td:nth-child(2) {
+  width: 31%;
+}
+
 .saving-table th:nth-child(3),
 .saving-table td:nth-child(3) {
-  width: 35%;
+  width: 38%;
 }
 
 .saving-table thead th {
   background-color: var(--surface);
   font-weight: 700;
-  font-size: 11.5px;
+  font-size: 11px;
   letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 @media (min-width: 560px) {
@@ -2613,6 +2618,9 @@ button {
   .saving-table th,
   .saving-table td {
     padding: 12px 12px;
+  }
+  .saving-table thead th {
+    font-size: 12px;
   }
 }
 
@@ -2974,12 +2982,38 @@ button {
 }
 
 .saving-figure-caption {
-  margin-top: 6px;
+  margin-top: 8px;
   font-size: 12px;
-  line-height: 1.5;
+  line-height: 1.65;
   color: var(--text-sub);
   text-align: center;
+  white-space: pre-line;
+  word-break: auto-phrase;
+  overflow-wrap: break-word;
 }
+
+/* 日本語の文節途中の不自然な改行を防止 */
+.saving-em {
+  white-space: nowrap;
+}
+
+.saving-impact-lead,
+.saving-table-caption {
+  white-space: pre-line;
+}
+
+.detail-article .detail-title,
+.detail-article .detail-subtitle,
+.saving-impact,
+.saving-conditions,
+.saving-proscons-card,
+.saving-bullets,
+.saving-callout-text,
+.saving-table-caption {
+  word-break: auto-phrase;
+  overflow-wrap: break-word;
+}
+
 
 
 
