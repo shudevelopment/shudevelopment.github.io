@@ -2946,6 +2946,12 @@ button {
   padding: 12px 14px;
 }
 
+@media (min-width: 480px) {
+  .saving-impact-card--full {
+    grid-column: 1 / -1;
+  }
+}
+
 .saving-impact-label {
   font-size: 12px;
   font-weight: 700;

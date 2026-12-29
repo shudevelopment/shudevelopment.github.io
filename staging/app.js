@@ -2896,7 +2896,7 @@
               ${item.monthlyImpact.cards
                 .map(
                   (c) => `
-                    <div class="saving-impact-card">
+                    <div class="saving-impact-card ${c.fullWidth ? "saving-impact-card--full" : ""}">
                       <div class="saving-impact-label">${escapeHtml(c.label || "")}</div>
                       <div class="saving-impact-diff">${escapeHtml(c.diff || "")}</div>
                       ${c.detail ? `<div class="saving-impact-detail">${escapeHtml(c.detail)}</div>` : ""}
