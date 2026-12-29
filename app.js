@@ -2513,9 +2513,20 @@
 
   function renderSavingFigure(fig) {
     if (!fig || !fig.src) return "";
+    const compareBarHtml =
+      fig.compareBar && fig.compareBar.left && fig.compareBar.right
+        ? `
+          <div class="saving-hero-compare">
+            <div class="saving-hero-side">${escapeHtml(fig.compareBar.left)}</div>
+            <div class="saving-hero-arrow" aria-hidden="true">→</div>
+            <div class="saving-hero-side saving-hero-side--after">${escapeHtml(fig.compareBar.right)}</div>
+          </div>
+        `
+        : "";
     return `
-      <figure class="saving-figure">
+      <figure class="saving-figure ${compareBarHtml ? "saving-figure--compare" : ""}">
         <img src="${escapeHtml(safeUrl(fig.src))}" alt="${escapeHtml(fig.alt || "")}" class="saving-figure-img">
+        ${compareBarHtml}
         ${fig.caption ? `<figcaption class="saving-figure-caption">${formatInlineBold(fig.caption)}</figcaption>` : ""}
       </figure>
     `;
@@ -3058,6 +3069,11 @@
           ${tags.length > 0 ? renderTagsRow(tags) : ""}
         </header>
 
+        ${
+          item.greeting
+            ? `<div class="saving-greeting"><p class="saving-greeting-text">${formatInlineBold(item.greeting)}</p></div>`
+            : ""
+        }
         ${renderSavingFigure(item.heroImage)}
         ${Array.isArray(item.blocks) && item.blocks.length > 0 ? renderSavingBlocks(item.blocks) : ""}
         ${
