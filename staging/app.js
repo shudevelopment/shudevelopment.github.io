@@ -2867,10 +2867,54 @@
     `;
   }
 
+  function formatInlineBold(text) {
+    return escapeHtml(text || "").replace(/\*\*(.+?)\*\*/g, '<strong class="saving-em">$1</strong>');
+  }
+
   function renderSavingDetail(cat, item) {
     const backHref = `#/category/${encodeURIComponent(cat.id)}`;
     const backLabel = cat.ja || cat.label;
     const tags = Array.isArray(item.tags) ? item.tags : [];
+
+    const conditionsHtml =
+      Array.isArray(item.conditions) && item.conditions.length > 0
+        ? `
+          <section class="detail-section" aria-labelledby="saving-cond-heading">
+            <h2 id="saving-cond-heading" class="detail-subheading">比較の前提・設定条件</h2>
+            <dl class="saving-conditions">
+              ${item.conditions
+                .map(
+                  (c) => `
+                    <div class="saving-condition-row">
+                      <dt class="saving-condition-label">${escapeHtml(c.label || "")}</dt>
+                      <dd class="saving-condition-val">${formatInlineBold(c.value || "")}</dd>
+                    </div>
+                  `
+                )
+                .join("")}
+            </dl>
+          </section>
+        `
+        : "";
+
+    const highlightsHtml =
+      Array.isArray(item.priceHighlights) && item.priceHighlights.length > 0
+        ? `
+          <div class="saving-highlights">
+            ${item.priceHighlights
+              .map(
+                (h) => `
+                  <div class="saving-highlight-card ${h.accent ? "saving-highlight-card--accent" : ""}">
+                    <div class="saving-highlight-label">${escapeHtml(h.label || "")}</div>
+                    <div class="saving-highlight-price">${escapeHtml(h.price || "")}</div>
+                    ${h.sub ? `<div class="saving-highlight-sub">${escapeHtml(h.sub)}</div>` : ""}
+                  </div>
+                `
+              )
+              .join("")}
+          </div>
+        `
+        : "";
 
     const tableHtml =
       item.comparisonTable &&
@@ -2878,7 +2922,8 @@
       Array.isArray(item.comparisonTable.rows)
         ? `
           <section class="detail-section" aria-labelledby="saving-table-heading">
-            <h2 id="saving-table-heading" class="detail-subheading">3パターン比較表</h2>
+            <h2 id="saving-table-heading" class="detail-subheading">金額の違い（3パターン比較）</h2>
+            ${highlightsHtml}
             <div class="saving-table-wrap">
               <table class="saving-table">
                 <thead>
@@ -2891,7 +2936,7 @@
                     .map(
                       (row) => `
                         <tr>
-                          ${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}
+                          ${row.map((cell) => `<td>${formatInlineBold(cell)}</td>`).join("")}
                         </tr>
                       `
                     )
@@ -2906,16 +2951,60 @@
             }
           </section>
         `
+        : highlightsHtml;
+
+    const prosConsHtml =
+      Array.isArray(item.prosCons) && item.prosCons.length > 0
+        ? `
+          <section class="detail-section" aria-labelledby="saving-proscons-heading">
+            <h2 id="saving-proscons-heading" class="detail-subheading">それぞれのメリット・デメリット</h2>
+            <div class="saving-proscons-grid">
+              ${item.prosCons
+                .map(
+                  (pc) => `
+                    <div class="saving-proscons-card">
+                      <h3 class="saving-proscons-title">${escapeHtml(pc.title || "")}</h3>
+                      ${
+                        Array.isArray(pc.pros) && pc.pros.length > 0
+                          ? `
+                            <div class="saving-proscons-block">
+                              <div class="saving-proscons-badge saving-proscons-badge--pro">メリット</div>
+                              <ul class="saving-proscons-list">
+                                ${pc.pros.map((p) => `<li>${formatInlineBold(p)}</li>`).join("")}
+                              </ul>
+                            </div>
+                          `
+                          : ""
+                      }
+                      ${
+                        Array.isArray(pc.cons) && pc.cons.length > 0
+                          ? `
+                            <div class="saving-proscons-block">
+                              <div class="saving-proscons-badge saving-proscons-badge--con">デメリット</div>
+                              <ul class="saving-proscons-list">
+                                ${pc.cons.map((c) => `<li>${formatInlineBold(c)}</li>`).join("")}
+                              </ul>
+                            </div>
+                          `
+                          : ""
+                      }
+                    </div>
+                  `
+                )
+                .join("")}
+            </div>
+          </section>
+        `
         : "";
 
     const sectionsHtml = (Array.isArray(item.sections) ? item.sections : [])
       .map((sec) => {
         const parasHtml = (Array.isArray(sec.paragraphs) ? sec.paragraphs : [])
-          .map((p) => `<p class="saving-paragraph">${escapeHtml(p)}</p>`)
+          .map((p) => `<p class="saving-paragraph">${formatInlineBold(p)}</p>`)
           .join("");
         const bulletsHtml =
           Array.isArray(sec.bullets) && sec.bullets.length > 0
-            ? `<ul class="saving-bullets">${sec.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`
+            ? `<ul class="saving-bullets">${sec.bullets.map((b) => `<li>${formatInlineBold(b)}</li>`).join("")}</ul>`
             : "";
         return `
           <section class="detail-section">
@@ -2948,32 +3037,36 @@
             ? `
               <div class="saving-callout">
                 <div class="saving-callout-label">比較してみた経緯</div>
-                <p class="saving-callout-text">${escapeHtml(item.background)}</p>
+                <p class="saving-callout-text">${formatInlineBold(item.background)}</p>
               </div>
             `
             : ""
         }
+
+        ${conditionsHtml}
+        ${tableHtml}
+        ${prosConsHtml}
+        ${sectionsHtml}
 
         ${
           item.conclusion
             ? `
-              <div class="saving-callout saving-callout--conclusion">
-                <div class="saving-callout-label">結論</div>
-                <p class="saving-callout-text">${escapeHtml(item.conclusion)}</p>
-              </div>
+              <section class="detail-section" aria-labelledby="saving-conclusion-heading">
+                <h2 id="saving-conclusion-heading" class="detail-subheading">結論</h2>
+                <div class="saving-callout saving-callout--conclusion saving-callout--final">
+                  <p class="saving-callout-text">${formatInlineBold(item.conclusion)}</p>
+                </div>
+              </section>
             `
             : ""
         }
-
-        ${tableHtml}
-        ${sectionsHtml}
 
         ${
           item.summaryNote
             ? `
               <section class="detail-section" aria-labelledby="saving-summary-heading">
                 <h2 id="saving-summary-heading" class="detail-subheading">まとめ</h2>
-                <div class="tips-box">${escapeHtml(item.summaryNote)}</div>
+                <div class="tips-box">${formatInlineBold(item.summaryNote)}</div>
               </section>
             `
             : ""

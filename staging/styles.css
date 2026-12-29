@@ -2697,4 +2697,179 @@ button {
   color: var(--text-sub);
 }
 
+/* Saving：太字強調・前提条件・金額ハイライト・メリットデメリット */
+
+.saving-em {
+  font-weight: 700;
+  color: var(--text);
+  background: linear-gradient(transparent 62%, rgba(124, 142, 150, 0.24) 62%);
+  padding: 0 2px;
+}
+
+.saving-callout--final {
+  margin-top: 12px;
+}
+
+.saving-conditions {
+  margin: 12px 0 0;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.saving-condition-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.saving-condition-row:last-child {
+  border-bottom: none;
+}
+
+@media (min-width: 560px) {
+  .saving-condition-row {
+    grid-template-columns: 180px 1fr;
+    gap: 12px;
+    align-items: baseline;
+  }
+}
+
+.saving-condition-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
+.saving-condition-val {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.saving-highlights {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+@media (min-width: 560px) {
+  .saving-highlights {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.saving-highlight-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.saving-highlight-card--accent {
+  border-color: var(--accent);
+  box-shadow: inset 0 3px 0 var(--accent);
+}
+
+.saving-highlight-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-sub);
+  line-height: 1.4;
+}
+
+.saving-highlight-price {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+
+.saving-highlight-sub {
+  font-size: 11.5px;
+  color: var(--text-sub);
+  line-height: 1.5;
+}
+
+.saving-proscons-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+@media (min-width: 600px) {
+  .saving-proscons-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.saving-proscons-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.saving-proscons-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.saving-proscons-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.saving-proscons-badge {
+  align-self: flex-start;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.saving-proscons-badge--pro {
+  background-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.saving-proscons-badge--con {
+  background-color: rgba(80, 84, 86, 0.14);
+  color: var(--text);
+}
+
+.saving-proscons-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.saving-proscons-list li {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+
 
