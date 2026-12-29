@@ -1,14 +1,5 @@
 [
   {
-    "id": "test-01",
-    "kind": "testing",
-    "status": "試験中",
-    "category": "新カテゴリー・記事",
-    "title": "Saving（家計の節約や暮らしの工夫）＆光熱費比較記事",
-    "note": "冬のお湯張り vs ガスファンヒーター30分 vs エコキュートの3パターン比較記事と専用テーブルUIを試験中。",
-    "href": "#/saving/saving-bath-vs-heater-ecocute"
-  },
-  {
     "id": "test-02",
     "kind": "testing",
     "status": "試験中",

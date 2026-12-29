@@ -234,6 +234,7 @@
     if (cat.type === "recipe") return `#/recipe/${encodeURIComponent(item.id)}`;
     if (cat.type === "haul") return `#/haul/${encodeURIComponent(item.id)}`;
     if (cat.type === "gear") return `#/gear/${encodeURIComponent(item.id)}`;
+    if (cat.type === "saving") return `#/saving/${encodeURIComponent(item.id)}`;
     if (cat.type === "app") return `#/app/${encodeURIComponent(item.id)}`;
     return `#/item/${encodeURIComponent(cat.id)}/${encodeURIComponent(item.id)}`;
   }
@@ -450,6 +451,12 @@
       }
       return { view: "category", id: "gear", subCategory: null };
     }
+    if (parts[0] === "saving") {
+      if (parts[1]) {
+        return { view: "recipeOrGearOrApp", type: "saving", id: safeDecodeURIComponent(parts[1]) };
+      }
+      return { view: "category", id: "saving", subCategory: null };
+    }
     if (parts[0] === "apps") {
       return { view: "category", id: "apps", subCategory: null };
     }
@@ -511,7 +518,7 @@
           const list = Array.isArray(data) ? data : [];
           return [
             cat.id,
-            cat.type === "recipe" || cat.type === "haul"
+            cat.type === "recipe" || cat.type === "haul" || cat.type === "saving"
               ? [...list].sort(compareItemsByDateDesc)
               : cat.type === "ingredients"
                 ? [...list].sort(compareIngredientItems)
@@ -1279,9 +1286,15 @@
         ? `<a href="${escapeHtml(href)}">${escapeHtml(title)}</a>`
         : escapeHtml(title);
 
+    const mediaHtml = renderOptionalImage(item, title, mediaClass, folder);
+    const linkedMediaHtml =
+      mediaHtml && (!isGear || gearHasDetail)
+        ? `<a href="${escapeHtml(href)}" class="item-card-media-link" aria-label="${escapeHtml(title)}">${mediaHtml}</a>`
+        : mediaHtml;
+
     return `
       <article class="item-card">
-        ${renderOptionalImage(item, title, mediaClass, folder)}
+        ${linkedMediaHtml}
         <div class="item-card-body">
           ${metaHtml ? `<div class="item-meta-row">${metaHtml}</div>` : ""}
           <h2 class="item-title">
@@ -2494,6 +2507,321 @@
     `;
   }
 
+  function formatInlineBold(text) {
+    return escapeHtml(text || "").replace(/\*\*(.+?)\*\*/g, '<strong class="saving-em">$1</strong>');
+  }
+
+  function renderSavingFigure(fig) {
+    if (!fig || !fig.src) return "";
+    return `
+      <figure class="saving-figure">
+        <img src="${escapeHtml(safeUrl(fig.src))}" alt="${escapeHtml(fig.alt || "")}" class="saving-figure-img" loading="lazy">
+        ${fig.caption ? `<figcaption class="saving-figure-caption">${formatInlineBold(fig.caption)}</figcaption>` : ""}
+      </figure>
+    `;
+  }
+
+  function renderSavingDetail(cat, item) {
+    const backHref = `#/category/${encodeURIComponent(cat.id)}`;
+    const backLabel = cat.ja || cat.label;
+    const tags = Array.isArray(item.tags) ? item.tags : [];
+
+    const hasColumnCards =
+      item.monthlyImpact &&
+      Array.isArray(item.monthlyImpact.cards) &&
+      item.monthlyImpact.cards.some((c) => Array.isArray(c.columns) && c.columns.length > 0);
+
+    const monthlyImpactHtml =
+      item.monthlyImpact && Array.isArray(item.monthlyImpact.cards) && item.monthlyImpact.cards.length > 0
+        ? `
+          <section class="saving-impact" aria-labelledby="saving-impact-heading">
+            <h2 id="saving-impact-heading" class="saving-impact-heading">${escapeHtml(item.monthlyImpact.heading || "お得になる金額の目安")}</h2>
+            ${item.monthlyImpact.lead ? `<p class="saving-impact-lead">${formatInlineBold(item.monthlyImpact.lead)}</p>` : ""}
+            <div class="saving-impact-grid ${hasColumnCards ? "saving-impact-grid--stack" : ""}">
+              ${item.monthlyImpact.cards
+                .map((c) => {
+                  if (Array.isArray(c.columns) && c.columns.length > 0) {
+                    return `
+                      <div class="saving-impact-card">
+                        <div class="saving-impact-label">${escapeHtml(c.label || "")}</div>
+                        <div class="saving-impact-cols">
+                          ${c.columns
+                            .map(
+                              (col) => `
+                                <div class="saving-impact-col ${col.highlight ? "saving-impact-col--highlight" : ""}">
+                                  <div class="saving-impact-period">${escapeHtml(col.period || "")}</div>
+                                  <div class="saving-impact-amount">${escapeHtml(col.amount || "")}</div>
+                                </div>
+                              `
+                            )
+                            .join("")}
+                        </div>
+                      </div>
+                    `;
+                  }
+                  return `
+                    <div class="saving-impact-card ${c.fullWidth ? "saving-impact-card--full" : ""}">
+                      <div class="saving-impact-label">${escapeHtml(c.label || "")}</div>
+                      <div class="saving-impact-diff">${escapeHtml(c.diff || "")}</div>
+                      ${c.detail ? `<div class="saving-impact-detail">${escapeHtml(c.detail)}</div>` : ""}
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>
+          </section>
+        `
+        : "";
+
+    const conditionsHtml =
+      Array.isArray(item.conditions) && item.conditions.length > 0
+        ? `
+          <section class="detail-section" aria-labelledby="saving-cond-heading">
+            <h2 id="saving-cond-heading" class="detail-subheading">比較の設定条件</h2>
+            <dl class="saving-conditions">
+              ${item.conditions
+                .map(
+                  (c) => `
+                    <div class="saving-condition-row">
+                      <dt class="saving-condition-label">${escapeHtml(c.label || "")}</dt>
+                      <dd class="saving-condition-val">${formatInlineBold(c.value || "")}</dd>
+                    </div>
+                  `
+                )
+                .join("")}
+            </dl>
+          </section>
+        `
+        : "";
+
+    const highlightsHtml =
+      Array.isArray(item.priceHighlights) && item.priceHighlights.length > 0
+        ? `
+          <div class="saving-highlights">
+            ${item.priceHighlights
+              .map(
+                (h) => `
+                  <div class="saving-highlight-card ${h.accent ? "saving-highlight-card--accent" : ""}">
+                    <div class="saving-highlight-label">${escapeHtml(h.label || "")}</div>
+                    <div class="saving-highlight-price">${escapeHtml(h.price || "")}</div>
+                    ${h.sub ? `<div class="saving-highlight-sub">${escapeHtml(h.sub)}</div>` : ""}
+                  </div>
+                `
+              )
+              .join("")}
+          </div>
+        `
+        : "";
+
+    const tableHtml =
+      item.comparisonTable &&
+      Array.isArray(item.comparisonTable.headers) &&
+      Array.isArray(item.comparisonTable.rows)
+        ? `
+          <section class="detail-section" aria-labelledby="saving-table-heading">
+            <h2 id="saving-table-heading" class="detail-subheading">${escapeHtml(item.comparisonTable.heading || "金額の比較表")}</h2>
+            ${renderSavingFigure(item.tableImage)}
+            ${highlightsHtml}
+            <div class="saving-table-wrap">
+              <table class="saving-table">
+                <thead>
+                  <tr>
+                    ${item.comparisonTable.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${item.comparisonTable.rows
+                    .map(
+                      (row) => `
+                        <tr>
+                          ${row.map((cell) => `<td>${formatInlineBold(cell)}</td>`).join("")}
+                        </tr>
+                      `
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+            ${
+              item.comparisonTable.caption
+                ? `<p class="saving-table-caption">${formatInlineBold(item.comparisonTable.caption)}</p>`
+                : ""
+            }
+          </section>
+        `
+        : highlightsHtml;
+
+    const prosConsHtml =
+      Array.isArray(item.prosCons) && item.prosCons.length > 0
+        ? `
+          <section class="detail-section" aria-labelledby="saving-proscons-heading">
+            <h2 id="saving-proscons-heading" class="detail-subheading">メリット・デメリット</h2>
+            <div class="saving-proscons-grid">
+              ${item.prosCons
+                .map(
+                  (pc) => `
+                    <div class="saving-proscons-card">
+                      <h3 class="saving-proscons-title">${escapeHtml(pc.title || "")}</h3>
+                      ${
+                        Array.isArray(pc.pros) && pc.pros.length > 0
+                          ? `
+                            <div class="saving-proscons-block">
+                              <div class="saving-proscons-badge saving-proscons-badge--pro">メリット</div>
+                              <ul class="saving-proscons-list">
+                                ${pc.pros.map((p) => `<li>${formatInlineBold(p)}</li>`).join("")}
+                              </ul>
+                            </div>
+                          `
+                          : ""
+                      }
+                      ${
+                        Array.isArray(pc.cons) && pc.cons.length > 0
+                          ? `
+                            <div class="saving-proscons-block">
+                              <div class="saving-proscons-badge saving-proscons-badge--con">デメリット</div>
+                              <ul class="saving-proscons-list">
+                                ${pc.cons.map((c) => `<li>${formatInlineBold(c)}</li>`).join("")}
+                              </ul>
+                            </div>
+                          `
+                          : ""
+                      }
+                    </div>
+                  `
+                )
+                .join("")}
+            </div>
+          </section>
+        `
+        : "";
+
+    const sectionsHtml = (Array.isArray(item.sections) ? item.sections : [])
+      .map((sec) => {
+        const parasHtml = (Array.isArray(sec.paragraphs) ? sec.paragraphs : [])
+          .map((p) => `<p class="saving-paragraph">${formatInlineBold(p)}</p>`)
+          .join("");
+        const bulletsHtml =
+          Array.isArray(sec.bullets) && sec.bullets.length > 0
+            ? `<ul class="saving-bullets">${sec.bullets.map((b) => `<li>${formatInlineBold(b)}</li>`).join("")}</ul>`
+            : "";
+        return `
+          <section class="detail-section">
+            <h2 class="detail-subheading">${escapeHtml(sec.heading || "")}</h2>
+            ${parasHtml}
+            ${bulletsHtml}
+          </section>
+        `;
+      })
+      .join("");
+
+    const retirementHtml =
+      item.retirementBox && Array.isArray(item.retirementBox.rows) && item.retirementBox.rows.length > 0
+        ? `
+          <section class="saving-retire" aria-labelledby="saving-retire-heading">
+            <h2 id="saving-retire-heading" class="saving-retire-heading">${escapeHtml(item.retirementBox.heading || "30歳〜65歳（35年間）で貯まる老後資金")}</h2>
+            <div class="saving-retire-table-wrap">
+              <table class="saving-retire-table">
+                <thead>
+                  <tr>
+                    <th>種類</th>
+                    <th>貯金のみ</th>
+                    <th>年利5%で運用</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${item.retirementBox.rows
+                    .map(
+                      (r) => `
+                        <tr>
+                          <td>${escapeHtml(r.label || "")}</td>
+                          <td><strong>${escapeHtml(r.simple || "")}</strong></td>
+                          <td class="saving-retire-invest"><strong>${escapeHtml(r.invest || "")}</strong></td>
+                        </tr>
+                      `
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `
+        : "";
+
+    els.appMain.innerHTML = `
+      <div class="page-topbar">
+        <a href="${escapeHtml(backHref)}" class="text-link-arrow"><span aria-hidden="true">←</span> ${escapeHtml(backLabel)}</a>
+      </div>
+
+      <article class="detail-article">
+        <header class="detail-header">
+          <div class="detail-meta-row">
+            <span class="detail-kicker">${escapeHtml(cat.label)}</span>
+            ${item.date ? `<span class="detail-date">${escapeHtml(item.date)}</span>` : ""}
+          </div>
+          <h1 class="detail-title">${escapeHtml(getItemTitle(item))}</h1>
+          ${item.subtitle ? `<p class="detail-subtitle">${escapeHtml(item.subtitle)}</p>` : ""}
+          ${tags.length > 0 ? renderTagsRow(tags) : ""}
+        </header>
+
+        ${renderSavingFigure(item.heroImage)}
+        ${monthlyImpactHtml}
+        ${retirementHtml}
+        ${
+          item.background
+            ? `
+              <div class="saving-callout">
+                <div class="saving-callout-label">比較してみた経緯</div>
+                <p class="saving-callout-text">${formatInlineBold(item.background)}</p>
+              </div>
+            `
+            : ""
+        }
+
+        ${conditionsHtml}
+        ${tableHtml}
+        ${prosConsHtml}
+        ${sectionsHtml}
+
+        ${
+          item.conclusion
+            ? `
+              <section class="detail-section" aria-labelledby="saving-conclusion-heading">
+                <h2 id="saving-conclusion-heading" class="detail-subheading">結論</h2>
+                <div class="saving-callout saving-callout--conclusion saving-callout--final">
+                  <p class="saving-callout-text">${formatInlineBold(item.conclusion)}</p>
+                </div>
+              </section>
+            `
+            : ""
+        }
+
+        ${
+          item.summaryNote
+            ? `
+              <section class="detail-section" aria-labelledby="saving-summary-heading">
+                <h2 id="saving-summary-heading" class="detail-subheading">まとめ</h2>
+                <div class="tips-box">${formatInlineBold(item.summaryNote)}</div>
+              </section>
+            `
+            : ""
+        }
+
+        ${
+          item.nextArticle && item.nextArticle.title
+            ? `
+              <section class="detail-section" aria-labelledby="saving-next-heading">
+                <div class="saving-next-card">
+                  <div id="saving-next-heading" class="saving-next-label">${escapeHtml(item.nextArticle.label || "次回記事（予定）")}</div>
+                  <div class="saving-next-title">${escapeHtml(item.nextArticle.title)}</div>
+                </div>
+              </section>
+            `
+            : ""
+        }
+      </article>
+    `;
+  }
+
   function renderDetailByCategoryAndItem(cat, item) {
     if (cat.type === "recipe") {
       renderRecipeDetail(cat, item);
@@ -2501,6 +2829,8 @@
       renderHaulDetail(cat, item);
     } else if (cat.type === "gear") {
       renderGearDetail(cat, item);
+    } else if (cat.type === "saving") {
+      renderSavingDetail(cat, item);
     } else if (cat.type === "app") {
       renderAppDetail(cat, item);
     } else {
