@@ -1432,9 +1432,15 @@
         ? `<a href="${escapeHtml(href)}">${escapeHtml(title)}</a>`
         : escapeHtml(title);
 
+    const mediaHtml = renderOptionalImage(item, title, mediaClass, folder);
+    const linkedMediaHtml =
+      mediaHtml && (!isGear || gearHasDetail)
+        ? `<a href="${escapeHtml(href)}" class="item-card-media-link" aria-label="${escapeHtml(title)}">${mediaHtml}</a>`
+        : mediaHtml;
+
     return `
       <article class="item-card">
-        ${renderOptionalImage(item, title, mediaClass, folder)}
+        ${linkedMediaHtml}
         <div class="item-card-body">
           ${metaHtml ? `<div class="item-meta-row">${metaHtml}</div>` : ""}
           <h2 class="item-title">
