@@ -2909,20 +2909,20 @@ button {
   border: 1px solid var(--border);
   border-top: 3px solid var(--accent);
   border-radius: 10px;
-  padding: 16px;
+  padding: 14px 12px;
 }
 
 .saving-impact-heading {
   margin: 0 0 6px;
-  font-size: 13px;
+  font-size: clamp(12px, 3.3vw, 13.5px);
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   color: var(--accent);
 }
 
 .saving-impact-lead {
   margin: 0 0 12px;
-  font-size: 13.5px;
+  font-size: clamp(11px, 3vw, 13.5px);
   line-height: 1.6;
   color: var(--text);
 }
@@ -2934,6 +2934,9 @@ button {
 }
 
 @media (min-width: 480px) {
+  .saving-impact {
+    padding: 16px;
+  }
   .saving-impact-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -2946,30 +2949,28 @@ button {
   background-color: var(--bg);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 12px 14px;
+  padding: 12px 10px;
 }
 
 .saving-impact-label {
-  font-size: clamp(11px, 3vw, 12.5px);
+  font-size: clamp(10.5px, 2.9vw, 12.5px);
   font-weight: 700;
   color: var(--text-sub);
-  margin-bottom: 4px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  margin-bottom: 6px;
+  line-height: 1.4;
 }
 
 .saving-impact-cols {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 5px;
-  margin-top: 8px;
+  gap: 6px;
+  margin-top: 6px;
 }
 
 .saving-impact-col {
   background-color: var(--surface);
   border-radius: 6px;
-  padding: 7px 2px;
+  padding: 8px 5px;
   text-align: center;
   min-width: 0;
 }
@@ -2981,15 +2982,15 @@ button {
 
 .saving-impact-period {
   font-family: var(--font-ui);
-  font-size: clamp(10px, 2.7vw, 11.5px);
+  font-size: clamp(9.5px, 2.6vw, 11.5px);
   font-weight: 600;
   color: var(--text-sub);
-  margin-bottom: 2px;
+  margin-bottom: 3px;
   white-space: nowrap;
 }
 
 .saving-impact-amount {
-  font-size: clamp(11.5px, 3.3vw, 15.5px);
+  font-size: clamp(10.5px, 2.95vw, 15px);
   font-weight: 700;
   color: var(--text);
   white-space: nowrap;
@@ -2997,11 +2998,14 @@ button {
 }
 
 @media (min-width: 480px) {
+  .saving-impact-card {
+    padding: 12px 14px;
+  }
   .saving-impact-cols {
     gap: 8px;
   }
   .saving-impact-col {
-    padding: 10px 6px;
+    padding: 10px 8px;
   }
 }
 
@@ -3113,14 +3117,14 @@ button {
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 14px 16px;
+  padding: 14px 12px;
 }
 
 .saving-retire-heading {
   margin: 0 0 10px;
-  font-size: 13px;
+  font-size: clamp(11.5px, 3.1vw, 13.5px);
   font-weight: 700;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   color: var(--accent);
 }
 
@@ -3135,13 +3139,13 @@ button {
   width: 100%;
   table-layout: fixed;
   border-collapse: collapse;
-  font-size: clamp(11.5px, 3.2vw, 13.5px);
+  font-size: clamp(11px, 3vw, 13.5px);
   color: var(--text);
 }
 
 .saving-retire-table th,
 .saving-retire-table td {
-  padding: 9px 4px;
+  padding: 9px 6px;
   text-align: center;
   border-bottom: 1px solid var(--border);
   white-space: nowrap;
@@ -3151,15 +3155,21 @@ button {
 .saving-retire-table td:first-child {
   text-align: left;
   padding-left: 10px;
-  width: 34%;
+  width: 35%;
   font-weight: 600;
 }
 
 .saving-retire-table thead th {
   background-color: var(--surface);
-  font-size: clamp(10.5px, 2.9vw, 12px);
+  font-size: clamp(10.5px, 2.8vw, 12px);
   font-weight: 700;
   color: var(--text-sub);
+}
+
+@media (min-width: 480px) {
+  .saving-retire {
+    padding: 14px 16px;
+  }
 }
 
 .saving-retire-table tbody tr:last-child td {
