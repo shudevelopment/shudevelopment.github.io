@@ -1,9 +1,9 @@
 {
   "siteTitle": "Shu Daily Note",
   "handle": "@shu_dailyvlog",
-  "tagline": "日々のVlogに添える、暮らしのメモ帳",
-  "bio": "日々のVlogに添える、暮らしのメモ帳。",
-  "bioDetail": "・自炊レシピは、本当に美味しいと思ったこだわりのレシピのみを掲載しています。\n　・我が家の食材は、価格の安さと美味しさのバランスの良いものだけを使用しています。\n　・料理道具は、安価でありながら品質の高いものを選んで使用しています。\n　・撮影機材は、毎日の撮影での発見や試行錯誤にあわせて日々入れ替えています。",
+  "tagline": "毎日のVlogから得た発見を記録する場所",
+  "bio": "毎日のVlogから得た発見を記録する場所。",
+  "bioDetail": "・自炊レシピは、本当に美味しいと思ったこだわりのレシピのみを掲載しています。\n　・我が家の食材は、価格の安さと美味しさのバランスの良いものだけを使用しています。\n　・使用しているアイテムは、日々のVlogで見た目と使いやすさを総合的に判断して、こだわりを持って選んでいます。",
   "instagramUrl": "https://www.instagram.com/shu_dailyvlog/",
   "githubUrl": "https://github.com/shudevelopment",
   "siteUrl": "https://shudevelopment.github.io/",
@@ -45,7 +45,7 @@
       "visible": true,
       "dataFile": "./data/gear.json",
       "type": "gear",
-      "concept": "料理道具は安価でありながら品質の高いものを厳選し、撮影機材は毎日の撮影での発見や試行錯誤にあわせて日々入れ替えています。"
+      "concept": "使用しているアイテムは、日々のVlogで見た目と使いやすさを総合的に判断して、こだわりを持って選んでいます。"
     },
     {
       "id": "saving",
