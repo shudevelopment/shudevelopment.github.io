@@ -3167,7 +3167,7 @@
           item.background
             ? `
               <div class="saving-callout">
-                <div class="saving-callout-label">${escapeHtml(item.backgroundLabel || "はじめに（序論）")}</div>
+                ${item.backgroundLabel ? `<div class="saving-callout-label">${escapeHtml(item.backgroundLabel)}</div>` : ""}
                 <p class="saving-callout-text">${formatInlineBold(item.background)}</p>
               </div>
             `
@@ -3178,16 +3178,17 @@
 
         ${dailyTableHtml}
         ${tableHtml}
+        ${conditionsHtml}
+        ${gapCardHtml || prosConsHtml ? '<hr class="saving-topic-divider">' : ""}
         ${gapCardHtml}
         ${prosConsHtml}
-        ${conditionsHtml}
         ${sectionsHtml}
 
         ${
           item.conclusion
             ? `
               <section class="detail-section" aria-labelledby="saving-conclusion-heading">
-                <h2 id="saving-conclusion-heading" class="detail-subheading">結論</h2>
+                <h2 id="saving-conclusion-heading" class="detail-subheading">${escapeHtml(item.conclusionHeading || "まとめ")}</h2>
                 <div class="saving-callout saving-callout--conclusion saving-callout--final">
                   <p class="saving-callout-text">${formatInlineBold(item.conclusion)}</p>
                 </div>

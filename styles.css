@@ -10,7 +10,7 @@
   --surface: #DBDBDA;
   --surface-hover: #D3D3D1;
   --text: #505456;
-  --text-sub: rgba(80, 84, 86, 0.72);
+  --text-sub: #505456;
   --selvedge: #7C8E96;
   --selvedge-deep: #64757D;
   --selvedge-soft: rgba(124, 142, 150, 0.14);
@@ -3160,4 +3160,37 @@ button {
   line-height: 1.7;
   color: var(--text);
   text-align: center;
+}
+
+/* Saving：お金パートと暮らし心地パートの明確な区切り＆年間お得額1行収まり */
+.saving-topic-divider {
+  margin: 44px 0 8px;
+  border: 0;
+  border-top: 2px dashed rgba(80, 84, 86, 0.22);
+}
+
+.saving-impact-amount {
+  font-size: clamp(11px, 3.05vw, 15px);
+  white-space: nowrap;
+}
+
+/* Saving：視認性（濃色統一）・年間お得額の余白＆1行収まり・表セルのはみ出し完全防止 */
+.saving-figure-caption,
+.saving-table-caption,
+.saving-impact-lead {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.saving-impact-cols {
+  grid-template-columns: 0.84fr 0.96fr 1.2fr;
+}
+
+.saving-impact-amount {
+  font-size: clamp(10.5px, 2.75vw, 14px);
+  white-space: nowrap;
+}
+
+.saving-table .saving-em {
+  white-space: normal;
 }
