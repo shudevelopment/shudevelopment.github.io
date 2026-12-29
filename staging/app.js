@@ -2871,16 +2871,49 @@
     return escapeHtml(text || "").replace(/\*\*(.+?)\*\*/g, '<strong class="saving-em">$1</strong>');
   }
 
+  function renderSavingFigure(fig) {
+    if (!fig || !fig.src) return "";
+    return `
+      <figure class="saving-figure">
+        <img src="${escapeHtml(safeUrl(fig.src))}" alt="${escapeHtml(fig.alt || "")}" class="saving-figure-img" loading="lazy">
+        ${fig.caption ? `<figcaption class="saving-figure-caption">${escapeHtml(fig.caption)}</figcaption>` : ""}
+      </figure>
+    `;
+  }
+
   function renderSavingDetail(cat, item) {
     const backHref = `#/category/${encodeURIComponent(cat.id)}`;
     const backLabel = cat.ja || cat.label;
     const tags = Array.isArray(item.tags) ? item.tags : [];
 
+    const monthlyImpactHtml =
+      item.monthlyImpact && Array.isArray(item.monthlyImpact.cards) && item.monthlyImpact.cards.length > 0
+        ? `
+          <section class="saving-impact" aria-labelledby="saving-impact-heading">
+            <h2 id="saving-impact-heading" class="saving-impact-heading">${escapeHtml(item.monthlyImpact.heading || "1ヶ月（30日）の差額")}</h2>
+            ${item.monthlyImpact.lead ? `<p class="saving-impact-lead">${formatInlineBold(item.monthlyImpact.lead)}</p>` : ""}
+            <div class="saving-impact-grid">
+              ${item.monthlyImpact.cards
+                .map(
+                  (c) => `
+                    <div class="saving-impact-card">
+                      <div class="saving-impact-label">${escapeHtml(c.label || "")}</div>
+                      <div class="saving-impact-diff">${escapeHtml(c.diff || "")}</div>
+                      ${c.detail ? `<div class="saving-impact-detail">${escapeHtml(c.detail)}</div>` : ""}
+                    </div>
+                  `
+                )
+                .join("")}
+            </div>
+          </section>
+        `
+        : "";
+
     const conditionsHtml =
       Array.isArray(item.conditions) && item.conditions.length > 0
         ? `
           <section class="detail-section" aria-labelledby="saving-cond-heading">
-            <h2 id="saving-cond-heading" class="detail-subheading">比較の前提・設定条件</h2>
+            <h2 id="saving-cond-heading" class="detail-subheading">比較の設定条件</h2>
             <dl class="saving-conditions">
               ${item.conditions
                 .map(
@@ -2922,7 +2955,8 @@
       Array.isArray(item.comparisonTable.rows)
         ? `
           <section class="detail-section" aria-labelledby="saving-table-heading">
-            <h2 id="saving-table-heading" class="detail-subheading">金額の違い（3パターン比較）</h2>
+            <h2 id="saving-table-heading" class="detail-subheading">金額の比較表（1回・1ヶ月）</h2>
+            ${renderSavingFigure(item.tableImage)}
             ${highlightsHtml}
             <div class="saving-table-wrap">
               <table class="saving-table">
@@ -2946,7 +2980,7 @@
             </div>
             ${
               item.comparisonTable.caption
-                ? `<p class="saving-table-caption">${escapeHtml(item.comparisonTable.caption)}</p>`
+                ? `<p class="saving-table-caption">${formatInlineBold(item.comparisonTable.caption)}</p>`
                 : ""
             }
           </section>
@@ -2957,7 +2991,7 @@
       Array.isArray(item.prosCons) && item.prosCons.length > 0
         ? `
           <section class="detail-section" aria-labelledby="saving-proscons-heading">
-            <h2 id="saving-proscons-heading" class="detail-subheading">それぞれのメリット・デメリット</h2>
+            <h2 id="saving-proscons-heading" class="detail-subheading">メリット・デメリット</h2>
             <div class="saving-proscons-grid">
               ${item.prosCons
                 .map(
@@ -3032,6 +3066,8 @@
           ${tags.length > 0 ? renderTagsRow(tags) : ""}
         </header>
 
+        ${monthlyImpactHtml}
+        ${renderSavingFigure(item.heroImage)}
         ${
           item.background
             ? `
