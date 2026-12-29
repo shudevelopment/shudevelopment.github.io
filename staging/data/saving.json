@@ -11,24 +11,32 @@
       "暖房"
     ],
     "monthlyImpact": {
-      "heading": "1ヶ月（30日）のトータル差額",
+      "heading": "お得になる金額の目安（平均）",
       "lead": "お湯張りをファンヒーターへ変えると（水道代・エコキュートの放熱ロス込み）",
       "cards": [
         {
           "label": "都市ガス（ファンヒーターへ変更）",
-          "diff": "月 約3,990円お得",
-          "detail": "月 約4,830円 → 約840円"
+          "columns": [
+            { "period": "12-2月", "amount": "約3,990円" },
+            { "period": "3-11月", "amount": "約3,700円" },
+            { "period": "年間", "amount": "約45,300円", "highlight": true }
+          ]
         },
         {
           "label": "プロパンガス（ファンヒーターへ変更）",
-          "diff": "月 約6,480円お得",
-          "detail": "月 約8,160円 → 約1,680円"
+          "columns": [
+            { "period": "12-2月", "amount": "約6,480円" },
+            { "period": "3-11月", "amount": "約6,000円" },
+            { "period": "年間", "amount": "約73,400円", "highlight": true }
+          ]
         },
         {
           "label": "エコキュート（ファンヒーターへ変更）",
-          "diff": "月 約1,920〜3,360円お得",
-          "detail": "月 約3,600〜4,200円 → 都市 約840円 ／ LP 約1,680円",
-          "fullWidth": true
+          "columns": [
+            { "period": "12-2月", "amount": "約2,640円" },
+            { "period": "3-11月", "amount": "約2,300円" },
+            { "period": "年間", "amount": "約28,600円", "highlight": true }
+          ]
         }
       ]
     },

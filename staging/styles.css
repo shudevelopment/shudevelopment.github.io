@@ -2937,6 +2937,9 @@ button {
   .saving-impact-grid {
     grid-template-columns: 1fr 1fr;
   }
+  .saving-impact-grid--stack {
+    grid-template-columns: 1fr;
+  }
 }
 
 .saving-impact-card {
@@ -2944,6 +2947,54 @@ button {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 12px 14px;
+}
+
+.saving-impact-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.saving-impact-col {
+  background-color: var(--surface);
+  border-radius: 6px;
+  padding: 8px 4px;
+  text-align: center;
+}
+
+.saving-impact-col--highlight {
+  background-color: rgba(124, 142, 150, 0.18);
+  border: 1px solid rgba(124, 142, 150, 0.45);
+}
+
+.saving-impact-period {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-sub);
+  margin-bottom: 3px;
+  white-space: nowrap;
+}
+
+.saving-impact-amount {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 480px) {
+  .saving-impact-cols {
+    gap: 8px;
+  }
+  .saving-impact-col {
+    padding: 10px 8px;
+  }
+  .saving-impact-amount {
+    font-size: 16px;
+  }
 }
 
 @media (min-width: 480px) {

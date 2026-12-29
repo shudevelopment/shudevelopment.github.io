@@ -2886,23 +2886,47 @@
     const backLabel = cat.ja || cat.label;
     const tags = Array.isArray(item.tags) ? item.tags : [];
 
+    const hasColumnCards =
+      item.monthlyImpact &&
+      Array.isArray(item.monthlyImpact.cards) &&
+      item.monthlyImpact.cards.some((c) => Array.isArray(c.columns) && c.columns.length > 0);
+
     const monthlyImpactHtml =
       item.monthlyImpact && Array.isArray(item.monthlyImpact.cards) && item.monthlyImpact.cards.length > 0
         ? `
           <section class="saving-impact" aria-labelledby="saving-impact-heading">
-            <h2 id="saving-impact-heading" class="saving-impact-heading">${escapeHtml(item.monthlyImpact.heading || "1ヶ月（30日）の差額")}</h2>
+            <h2 id="saving-impact-heading" class="saving-impact-heading">${escapeHtml(item.monthlyImpact.heading || "お得になる金額の目安")}</h2>
             ${item.monthlyImpact.lead ? `<p class="saving-impact-lead">${formatInlineBold(item.monthlyImpact.lead)}</p>` : ""}
-            <div class="saving-impact-grid">
+            <div class="saving-impact-grid ${hasColumnCards ? "saving-impact-grid--stack" : ""}">
               ${item.monthlyImpact.cards
-                .map(
-                  (c) => `
+                .map((c) => {
+                  if (Array.isArray(c.columns) && c.columns.length > 0) {
+                    return `
+                      <div class="saving-impact-card">
+                        <div class="saving-impact-label">${escapeHtml(c.label || "")}</div>
+                        <div class="saving-impact-cols">
+                          ${c.columns
+                            .map(
+                              (col) => `
+                                <div class="saving-impact-col ${col.highlight ? "saving-impact-col--highlight" : ""}">
+                                  <div class="saving-impact-period">${escapeHtml(col.period || "")}</div>
+                                  <div class="saving-impact-amount">${escapeHtml(col.amount || "")}</div>
+                                </div>
+                              `
+                            )
+                            .join("")}
+                        </div>
+                      </div>
+                    `;
+                  }
+                  return `
                     <div class="saving-impact-card ${c.fullWidth ? "saving-impact-card--full" : ""}">
                       <div class="saving-impact-label">${escapeHtml(c.label || "")}</div>
                       <div class="saving-impact-diff">${escapeHtml(c.diff || "")}</div>
                       ${c.detail ? `<div class="saving-impact-detail">${escapeHtml(c.detail)}</div>` : ""}
                     </div>
-                  `
-                )
+                  `;
+                })
                 .join("")}
             </div>
           </section>
