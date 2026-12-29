@@ -2515,7 +2515,7 @@
     if (!fig || !fig.src) return "";
     return `
       <figure class="saving-figure">
-        <img src="${escapeHtml(safeUrl(fig.src))}" alt="${escapeHtml(fig.alt || "")}" class="saving-figure-img" loading="lazy">
+        <img src="${escapeHtml(safeUrl(fig.src))}" alt="${escapeHtml(fig.alt || "")}" class="saving-figure-img">
         ${fig.caption ? `<figcaption class="saving-figure-caption">${formatInlineBold(fig.caption)}</figcaption>` : ""}
       </figure>
     `;
