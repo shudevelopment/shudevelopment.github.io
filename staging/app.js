@@ -2979,7 +2979,7 @@
       Array.isArray(item.comparisonTable.rows)
         ? `
           <section class="detail-section" aria-labelledby="saving-table-heading">
-            <h2 id="saving-table-heading" class="detail-subheading">金額の比較表（1回・1ヶ月）</h2>
+            <h2 id="saving-table-heading" class="detail-subheading">${escapeHtml(item.comparisonTable.heading || "金額の比較表")}</h2>
             ${renderSavingFigure(item.tableImage)}
             ${highlightsHtml}
             <div class="saving-table-wrap">
