@@ -2549,7 +2549,7 @@
     function renderCallout(c) {
       if (!c) return "";
       return `
-        <div class="saving-callout saving-callout--note">
+        <div class="saving-callout ${c.variant === "warn" ? "saving-callout--warn" : "saving-callout--note"}">
           ${c.title ? `<div class="saving-callout-label">${escapeHtml(c.title)}</div>` : ""}
           ${c.text ? `<p class="saving-callout-text">${formatInlineBold(c.text)}</p>` : ""}
           ${renderBullets(c.bullets)}

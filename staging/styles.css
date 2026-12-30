@@ -3781,3 +3781,28 @@ button {
 .saving-gap-pair {
   margin-bottom: 18px;
 }
+
+/* Saving：換気など安全面の目立つ注意書きボックス */
+.saving-callout--warn {
+  margin-top: 16px;
+  background-color: rgba(196, 114, 54, 0.11);
+  border: 1.5px solid rgba(196, 114, 54, 0.48);
+  border-left: 5px solid #C47236;
+  padding: 14px 16px;
+  border-radius: 8px;
+}
+
+.saving-callout--warn .saving-callout-label {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #9A4E1A;
+  margin-bottom: 6px;
+}
+
+.saving-callout--warn .saving-callout-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--text);
+  white-space: pre-line;
+}
