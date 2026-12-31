@@ -2874,7 +2874,9 @@
   }
 
   function formatInlineBold(text) {
-    return escapeHtml(text || "").replace(/\*\*(.+?)\*\*/g, '<strong class="saving-em">$1</strong>');
+    return escapeHtml(text || "")
+      .replace(/\[([^\]]+)\]\((#\/[^\s)]+)\)/g, '<a href="$2" class="saving-inline-link">$1</a>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong class="saving-em">$1</strong>');
   }
 
   function renderSavingFigure(fig) {
@@ -3174,8 +3176,9 @@
                       `<div class="saving-sb-seg sb-${escapeHtml(p.cls)}" style="width:${((p.val / maxVal) * 100).toFixed(2)}%;" title="${escapeHtml(p.label || "")}">${p.val >= 65 ? `<span>${p.val}万</span>` : ""}</div>`
                   )
                   .join("");
+                const diffCls = r.diffTone === "high" ? "saving-sb-diff saving-sb-diff--high" : "saving-sb-diff";
                 const diffHtml = r.diffBadge
-                  ? `<span class="saving-sb-diff">${escapeHtml(r.diffBadge)}</span>`
+                  ? `<span class="${diffCls}">${escapeHtml(r.diffBadge)}</span>`
                   : "";
                 const breakdown = activeParts
                   .map(
@@ -3197,6 +3200,7 @@
               })
               .join("")}
           </div>
+          ${sb.note ? `<p class="saving-viz-note">${escapeHtml(sb.note)}</p>` : ""}
           ${renderChartPoint(sb.point)}
         </div>
       `;
@@ -3205,9 +3209,21 @@
     function renderDivergingBar(db) {
       if (!db || !Array.isArray(db.rows)) return "";
       const maxAbs = Number(db.maxAbs) || 400;
+      const baseHtml = db.baseLabel
+        ? `
+          <div class="saving-du-base">
+            <span class="saving-sb-base-tag">比較の基準（±0円）</span>
+            <div class="saving-du-base-row">
+              <strong>${escapeHtml(db.baseLabel)}</strong>
+              <span>${escapeHtml(db.baseAmount || "")}</span>
+            </div>
+          </div>
+        `
+        : "";
       return `
         <div class="saving-viz-box">
           <div class="saving-viz-title">${escapeHtml(db.title || "")}</div>
+          ${baseHtml}
           <div class="saving-dv-axis-labels">
             <span>← 基準より高い</span>
             <span>★基準（±0）</span>
@@ -3230,6 +3246,7 @@
                       <div class="saving-dv-zero"></div>
                       <div class="saving-dv-half saving-dv-half--right">${rightBar}</div>
                     </div>
+                    ${r.simpleText ? `<div class="saving-dv-sub">${escapeHtml(r.simpleText)}</div>` : ""}
                   </div>
                 `;
               })
@@ -3266,7 +3283,7 @@
             ${du.rows
               .map(
                 (r) => `
-                  <div class="saving-du-row">
+                  <div class="saving-du-row ${r.isTop ? "saving-du-row--top" : ""}">
                     <div class="saving-du-meta">
                       <span>${escapeHtml(r.label)}</span>
                       <strong class="du-accent-txt">${escapeHtml(r.investText)}</strong>
@@ -3296,67 +3313,81 @@
         <div class="saving-viz-box">
           <div class="saving-viz-title">${escapeHtml(ls.title || "")}</div>
           <div class="saving-sb-legend">
-            <span><i class="du-c2"></i>年利5%運用の累計（約631万円）</span>
-            <span><i class="du-c1"></i>元本のみ累計（200万円）</span>
-            <span><i class="ls-c3"></i>各回50万円の65歳時点額</span>
+            <span><i class="du-c2"></i>年利5%で運用（約631万円）</span>
+            <span><i class="du-c1"></i>貯金のみ（元本200万円）</span>
           </div>
           <div class="saving-ls-panel">
-            <svg viewBox="0 0 340 232" class="saving-linechart-svg" role="img" aria-label="10年ごとの50万円を年利5%で運用した場合の成長と累計約631万円">
-              <!-- グリッド線（Y軸：0万=190, 660万=28, 0.245px/万） -->
-              <line x1="32" y1="190" x2="326" y2="190" stroke="rgba(80,84,86,0.32)" stroke-width="1.5" />
-              <line x1="32" y1="24" x2="32" y2="190" stroke="rgba(80,84,86,0.32)" stroke-width="1.5" />
-              <line x1="32" y1="141" x2="326" y2="141" stroke="rgba(80,84,86,0.12)" stroke-dasharray="3 3" />
-              <line x1="32" y1="92" x2="326" y2="92" stroke="rgba(80,84,86,0.12)" stroke-dasharray="3 3" />
-              <line x1="32" y1="43" x2="326" y2="43" stroke="rgba(80,84,86,0.12)" stroke-dasharray="3 3" />
+            <svg viewBox="0 0 340 218" class="saving-linechart-svg" role="img" aria-label="10年ごとの50万円を年利5%で運用した場合の累計推移：貯金のみ200万円に対し65歳時点で約631万円">
+              <!-- グリッド線（Y軸：0万=182, 660万=26, 0.236px/万） -->
+              <line x1="34" y1="182" x2="324" y2="182" stroke="rgba(80,84,86,0.32)" stroke-width="1.5" />
+              <line x1="34" y1="24" x2="34" y2="182" stroke="rgba(80,84,86,0.32)" stroke-width="1.5" />
+              <line x1="34" y1="135" x2="324" y2="135" stroke="rgba(80,84,86,0.12)" stroke-dasharray="3 3" />
+              <line x1="34" y1="87" x2="324" y2="87" stroke="rgba(80,84,86,0.12)" stroke-dasharray="3 3" />
+              <line x1="34" y1="40" x2="324" y2="40" stroke="rgba(80,84,86,0.12)" stroke-dasharray="3 3" />
 
               <!-- Y軸目盛 -->
-              <text x="28" y="193" text-anchor="end" font-size="8.5" fill="#505456">0</text>
-              <text x="28" y="144" text-anchor="end" font-size="8.5" fill="#505456">200</text>
-              <text x="28" y="95" text-anchor="end" font-size="8.5" fill="#505456">400</text>
-              <text x="28" y="46" text-anchor="end" font-size="8.5" fill="#505456">600</text>
-              <text x="28" y="21" text-anchor="end" font-size="8" fill="#505456">万円</text>
+              <text x="29" y="185" text-anchor="end" font-size="8.5" fill="#505456">0</text>
+              <text x="29" y="138" text-anchor="end" font-size="8.5" fill="#505456">200</text>
+              <text x="29" y="90" text-anchor="end" font-size="8.5" fill="#505456">400</text>
+              <text x="29" y="43" text-anchor="end" font-size="8.5" fill="#505456">600</text>
+              <text x="29" y="20" text-anchor="end" font-size="8" fill="#505456">万円</text>
 
-              <!-- 各回の50万円が65歳時点でいくらに育つか（同一Y軸スケールの棒） -->
-              <rect x="46" y="120" width="38" height="70" rx="4" fill="rgba(196,114,54,0.22)" stroke="rgba(196,114,54,0.58)" stroke-width="1" />
-              <rect x="114" y="147" width="38" height="43" rx="4" fill="rgba(196,114,54,0.22)" stroke="rgba(196,114,54,0.58)" stroke-width="1" />
-              <rect x="182" y="164" width="38" height="26" rx="4" fill="rgba(196,114,54,0.22)" stroke="rgba(196,114,54,0.58)" stroke-width="1" />
-              <rect x="250" y="174" width="38" height="16" rx="4" fill="rgba(196,114,54,0.22)" stroke="rgba(196,114,54,0.58)" stroke-width="1" />
+              <!-- 2本の線の間の塗りつぶし（運用で増えた分） -->
+              <path d="M 58 170 C 94 163, 114 157, 130 151 C 164 137, 184 128, 202 119 C 236 99, 256 82, 274 66 C 292 50, 304 41, 314 33 L 314 135 L 274 135 L 274 147 L 202 147 L 202 158 L 130 158 L 130 170 Z" fill="rgba(196,114,54,0.15)" />
 
-              <!-- 元本のみ累計（階段線：50->100->150->200万円） -->
-              <path d="M 65 178 L 133 178 L 133 165 L 201 165 L 201 153 L 269 153 L 269 141 L 314 141" fill="none" stroke="#7C8E96" stroke-width="2.2" stroke-dasharray="4 2" />
-              <circle cx="314" cy="141" r="3.5" fill="#7C8E96" />
+              <!-- 貯金のみ（階段点線：50->100->150->200万円） -->
+              <path d="M 58 170 L 130 170 L 130 158 L 202 158 L 202 147 L 274 147 L 274 135 L 314 135" fill="none" stroke="#7C8E96" stroke-width="2.4" stroke-dasharray="4 2.5" />
+              <circle cx="314" cy="135" r="3.5" fill="#7C8E96" />
 
-              <!-- 年利5%運用の累計推移（30歳50万 -> 40歳132万 -> 50歳268万 -> 60歳491万 -> 65歳約631万） -->
-              <path d="M 65 178 C 98 171, 118 164, 133 158 C 165 144, 185 134, 201 124 C 232 104, 252 86, 269 70 C 288 53, 302 43, 314 35" fill="none" stroke="#C47236" stroke-width="3.2" stroke-linecap="round" />
-              <circle cx="65" cy="178" r="3" fill="#C47236" />
-              <circle cx="133" cy="158" r="3" fill="#C47236" />
-              <circle cx="201" cy="124" r="3" fill="#C47236" />
-              <circle cx="269" cy="70" r="3" fill="#C47236" />
-              <circle cx="314" cy="35" r="5" fill="#C47236" />
+              <!-- 年利5%運用の累計実線（30歳50万 -> 40歳132万 -> 50歳268万 -> 60歳491万 -> 65歳約631万） -->
+              <path d="M 58 170 C 94 163, 114 157, 130 151 C 164 137, 184 128, 202 119 C 236 99, 256 82, 274 66 C 292 50, 304 41, 314 33" fill="none" stroke="#C47236" stroke-width="3.2" stroke-linecap="round" />
+              <circle cx="58" cy="170" r="3.2" fill="#C47236" />
+              <circle cx="130" cy="151" r="3.2" fill="#C47236" />
+              <circle cx="202" cy="119" r="3.2" fill="#C47236" />
+              <circle cx="274" cy="66" r="3.2" fill="#C47236" />
+              <circle cx="314" cy="33" r="5" fill="#C47236" />
 
-              <!-- ラベル類（白ハロー付きで線と重なっても視認性100%） -->
-              <text x="65" y="114" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9A4E1A" paint-order="stroke" stroke="#E7E7E5" stroke-width="3.5" stroke-linejoin="round">約287万</text>
-              <text x="133" y="141" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9A4E1A" paint-order="stroke" stroke="#E7E7E5" stroke-width="3.5" stroke-linejoin="round">約174万</text>
-              <text x="201" y="159" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9A4E1A" paint-order="stroke" stroke="#E7E7E5" stroke-width="3.5" stroke-linejoin="round">約106万</text>
-              <text x="269" y="169" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9A4E1A" paint-order="stroke" stroke="#E7E7E5" stroke-width="3.5" stroke-linejoin="round">約64万</text>
+              <!-- ラベル類 -->
+              <rect x="166" y="10" width="144" height="21" rx="10.5" fill="#C47236" />
+              <text x="238" y="24" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">65歳合計 約631万円</text>
 
-              <text x="314" y="133" text-anchor="end" font-size="9.5" font-weight="700" fill="#505456" paint-order="stroke" stroke="#E7E7E5" stroke-width="3.5" stroke-linejoin="round">元本のみ 200万円</text>
+              <text x="255" y="106" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9A4E1A" paint-order="stroke" stroke="#E7E7E5" stroke-width="3.5" stroke-linejoin="round">運用で増えた分</text>
+              <text x="255" y="119" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9A4E1A" paint-order="stroke" stroke="#E7E7E5" stroke-width="3.5" stroke-linejoin="round">＋約431万円</text>
 
-              <rect x="166" y="10" width="144" height="22" rx="11" fill="#C47236" />
-              <text x="238" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">65歳合計 約631万円</text>
+              <text x="314" y="158" text-anchor="end" font-size="9.5" font-weight="700" fill="#505456" paint-order="stroke" stroke="#E7E7E5" stroke-width="3.5" stroke-linejoin="round">貯金のみ 200万円</text>
 
               <!-- X軸ラベル -->
-              <text x="65" y="205" text-anchor="middle" font-size="9.5" font-weight="700" fill="#505456">30歳</text>
-              <text x="65" y="217" text-anchor="middle" font-size="8.5" fill="#505456">(35年運用)</text>
-              <text x="133" y="205" text-anchor="middle" font-size="9.5" font-weight="700" fill="#505456">40歳</text>
-              <text x="133" y="217" text-anchor="middle" font-size="8.5" fill="#505456">(25年)</text>
-              <text x="201" y="205" text-anchor="middle" font-size="9.5" font-weight="700" fill="#505456">50歳</text>
-              <text x="201" y="217" text-anchor="middle" font-size="8.5" fill="#505456">(15年)</text>
-              <text x="269" y="205" text-anchor="middle" font-size="9.5" font-weight="700" fill="#505456">60歳</text>
-              <text x="269" y="217" text-anchor="middle" font-size="8.5" fill="#505456">(5年)</text>
-              <text x="316" y="205" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9A4E1A">65歳</text>
+              <text x="58" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="#505456">30歳</text>
+              <text x="130" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="#505456">40歳</text>
+              <text x="202" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="#505456">50歳</text>
+              <text x="274" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="#505456">60歳</text>
+              <text x="314" y="198" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9A4E1A">65歳</text>
             </svg>
           </div>
+          <div class="saving-ls-cards-title">各回の50万円は、65歳時点でいくらに育つ？</div>
+          <div class="saving-ls-cards">
+            <div class="saving-ls-card saving-ls-card--top">
+              <div class="saving-ls-card-age">30歳（初回・35年運用）</div>
+              <div class="saving-ls-card-val">50万 → <strong>約287万円</strong></div>
+              <div class="saving-ls-card-mult">約5.7倍に成長</div>
+            </div>
+            <div class="saving-ls-card">
+              <div class="saving-ls-card-age">40歳（2回目・25年運用）</div>
+              <div class="saving-ls-card-val">50万 → <strong>約174万円</strong></div>
+              <div class="saving-ls-card-mult">約3.5倍に成長</div>
+            </div>
+            <div class="saving-ls-card">
+              <div class="saving-ls-card-age">50歳（3回目・15年運用）</div>
+              <div class="saving-ls-card-val">50万 → <strong>約106万円</strong></div>
+              <div class="saving-ls-card-mult">約2.1倍に成長</div>
+            </div>
+            <div class="saving-ls-card">
+              <div class="saving-ls-card-age">60歳（4回目・5年運用）</div>
+              <div class="saving-ls-card-val">50万 → <strong>約64万円</strong></div>
+              <div class="saving-ls-card-mult">約1.3倍に成長</div>
+            </div>
+          </div>
+          <div class="saving-ls-summary">4回分合計：元本 200万円 → 65歳時点で <strong>約631万円</strong></div>
           ${renderChartPoint(ls.point)}
         </div>
       `;
@@ -3380,6 +3411,16 @@
       `;
     }
 
+    function renderChapterSummary(cs) {
+      if (!cs) return "";
+      return `
+        <div class="saving-chapter-summary">
+          ${cs.label ? `<span class="saving-chapter-summary-label">${escapeHtml(cs.label)}</span>` : ""}
+          <p class="saving-chapter-summary-text">${formatInlineBold(cs.text || "")}</p>
+        </div>
+      `;
+    }
+
     function renderSubSections(list) {
       if (!Array.isArray(list) || list.length === 0) return "";
       return list
@@ -3389,6 +3430,7 @@
               ${ss.heading ? `<h3 class="saving-table-subheading">${escapeHtml(ss.heading)}</h3>` : ""}
               ${renderParagraphs(ss.paragraphs)}
               ${renderBullets(ss.bullets)}
+              ${renderCallout(ss.beforeCallout)}
               ${ss.timeline35 ? renderTimeline35(ss.timeline35) : ""}
               ${ss.stackedBar ? renderStackedBar(ss.stackedBar) : ""}
               ${ss.divergingBar ? renderDivergingBar(ss.divergingBar) : ""}
@@ -3418,6 +3460,25 @@
             : `<h2 id="${headingId}" class="detail-subheading">${escapeHtml(blk.heading)}</h2>`
           : "";
 
+        const subBoxHtml = blk.subBox
+          ? blk.subBox.accordion
+            ? `
+              <details class="saving-accordion">
+                <summary class="saving-accordion-summary">${escapeHtml(blk.subBox.heading || "くわしい計算条件を見る（タップで開く）")}</summary>
+                <div class="saving-accordion-body">
+                  ${renderBullets(blk.subBox.bullets)}
+                  ${blk.subBox.note ? `<p class="saving-accordion-note">${escapeHtml(blk.subBox.note)}</p>` : ""}
+                </div>
+              </details>
+            `
+            : `
+              <div class="saving-subbox">
+                ${blk.subBox.heading ? `<h3 class="saving-subbox-title">${escapeHtml(blk.subBox.heading)}</h3>` : ""}
+                ${renderBullets(blk.subBox.bullets)}
+              </div>
+            `
+          : "";
+
         const inner = `
           ${headingHtml}
           ${blk.figure ? renderSavingFigure(blk.figure) : ""}
@@ -3434,6 +3495,7 @@
           ${blk.costCards ? renderCostCards(blk.costCards) : ""}
           ${renderParagraphs(blk.paragraphs)}
           ${renderBullets(blk.bullets)}
+          ${renderCallout(blk.guideBox)}
           ${blk.table ? renderTableBlock(blk.table) : ""}
           ${Array.isArray(blk.tables) ? blk.tables.map(renderTableBlock).join("") : ""}
           ${renderProsCons(blk.prosCons)}
@@ -3441,16 +3503,8 @@
           ${renderSubSections(blk.subSections)}
           ${renderParagraphs(blk.afterParagraphs)}
           ${renderCallout(blk.callout)}
-          ${
-            blk.subBox
-              ? `
-                <div class="saving-subbox">
-                  ${blk.subBox.heading ? `<h3 class="saving-subbox-title">${escapeHtml(blk.subBox.heading)}</h3>` : ""}
-                  ${renderBullets(blk.subBox.bullets)}
-                </div>
-              `
-              : ""
-          }
+          ${subBoxHtml}
+          ${renderChapterSummary(blk.chapterSummary)}
         `;
         return `<section class="${secClass}" ${blk.heading ? `aria-labelledby="${headingId}"` : ""}>${inner}</section>`;
       })

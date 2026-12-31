@@ -4480,3 +4480,182 @@ button {
 .saving-row--base td:first-child {
   background-color: #D2D6D8 !important;
 }
+
+/* 第2版改修：内部リンク・注記・高め差額バッジ・2章②補足・4章ミニカード・章末1行まとめ・アコーディオン */
+.saving-inline-link {
+  color: var(--selvedge-deep, #556972);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.saving-viz-note {
+  margin: 8px 2px 0;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.saving-sb-diff--high {
+  background-color: rgba(168, 84, 74, 0.14);
+  color: #8F3E36;
+}
+
+.saving-dv-sub {
+  margin-top: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.saving-du-row--top {
+  border-color: rgba(196, 114, 54, 0.55);
+  background-color: rgba(196, 114, 54, 0.06);
+}
+
+.saving-ls-cards-title {
+  margin: 12px 0 8px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text);
+  text-align: center;
+}
+
+.saving-ls-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.saving-ls-card {
+  background-color: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 9px 8px;
+  text-align: center;
+}
+
+.saving-ls-card--top {
+  border: 1.5px solid #C47236;
+  background-color: rgba(196, 114, 54, 0.09);
+}
+
+.saving-ls-card-age {
+  font-size: clamp(9.5px, 2.55vw, 11px);
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  margin-bottom: 4px;
+}
+
+.saving-ls-card-val {
+  font-size: clamp(11px, 3vw, 13px);
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.saving-ls-card-val strong {
+  color: #9A4E1A;
+  font-weight: 800;
+}
+
+.saving-ls-card-mult {
+  margin-top: 3px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.saving-ls-summary {
+  margin-top: 9px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background-color: rgba(80, 84, 86, 0.09);
+  text-align: center;
+  font-size: clamp(10.5px, 2.8vw, 12px);
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.saving-ls-summary strong {
+  color: #9A4E1A;
+  font-weight: 800;
+}
+
+.saving-chapter-summary {
+  margin-top: 16px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid #7C8E96;
+}
+
+.saving-chapter-summary-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  color: #FFFFFF;
+  background-color: #7C8E96;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.saving-chapter-summary-text {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.saving-accordion {
+  margin-top: 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background-color: var(--surface);
+  overflow: hidden;
+}
+
+.saving-accordion-summary {
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.saving-accordion-summary::-webkit-details-marker {
+  display: none;
+}
+
+.saving-accordion-summary::after {
+  content: "＋";
+  font-size: 14px;
+  font-weight: 800;
+  color: #7C8E96;
+  flex-shrink: 0;
+}
+
+.saving-accordion[open] .saving-accordion-summary::after {
+  content: "−";
+}
+
+.saving-accordion-body {
+  padding: 0 14px 14px;
+  border-top: 1px solid var(--border);
+}
+
+.saving-accordion-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--text);
+}
