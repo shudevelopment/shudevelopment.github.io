@@ -4461,7 +4461,8 @@ button {
   font-weight: 800;
 }
 
-.saving-du-meta {
+.saving-du-meta,
+.saving-dv-meta {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -4473,7 +4474,9 @@ button {
 }
 
 .saving-du-meta span,
-.saving-du-meta strong {
+.saving-du-meta strong,
+.saving-dv-meta span,
+.saving-dv-meta strong {
   white-space: nowrap;
 }
 

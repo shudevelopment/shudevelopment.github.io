@@ -3277,7 +3277,7 @@
           ${baseHtml}
           <div class="saving-sb-legend">
             <span><i class="du-c1"></i>基準より安くなる額（単純差）</span>
-            <span><i class="du-c2"></i>差額を年利5%運用した資産差</span>
+            <span><i class="du-c2"></i>差額を年利5%運用（基準より多く貯まる額）</span>
           </div>
           <div class="saving-du-list">
             ${du.rows
