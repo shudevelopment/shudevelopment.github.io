@@ -376,7 +376,7 @@
               "baseText": "エコキュート毎日お湯張り（35年 計331万円）との差額",
               "legendSimple": "そのまま貯金した場合",
               "legendInvest": "年利5%で運用した場合（65歳時点）",
-              "scaleMax": 960,
+              "scaleMax": 1120,
               "ticks": [
                 0,
                 200,
@@ -390,25 +390,25 @@
                   "badge": "★最大",
                   "isTop": true,
                   "simple": 229,
-                  "simpleText": "229万円",
+                  "simpleText": "229万円貯まる",
                   "invest": 710,
-                  "investText": "710万円",
+                  "investText": "710万円貯まる",
                   "boostText": "運用で ＋481万円アップ（約3.1倍）"
                 },
                 {
                   "label": "都市ガス（通常購入）",
                   "simple": 201,
-                  "simpleText": "201万円",
+                  "simpleText": "201万円貯まる",
                   "invest": 545,
-                  "investText": "545万円",
+                  "investText": "545万円貯まる",
                   "boostText": "運用で ＋344万円アップ（約2.7倍）"
                 },
                 {
                   "label": "プロパン（通常購入）",
                   "simple": 163,
-                  "simpleText": "163万円",
+                  "simpleText": "163万円貯まる",
                   "invest": 459,
-                  "investText": "459万円",
+                  "investText": "459万円貯まる",
                   "boostText": "運用で ＋296万円アップ（約2.8倍）"
                 }
               ],
