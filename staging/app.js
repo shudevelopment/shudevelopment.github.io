@@ -3208,43 +3208,57 @@
 
     function renderDivergingBar(db) {
       if (!db || !Array.isArray(db.rows)) return "";
-      const maxAbs = Number(db.maxAbs) || 400;
-      const baseHtml = db.baseLabel
+      const maxAbs = Number(db.maxAbs) || 340;
+      const baseHtml = db.baseText
         ? `
           <div class="saving-du-base">
-            <span class="saving-sb-base-tag">比較の基準（±0円）</span>
-            <div class="saving-du-base-row">
-              <strong>${escapeHtml(db.baseLabel)}</strong>
-              <span>${escapeHtml(db.baseAmount || "")}</span>
-            </div>
+            <span class="saving-sb-base-tag">比較の基準</span>
+            <div class="saving-du-base-single">${escapeHtml(db.baseText)}</div>
           </div>
         `
-        : "";
+        : db.baseLabel
+          ? `
+            <div class="saving-du-base">
+              <span class="saving-sb-base-tag">比較の基準（±0円）</span>
+              <div class="saving-du-base-row">
+                <strong>${escapeHtml(db.baseLabel)}</strong>
+                <span>${escapeHtml(db.baseAmount || "")}</span>
+              </div>
+            </div>
+          `
+          : "";
       return `
         <div class="saving-viz-box">
           <div class="saving-viz-title">${escapeHtml(db.title || "")}</div>
           ${baseHtml}
           <div class="saving-dv-axis-labels">
-            <span>← 基準より高い</span>
-            <span>★基準（±0）</span>
-            <span>お得 →</span>
+            <span>← 高い（マイナス）</span>
+            <span>基準（±0）</span>
+            <span>お得（プラス） →</span>
           </div>
           <div class="saving-dv-list">
             ${db.rows
               .map((r) => {
-                const pct = Math.min(100, (Math.abs(r.val) / maxAbs) * 100).toFixed(1);
-                const leftBar = r.val < 0 ? `<div class="saving-dv-bar saving-dv-bar--neg" style="width:${pct}%"></div>` : "";
-                const rightBar = r.val > 0 ? `<div class="saving-dv-bar saving-dv-bar--pos" style="width:${pct}%"></div>` : "";
+                const pct = Math.min(68, (Math.abs(r.val) / maxAbs) * 68).toFixed(1);
+                const barLabel = escapeHtml(r.barText || r.text || "");
+                const leftSide =
+                  r.val < 0
+                    ? `<span class="saving-dv-bar-lbl dv-neg-txt">${barLabel}</span><div class="saving-dv-bar saving-dv-bar--neg" style="width:${pct}%"></div>`
+                    : "";
+                const rightSide =
+                  r.val > 0
+                    ? `<div class="saving-dv-bar saving-dv-bar--pos" style="width:${pct}%"></div><span class="saving-dv-bar-lbl dv-pos-txt">${barLabel}</span>`
+                    : "";
                 return `
                   <div class="saving-dv-row ${r.isBase ? "saving-dv-row--base" : ""}">
                     <div class="saving-dv-meta">
                       <span>${escapeHtml(r.label)}</span>
                       <strong class="${r.val > 0 ? "dv-pos-txt" : r.val < 0 ? "dv-neg-txt" : ""}">${escapeHtml(r.text)}</strong>
                     </div>
-                    <div class="saving-dv-track">
-                      <div class="saving-dv-half saving-dv-half--left">${leftBar}</div>
+                    <div class="saving-dv-track saving-dv-track--grid">
+                      <div class="saving-dv-half saving-dv-half--left">${leftSide}</div>
                       <div class="saving-dv-zero"></div>
-                      <div class="saving-dv-half saving-dv-half--right">${rightBar}</div>
+                      <div class="saving-dv-half saving-dv-half--right">${rightSide}</div>
                     </div>
                     ${r.simpleText ? `<div class="saving-dv-sub">${escapeHtml(r.simpleText)}</div>` : ""}
                   </div>
@@ -3259,44 +3273,65 @@
 
     function renderDualBar(du) {
       if (!du || !Array.isArray(du.rows)) return "";
-      const maxVal = Number(du.max) || 850;
-      const baseHtml = du.baseLabel
+      const scaleMax = Number(du.scaleMax) || 960;
+      const ticks = Array.isArray(du.ticks) ? du.ticks : [0, 200, 400, 600, 800];
+      const baseHtml = du.baseText
         ? `
           <div class="saving-du-base">
-            <span class="saving-sb-base-tag">比較の基準（±0円）</span>
-            <div class="saving-du-base-row">
-              <strong>${escapeHtml(du.baseLabel)}</strong>
-              <span>${escapeHtml(du.baseAmount || "")}</span>
-            </div>
+            <span class="saving-sb-base-tag">比較の基準</span>
+            <div class="saving-du-base-single">${escapeHtml(du.baseText)}</div>
           </div>
         `
-        : "";
+        : du.baseLabel
+          ? `
+            <div class="saving-du-base">
+              <span class="saving-sb-base-tag">比較の基準（±0円）</span>
+              <div class="saving-du-base-row">
+                <strong>${escapeHtml(du.baseLabel)}</strong>
+                <span>${escapeHtml(du.baseAmount || "")}</span>
+              </div>
+            </div>
+          `
+          : "";
+      const gridLinesHtml = ticks
+        .map((t) => `<span class="saving-du-grid-line" style="left:${((t / scaleMax) * 100).toFixed(2)}%"></span>`)
+        .join("");
+      const axisTicksHtml = ticks
+        .map(
+          (t, i) =>
+            `<span class="saving-du-tick" style="left:${((t / scaleMax) * 100).toFixed(2)}%">${i === ticks.length - 1 ? `${t}万` : t}</span>`
+        )
+        .join("");
       return `
         <div class="saving-viz-box">
           <div class="saving-viz-title">${escapeHtml(du.title || "")}</div>
           ${baseHtml}
           <div class="saving-sb-legend">
-            <span><i class="du-c1"></i>基準より安くなる額（単純差）</span>
-            <span><i class="du-c2"></i>差額を年利5%運用（基準より多く貯まる額）</span>
+            <span><i class="du-c1"></i>${escapeHtml(du.legendSimple || "そのまま貯金した場合")}</span>
+            <span><i class="du-c2"></i>${escapeHtml(du.legendInvest || "年利5%で運用した場合（65歳時点）")}</span>
           </div>
+          <div class="saving-du-axis">${axisTicksHtml}</div>
           <div class="saving-du-list">
             ${du.rows
               .map(
                 (r) => `
                   <div class="saving-du-row ${r.isTop ? "saving-du-row--top" : ""}">
-                    <div class="saving-du-meta">
-                      <span>${escapeHtml(r.label)}</span>
-                      <strong class="du-accent-txt">${escapeHtml(r.investText)}</strong>
+                    <div class="saving-du-head">
+                      <span class="saving-du-name">${escapeHtml(r.label)}</span>
+                      ${r.badge ? `<span class="saving-du-badge">${escapeHtml(r.badge)}</span>` : ""}
                     </div>
-                    <div class="saving-du-bars">
+                    <div class="saving-du-bars saving-du-bars--grid">
+                      <div class="saving-du-grid" aria-hidden="true">${gridLinesHtml}</div>
                       <div class="saving-du-line">
-                        <div class="saving-du-bar saving-du-bar--simple" style="width:${((r.simple / maxVal) * 100).toFixed(1)}%"></div>
+                        <div class="saving-du-bar saving-du-bar--simple" style="width:${((r.simple / scaleMax) * 100).toFixed(2)}%"></div>
                         <span class="saving-du-num">${escapeHtml(r.simpleText)}</span>
                       </div>
                       <div class="saving-du-line">
-                        <div class="saving-du-bar saving-du-bar--invest" style="width:${((r.invest / maxVal) * 100).toFixed(1)}%"></div>
+                        <div class="saving-du-bar saving-du-bar--invest" style="width:${((r.invest / scaleMax) * 100).toFixed(2)}%"></div>
+                        <span class="saving-du-num saving-du-num--invest">${escapeHtml(r.investText)}</span>
                       </div>
                     </div>
+                    ${r.boostText ? `<div class="saving-du-boost">${escapeHtml(r.boostText)}</div>` : ""}
                   </div>
                 `
               )

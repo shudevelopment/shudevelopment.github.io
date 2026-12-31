@@ -4662,3 +4662,120 @@ button {
   font-size: 12px;
   color: var(--text);
 }
+
+/* 第3版改修：基準ボックス1行化・棒横金額・背景縦目盛り線・運用アップ補足 */
+.saving-du-base-single {
+  font-size: clamp(9.5px, 2.5vw, 11.5px);
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.saving-dv-track--grid {
+  background-image: linear-gradient(
+    to right,
+    transparent calc(25% - 0.5px),
+    rgba(80, 84, 86, 0.14) calc(25% - 0.5px),
+    rgba(80, 84, 86, 0.14) calc(25% + 0.5px),
+    transparent calc(25% + 0.5px),
+    transparent calc(75% - 0.5px),
+    rgba(80, 84, 86, 0.14) calc(75% - 0.5px),
+    rgba(80, 84, 86, 0.14) calc(75% + 0.5px),
+    transparent calc(75% + 0.5px)
+  );
+}
+
+.saving-dv-half {
+  align-items: center;
+  gap: 4px;
+}
+
+.saving-dv-bar-lbl {
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.saving-du-axis {
+  position: relative;
+  height: 15px;
+  margin: 2px 10px 4px;
+}
+
+.saving-du-tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--text);
+  opacity: 0.72;
+  white-space: nowrap;
+}
+
+.saving-du-tick:first-child {
+  transform: translateX(0);
+}
+
+.saving-du-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.saving-du-name {
+  font-size: clamp(11.5px, 3.1vw, 13px);
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.saving-du-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background-color: #C47236;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+
+.saving-du-bars--grid {
+  position: relative;
+  padding: 2px 0;
+}
+
+.saving-du-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.saving-du-grid-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed rgba(80, 84, 86, 0.22);
+}
+
+.saving-du-bars--grid .saving-du-line {
+  position: relative;
+  z-index: 1;
+}
+
+.saving-du-num--invest {
+  font-size: 12px;
+  font-weight: 800;
+  color: #9A4E1A;
+}
+
+.saving-du-boost {
+  margin-top: 6px;
+  font-size: clamp(10.5px, 2.8vw, 12px);
+  font-weight: 800;
+  color: #9A4E1A;
+  white-space: nowrap;
+}
