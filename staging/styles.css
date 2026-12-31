@@ -4828,3 +4828,66 @@ button {
   align-items: center;
   gap: 8px;
 }
+
+/* 目次（タップで各章へスムーズ移動） */
+.detail-subheading {
+  scroll-margin-top: 112px;
+}
+
+.saving-toc {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid #7C8E96;
+}
+
+.saving-toc-title {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #5E737D;
+  margin-bottom: 10px;
+}
+
+.saving-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.saving-toc-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(80, 84, 86, 0.14);
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.saving-toc-btn:hover,
+.saving-toc-btn:active {
+  background-color: rgba(124, 142, 150, 0.16);
+  border-color: #7C8E96;
+}
+
+.saving-toc-arrow {
+  color: #7C8E96;
+  font-weight: 800;
+  flex-shrink: 0;
+}

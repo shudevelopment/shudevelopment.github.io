@@ -3668,6 +3668,33 @@
         .join("");
     }
 
+    const tocItems = blocks
+      .map((b, i) => (b && b.heading && b.type !== "intro" ? { id: `saving-blk-${i}`, title: b.heading } : null))
+      .filter(Boolean);
+
+    function renderToc() {
+      if (tocItems.length === 0) return "";
+      return `
+        <nav class="saving-toc" aria-label="目次">
+          <div class="saving-toc-title">目次（タップで移動）</div>
+          <ul class="saving-toc-list">
+            ${tocItems
+              .map(
+                (it) => `
+                  <li>
+                    <button type="button" class="saving-toc-btn" data-scroll-target="${escapeHtml(it.id)}">
+                      <span>${escapeHtml(it.title)}</span>
+                      <span class="saving-toc-arrow" aria-hidden="true">↓</span>
+                    </button>
+                  </li>
+                `
+              )
+              .join("")}
+          </ul>
+        </nav>
+      `;
+    }
+
     return blocks
       .map((blk, idx) => {
         const headingId = `saving-blk-${idx}`;
@@ -3731,6 +3758,7 @@
           ${renderCallout(blk.callout)}
           ${subBoxHtml}
           ${renderChapterSummary(blk.chapterSummary)}
+          ${blk.showToc ? renderToc() : ""}
         `;
         return `<section class="${secClass}" ${blk.heading ? `aria-labelledby="${headingId}"` : ""}>${inner}</section>`;
       })
@@ -4466,6 +4494,16 @@
       });
 
       els.appMain.addEventListener("click", (event) => {
+        const tocBtn = event.target.closest("[data-scroll-target]");
+        if (tocBtn) {
+          const targetId = tocBtn.getAttribute("data-scroll-target");
+          const targetEl = targetId ? document.getElementById(targetId) : null;
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          return;
+        }
+
         const clearBtn = event.target.closest("#cat-search-clear");
         if (clearBtn) {
           state.searchQuery = "";
