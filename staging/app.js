@@ -2926,19 +2926,23 @@
     function renderTableBlock(t) {
       if (!t || !Array.isArray(t.headers) || !Array.isArray(t.rows)) return "";
       const vClass = t.variant ? ` saving-table--${escapeHtml(t.variant)}` : "";
+      const isWide = Boolean(t.wide);
       return `
         <div class="saving-table-block">
           ${t.subheading ? `<h3 class="saving-table-subheading">${escapeHtml(t.subheading)}</h3>` : ""}
-          <div class="saving-table-wrap">
+          ${t.note ? `<div class="saving-table-note">${formatInlineBold(t.note)}</div>` : ""}
+          ${isWide ? `<div class="saving-scroll-hint">← 表は横にスクロールできます →</div>` : ""}
+          <div class="saving-table-wrap ${isWide ? "saving-table-wrap--scroll" : ""}">
             <table class="saving-table${vClass}">
               <thead>
-                <tr>${t.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr>
+                <tr>${t.headers.map((h) => `<th>${formatInlineBold(h)}</th>`).join("")}</tr>
               </thead>
               <tbody>
                 ${t.rows
-                  .map(
-                    (row) => `<tr>${row.map((cell) => `<td>${formatInlineBold(cell)}</td>`).join("")}</tr>`
-                  )
+                  .map((row, rIdx) => {
+                    const isBase = typeof t.baseRowIndex === "number" && t.baseRowIndex === rIdx;
+                    return `<tr class="${isBase ? "saving-row--base" : ""}">${row.map((cell) => `<td>${formatInlineBold(cell)}</td>`).join("")}</tr>`;
+                  })
                   .join("")}
               </tbody>
             </table>
@@ -3113,6 +3117,231 @@
       `;
     }
 
+
+    function renderChartPoint(text) {
+      if (!text) return "";
+      return `<div class="saving-chart-point"><span class="saving-chart-point-tag">この図のポイント</span><p>${formatInlineBold(text)}</p></div>`;
+    }
+
+    function renderTimeline35(tl) {
+      if (!tl) return "";
+      return `
+        <div class="saving-viz-box">
+          <div class="saving-viz-title">${escapeHtml(tl.title || "35年間の本体買い替え回数タイムライン")}</div>
+          <div class="saving-tl-lane saving-tl-lane--base">
+            <div class="saving-tl-head"><span>エコキュート（10年交換）</span><strong>計4回 ＝ 200万円</strong></div>
+            <div class="saving-tl-track">
+              <div class="saving-tl-node"><span>30歳</span><b>50万</b></div>
+              <div class="saving-tl-node"><span>40歳</span><b>50万</b></div>
+              <div class="saving-tl-node"><span>50歳</span><b>50万</b></div>
+              <div class="saving-tl-node"><span>60歳</span><b>50万</b></div>
+            </div>
+          </div>
+          <div class="saving-tl-lane saving-tl-lane--gas">
+            <div class="saving-tl-head"><span>ガス給湯器（15年交換）</span><strong>計3回 ＝ 45万円（無料なら0円）</strong></div>
+            <div class="saving-tl-track saving-tl-track--3">
+              <div class="saving-tl-node saving-tl-node--gas"><span>30歳</span><b>15万</b></div>
+              <div class="saving-tl-node saving-tl-node--gas"><span>45歳</span><b>15万</b></div>
+              <div class="saving-tl-node saving-tl-node--gas"><span>60歳</span><b>15万</b></div>
+            </div>
+          </div>
+          ${renderChartPoint(tl.point)}
+        </div>
+      `;
+    }
+
+    function renderStackedBar(sb) {
+      if (!sb || !Array.isArray(sb.rows)) return "";
+      const maxVal = Number(sb.max) || 450;
+      return `
+        <div class="saving-viz-box">
+          <div class="saving-viz-title">${escapeHtml(sb.title || "")}</div>
+          <div class="saving-sb-legend">
+            <span><i class="sb-c1"></i>初期工事</span>
+            <span><i class="sb-c2"></i>本体・交換</span>
+            <span><i class="sb-c3"></i>基本料金</span>
+            <span><i class="sb-c4"></i>${escapeHtml(sb.energyLabel || "お湯張り代")}</span>
+          </div>
+          <div class="saving-sb-list">
+            ${sb.rows
+              .map((r) => {
+                const segs = (r.parts || [])
+                  .filter((p) => p.val > 0)
+                  .map(
+                    (p) =>
+                      `<div class="saving-sb-seg sb-${escapeHtml(p.cls)}" style="width:${((p.val / maxVal) * 100).toFixed(2)}%;" title="${escapeHtml(p.label || "")}">${p.val >= 40 ? `<span>${p.val}万</span>` : ""}</div>`
+                  )
+                  .join("");
+                return `
+                  <div class="saving-sb-row ${r.isBase ? "saving-sb-row--base" : ""}">
+                    <div class="saving-sb-meta">
+                      <span class="saving-sb-name">${escapeHtml(r.label)}</span>
+                      <strong class="saving-sb-total">${escapeHtml(r.totalText)}</strong>
+                    </div>
+                    <div class="saving-sb-bar">${segs}</div>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+          ${renderChartPoint(sb.point)}
+        </div>
+      `;
+    }
+
+    function renderDivergingBar(db) {
+      if (!db || !Array.isArray(db.rows)) return "";
+      const maxAbs = Number(db.maxAbs) || 400;
+      return `
+        <div class="saving-viz-box">
+          <div class="saving-viz-title">${escapeHtml(db.title || "")}</div>
+          <div class="saving-dv-axis-labels">
+            <span>← 基準より高い</span>
+            <span>★エコキュート基準（±0）</span>
+            <span>お得（プラス） →</span>
+          </div>
+          <div class="saving-dv-list">
+            ${db.rows
+              .map((r) => {
+                const pct = Math.min(100, (Math.abs(r.val) / maxAbs) * 100).toFixed(1);
+                const leftBar = r.val < 0 ? `<div class="saving-dv-bar saving-dv-bar--neg" style="width:${pct}%"></div>` : "";
+                const rightBar = r.val > 0 ? `<div class="saving-dv-bar saving-dv-bar--pos" style="width:${pct}%"></div>` : "";
+                return `
+                  <div class="saving-dv-row ${r.isBase ? "saving-dv-row--base" : ""}">
+                    <div class="saving-dv-meta">
+                      <span>${escapeHtml(r.label)}</span>
+                      <strong class="${r.val > 0 ? "dv-pos-txt" : r.val < 0 ? "dv-neg-txt" : ""}">${escapeHtml(r.text)}</strong>
+                    </div>
+                    <div class="saving-dv-track">
+                      <div class="saving-dv-half saving-dv-half--left">${leftBar}</div>
+                      <div class="saving-dv-zero"></div>
+                      <div class="saving-dv-half saving-dv-half--right">${rightBar}</div>
+                    </div>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+          ${renderChartPoint(db.point)}
+        </div>
+      `;
+    }
+
+    function renderDualBar(du) {
+      if (!du || !Array.isArray(du.rows)) return "";
+      const maxVal = Number(du.max) || 850;
+      return `
+        <div class="saving-viz-box">
+          <div class="saving-viz-title">${escapeHtml(du.title || "")}</div>
+          <div class="saving-sb-legend">
+            <span><i class="du-c1"></i>単純な節約額</span>
+            <span><i class="du-c2"></i>年利5%運用後の資産差</span>
+          </div>
+          <div class="saving-du-list">
+            ${du.rows
+              .map(
+                (r) => `
+                  <div class="saving-du-row">
+                    <div class="saving-du-meta">
+                      <span>${escapeHtml(r.label)}</span>
+                      <strong class="du-accent-txt">${escapeHtml(r.investText)}</strong>
+                    </div>
+                    <div class="saving-du-bars">
+                      <div class="saving-du-line">
+                        <div class="saving-du-bar saving-du-bar--simple" style="width:${((r.simple / maxVal) * 100).toFixed(1)}%"></div>
+                        <span class="saving-du-num">${escapeHtml(r.simpleText)}</span>
+                      </div>
+                      <div class="saving-du-line">
+                        <div class="saving-du-bar saving-du-bar--invest" style="width:${((r.invest / maxVal) * 100).toFixed(1)}%"></div>
+                      </div>
+                    </div>
+                  </div>
+                `
+              )
+              .join("")}
+          </div>
+          ${renderChartPoint(du.point)}
+        </div>
+      `;
+    }
+
+    function renderLumpSumChart(ls) {
+      if (!ls) return "";
+      return `
+        <div class="saving-viz-box">
+          <div class="saving-viz-title">${escapeHtml(ls.title || "")}</div>
+          <div class="saving-ls-grid">
+            <div class="saving-ls-panel">
+              <div class="saving-ls-sub">各50万円の65歳時点（年利5%）</div>
+              <div class="saving-ls-bars">
+                <div class="saving-ls-col"><div class="saving-ls-val">約287万</div><div class="saving-ls-bar" style="height:100px"><span>50万</span></div><div class="saving-ls-lbl">30歳<br>(35年)</div></div>
+                <div class="saving-ls-col"><div class="saving-ls-val">約174万</div><div class="saving-ls-bar" style="height:61px"><span>50万</span></div><div class="saving-ls-lbl">40歳<br>(25年)</div></div>
+                <div class="saving-ls-col"><div class="saving-ls-val">約106万</div><div class="saving-ls-bar" style="height:37px"><span>50万</span></div><div class="saving-ls-lbl">50歳<br>(15年)</div></div>
+                <div class="saving-ls-col"><div class="saving-ls-val">約64万</div><div class="saving-ls-bar" style="height:22px"></div><div class="saving-ls-lbl">60歳<br>(5年)</div></div>
+              </div>
+            </div>
+            <div class="saving-ls-panel">
+              <div class="saving-ls-sub">累計推移（元本200万 vs 運用約631万）</div>
+              <svg viewBox="0 0 320 150" class="saving-linechart-svg" role="img">
+                <line x1="30" y1="122" x2="302" y2="122" stroke="rgba(80,84,86,0.28)" stroke-width="1.5" />
+                <line x1="30" y1="16" x2="30" y2="122" stroke="rgba(80,84,86,0.28)" stroke-width="1.5" />
+                <path d="M 30 112 L 105 112 L 105 102 L 180 102 L 180 92 L 255 92 L 255 82 L 296 82" fill="none" stroke="#7C8E96" stroke-width="2.5" />
+                <text x="294" y="98" text-anchor="end" font-size="10.5" font-weight="700" fill="#505456">元本のみ 200万円</text>
+                <path d="M 30 112 Q 150 94, 296 22" fill="none" stroke="#C47236" stroke-width="3.5" stroke-linecap="round" />
+                <circle cx="296" cy="22" r="5" fill="#C47236" />
+                <text x="288" y="20" text-anchor="end" font-size="11.5" font-weight="800" fill="#9A4E1A">65歳時点 約631万円</text>
+                <text x="30" y="138" text-anchor="start" font-size="10" font-weight="600" fill="#505456">30歳</text>
+                <text x="165" y="138" text-anchor="middle" font-size="10" font-weight="600" fill="#505456">45歳</text>
+                <text x="296" y="138" text-anchor="end" font-size="10" font-weight="600" fill="#505456">65歳</text>
+              </svg>
+            </div>
+          </div>
+          ${renderChartPoint(ls.point)}
+        </div>
+      `;
+    }
+
+    function renderRecommendPair(rp) {
+      if (!rp || !rp.left || !rp.right) return "";
+      return `
+        <div class="saving-rec-grid">
+          <div class="saving-rec-card">
+            <div class="saving-rec-badge">${escapeHtml(rp.left.badge || "エコキュート向き")}</div>
+            <div class="saving-rec-title">${escapeHtml(rp.left.title || "")}</div>
+            <p class="saving-rec-text">${formatInlineBold(rp.left.text || "")}</p>
+          </div>
+          <div class="saving-rec-card saving-rec-card--gas">
+            <div class="saving-rec-badge saving-rec-badge--gas">${escapeHtml(rp.right.badge || "ガス給湯器向き")}</div>
+            <div class="saving-rec-title">${escapeHtml(rp.right.title || "")}</div>
+            <p class="saving-rec-text">${formatInlineBold(rp.right.text || "")}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSubSections(list) {
+      if (!Array.isArray(list) || list.length === 0) return "";
+      return list
+        .map(
+          (ss) => `
+            <div class="saving-subsec">
+              ${ss.heading ? `<h3 class="saving-table-subheading">${escapeHtml(ss.heading)}</h3>` : ""}
+              ${renderParagraphs(ss.paragraphs)}
+              ${renderBullets(ss.bullets)}
+              ${ss.timeline35 ? renderTimeline35(ss.timeline35) : ""}
+              ${ss.stackedBar ? renderStackedBar(ss.stackedBar) : ""}
+              ${ss.divergingBar ? renderDivergingBar(ss.divergingBar) : ""}
+              ${ss.dualBar ? renderDualBar(ss.dualBar) : ""}
+              ${ss.lumpSumChart ? renderLumpSumChart(ss.lumpSumChart) : ""}
+              ${ss.table ? renderTableBlock(ss.table) : ""}
+              ${renderParagraphs(ss.afterParagraphs)}
+              ${renderCallout(ss.callout)}
+            </div>
+          `
+        )
+        .join("");
+    }
+
     return blocks
       .map((blk, idx) => {
         const headingId = `saving-blk-${idx}`;
@@ -3133,6 +3362,12 @@
           ${blk.figure ? renderSavingFigure(blk.figure) : ""}
           ${blk.barChart ? renderBarChart(blk.barChart) : ""}
           ${blk.lineChart35 ? renderLineChart35() : ""}
+          ${blk.timeline35 ? renderTimeline35(blk.timeline35) : ""}
+          ${blk.stackedBar ? renderStackedBar(blk.stackedBar) : ""}
+          ${blk.divergingBar ? renderDivergingBar(blk.divergingBar) : ""}
+          ${blk.dualBar ? renderDualBar(blk.dualBar) : ""}
+          ${blk.lumpSumChart ? renderLumpSumChart(blk.lumpSumChart) : ""}
+          ${blk.recommendPair ? renderRecommendPair(blk.recommendPair) : ""}
           ${blk.vsBanner ? renderVsBanner(blk.vsBanner) : ""}
           ${blk.gapPair ? renderGapPair(blk.gapPair) : ""}
           ${blk.costCards ? renderCostCards(blk.costCards) : ""}
@@ -3142,6 +3377,7 @@
           ${Array.isArray(blk.tables) ? blk.tables.map(renderTableBlock).join("") : ""}
           ${renderProsCons(blk.prosCons)}
           ${renderCheckCards(blk.checkCards)}
+          ${renderSubSections(blk.subSections)}
           ${renderParagraphs(blk.afterParagraphs)}
           ${renderCallout(blk.callout)}
           ${

@@ -1,5 +1,14 @@
 [
   {
+    "id": "test-ecocute-vs-gas",
+    "kind": "testing",
+    "status": "試験中",
+    "category": "Saving 新記事",
+    "title": "エコキュート vs ガス給湯器：35年間の全部あわせた費用比較",
+    "note": "本体・工事費・基本料金・年利5%運用込みの35年比較記事（全5表＋9図解）を試験公開中。",
+    "href": "#/saving/saving-ecocute-vs-gas-35years"
+  },
+  {
     "id": "test-02",
     "kind": "testing",
     "status": "試験中",
