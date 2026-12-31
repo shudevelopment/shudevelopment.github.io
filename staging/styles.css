@@ -4779,3 +4779,52 @@ button {
   color: #9A4E1A;
   white-space: nowrap;
 }
+
+/* 第6版改修：大見出し6箇所・小見出し7箇所のミニマル線画イラスト */
+.saving-hd-illust {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 12px 0 14px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background-color: rgba(219, 219, 218, 0.48);
+  border: 1px solid rgba(80, 84, 86, 0.12);
+}
+
+.saving-hd-svg {
+  width: 100%;
+  max-width: 280px;
+  height: 76px;
+  display: block;
+}
+
+.saving-table-subheading--with-icon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.saving-sub-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: rgba(219, 219, 218, 0.7);
+  border: 1px solid rgba(80, 84, 86, 0.14);
+  flex-shrink: 0;
+}
+
+.saving-sub-svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+
+.saving-accordion-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
