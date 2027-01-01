@@ -694,6 +694,25 @@
     "cookingTipManualFlag": "要AI要約"
   },
   {
+    "id": "ing-65",
+    "title": "トップバリュ すりごま 白（大）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "トップバリュ｜税抜¥177（税込目安¥191）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "沢山入っているので、冷凍保存してください。ゴマだれや、ペペロンチーノのチーズの代わりに使ったり、応用の効く食材です。",
+    "relatedRecipeIds": [],
+    "cookingTipManualFlag": "要AI要約"
+  },
+  {
     "id": "ing-21",
     "title": "白ねぎ（束）",
     "store": "ザ・ビッグ",
@@ -1375,27 +1394,6 @@
     "cookingTip": "",
     "relatedRecipeIds": [],
     "cookingTipManualFlag": "要AI要約"
-  },
-  {
-    "id": "ing-65",
-    "title": "トップバリュ すりごま 白（大）",
-    "store": "ザ・ビッグ",
-    "foodCategory": "調味料・だし",
-    "summary": "トップバリュ｜税抜¥177（税込目安¥191）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/01",
-    "maker": "",
-    "price": "",
-    "cookingTip": "にらなめこ丼や高菜チャーハンの仕上げにさっとひと振りするだけで、香ばしさとコクが引き立ちます。",
-    "relatedRecipeIds": [
-      "recipe-39",
-      "recipe-29"
-    ]
   },
   {
     "id": "ing-66",
