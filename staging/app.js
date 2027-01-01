@@ -2398,6 +2398,19 @@
         ${cardsHtml}
       </div>
     `;
+
+    if (state.pendingFocusIngId) {
+      const targetId = state.pendingFocusIngId;
+      state.pendingFocusIngId = "";
+      requestAnimationFrame(() => {
+        const cardEl = els.appMain.querySelector(`.ing-card[data-ing-id="${CSS.escape(targetId)}"]`);
+        if (cardEl) {
+          cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          cardEl.classList.add("ing-card--focus-highlight");
+          setTimeout(() => cardEl.classList.remove("ing-card--focus-highlight"), 2200);
+        }
+      });
+    }
   }
 
   function renderIngredientsByFoodCategoryView(cat, foodCatName) {
@@ -2826,7 +2839,70 @@
     return groups;
   }
 
-  function renderIngredientRow(ing) {
+  const RECIPE_ING_MATCH_RULES = [
+    { re: /ベビーリーフ|サラダ/, target: /ベビーリーフ/ },
+    { re: /もやし/, target: /もやし/ },
+    { re: /えのき|きのこ類/, target: /えのき/ },
+    { re: /しめじ/, target: /しめじ/ },
+    { re: /バナナ/, target: /バナナ/ },
+    { re: /キウイ/, target: /キウイ/ },
+    { re: /小松菜|こまつな/, target: /こまつな/ },
+    { re: /ニラ|にら/, target: /にら/ },
+    { re: /みかん/, target: /みかん/ },
+    { re: /イチゴ|いちご/, target: /いちご/ },
+    { re: /長ねぎ|白ねぎ/, target: /白ねぎ/ },
+    { re: /刻みネギ|小ねぎ|きざみねぎ/, target: /きざみねぎ/ },
+    { re: /じゃがいも/, target: /じゃがいも/ },
+    { re: /玉ねぎ|たまねぎ/, target: /たまねぎ/ },
+    { re: /秋刀魚|さんま/, target: /さんま/ },
+    { re: /木綿豆腐|豆腐/, target: /木綿豆腐/ },
+    { re: /ハム/, target: /ロースハム/ },
+    { re: /牛乳/, target: /牛乳/ },
+    { re: /モッツァレラ/, target: /モッツァレラ/ },
+    { re: /ミックスチーズ|チーズ/, target: /とろけるモッツァレラチーズ/ },
+    { re: /卵/, target: /ファミリーエッグ/ },
+    { re: /ヨーグルト/, target: /ヨーグルト/ },
+    { re: /食パン/, target: /食パン|ロイヤルブレッド/ },
+    { re: /ご飯|ごはん/, target: /しあわせごはん/ },
+    { re: /パスタ|スパゲッティ/, target: /スパゲッティ/ },
+    { re: /チルド肉餃子|餃子/, target: /チルド肉餃子/ },
+    { re: /トマト缶|カットトマト/, target: /カットトマト/ },
+    { re: /みりん/, target: /みりん/ },
+    { re: /醤油|しょうゆ/, target: /しょうゆ/ },
+    { re: /ごま/, target: /すりごま/ },
+    { re: /和風だし/, target: /和風だし/ },
+    { re: /レモン汁|レモン果汁/, target: /レモン果汁/ },
+    { re: /ミニトマト/, target: /ミニトマト/ },
+    { re: /スポンジケーキ/, target: /スポンジケーキ/ },
+    { re: /生クリーム/, target: /生クリーム/ },
+    { re: /マスカルポーネ/, target: /マスカルポーネ/ },
+    { re: /バジルソース|ジェノベーゼ/, target: /ジェノベーゼ/ },
+  ];
+
+  function findMatchingHomeIngredient(ing, linkedIngredients) {
+    if (!Array.isArray(linkedIngredients) || linkedIngredients.length === 0) return null;
+    const rawName = String(ing?.name || "").trim();
+    const rawProd = String(ing?.product || "").trim();
+    const searchText = `${rawName} ${rawProd}`.trim();
+    if (!searchText) return null;
+
+    // 1. 直接の部分一致（商品名または材料名が相互に含まれる場合）
+    for (const item of linkedIngredients) {
+      const t = getItemTitle(item);
+      if (rawName.length >= 2 && t.includes(rawName)) return item;
+    }
+
+    // 2. 表記ゆれ対応ルールでマッチ
+    for (const rule of RECIPE_ING_MATCH_RULES) {
+      if (rule.re.test(searchText)) {
+        const hit = linkedIngredients.find((item) => rule.target.test(getItemTitle(item)));
+        if (hit) return hit;
+      }
+    }
+    return null;
+  }
+
+  function renderIngredientRow(ing, linkedIngredients = []) {
     const name = ing.name || "";
     const product = ing.product ? ing.product.trim() : "";
     const amount = ing.amount || "";
@@ -2834,6 +2910,24 @@
     const safeHref = link ? safeUrl(link) : "#";
     const hasLink = Boolean(link && safeHref !== "#");
     const linkLabel = (ing.linkLabel && ing.linkLabel.trim()) || "商品を見る";
+
+    const matchedHome = findMatchingHomeIngredient(ing, linkedIngredients);
+    const homeBtnHtml = matchedHome
+      ? (() => {
+          const st = getIngredientStore(matchedHome);
+          const fc = getIngredientFoodCategory(matchedHome);
+          const href = `#/category/ingredients/${encodeURIComponent(st)}/${encodeURIComponent(fc)}`;
+          return `
+            <a href="${escapeHtml(href)}" class="ing-home-btn" data-focus-ing-id="${escapeHtml(matchedHome.id || "")}" aria-label="${escapeHtml(getItemTitle(matchedHome))}（我が家の食材）を見る">
+              <span class="ing-home-btn-lines">
+                <span>我が家の</span>
+                <span>食材を見る</span>
+              </span>
+              <span class="ing-home-btn-arrow" aria-hidden="true">→</span>
+            </a>
+          `;
+        })()
+      : "";
 
     return `
       <li
@@ -2850,6 +2944,7 @@
               ${product ? `<span class="ingredient-product">（${escapeHtml(product)}）</span>` : ""}
             </span>
           </label>
+          ${homeBtnHtml}
           ${
             hasLink
               ? `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" class="ing-link">${escapeHtml(linkLabel)} <span aria-hidden="true">↗</span></a>`
@@ -2892,6 +2987,10 @@
     const backLabel = cat.ja || cat.label;
     const time = getRecipeTime(recipe);
 
+    const linkedHomeIngredients = getItems("ingredients").filter(
+      (it) => !isIngredientHidden(it) && Array.isArray(it.relatedRecipeIds) && it.relatedRecipeIds.includes(recipe.id)
+    );
+
     const groupedIngredients = groupIngredients(recipe.ingredients);
     const ingredientsHtml = groupedIngredients
       .map(
@@ -2899,7 +2998,7 @@
           <div class="ingredient-group">
             <h3 class="ingredient-group-title">${escapeHtml(grp.name)}</h3>
             <ul class="ingredients-list">
-              ${grp.items.map(renderIngredientRow).join("")}
+              ${grp.items.map((ing) => renderIngredientRow(ing, linkedHomeIngredients)).join("")}
             </ul>
           </div>
         `
@@ -5515,6 +5614,11 @@
       });
 
       els.appMain.addEventListener("click", async (event) => {
+        const focusIngLink = event.target.closest("[data-focus-ing-id]");
+        if (focusIngLink) {
+          state.pendingFocusIngId = focusIngLink.getAttribute("data-focus-ing-id") || "";
+        }
+
         const editToggleBtn = event.target.closest("[data-ing-edit-toggle]");
         if (editToggleBtn && IS_STAGING_ENV) {
           const action = editToggleBtn.getAttribute("data-ing-edit-toggle");
