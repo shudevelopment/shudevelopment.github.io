@@ -431,6 +431,46 @@
     "cookingTipManualFlag": "要AI要約"
   },
   {
+    "id": "ing-60",
+    "title": "トップバリュ ベストプライス 特級こいくちしょうゆ（西）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "トップバリュ ベストプライス｜税抜¥177（税込目安¥191）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/23",
+    "purchasedDates": [
+      "2026/12/23"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": [
+      "recipe-27",
+      "recipe-31",
+      "recipe-47",
+      "recipe-45",
+      "recipe-39",
+      "recipe-35",
+      "recipe-30",
+      "recipe-32",
+      "recipe-15",
+      "recipe-07",
+      "recipe-13",
+      "recipe-12",
+      "recipe-02",
+      "recipe-29",
+      "recipe-19",
+      "recipe-28",
+      "recipe-18",
+      "recipe-01",
+      "recipe-10",
+      "recipe-05"
+    ],
+    "cookingTipManualFlag": "要AI要約"
+  },
+  {
     "id": "ing-17",
     "title": "こまつな",
     "store": "ザ・ビッグ",
@@ -673,45 +713,6 @@
       "recipe-20"
     ],
     "cookingTipManualFlag": "要AI要約"
-  },
-  {
-    "id": "ing-60",
-    "title": "トップバリュ ベストプライス 特級こいくちしょうゆ（西）",
-    "store": "ザ・ビッグ",
-    "foodCategory": "調味料・だし",
-    "summary": "トップバリュ ベストプライス｜税抜¥177（税込目安¥191）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/23",
-    "purchasedDates": [
-      "2026/12/23"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/23",
-    "maker": "",
-    "price": "",
-    "cookingTip": "ちゃんこ鍋や丼の甘辛ダレから、ナムル・唐揚げ・チャーハン・スパイスカレーの隠し味まで毎日のベース調味料として活躍します。",
-    "relatedRecipeIds": [
-      "recipe-27",
-      "recipe-31",
-      "recipe-47",
-      "recipe-45",
-      "recipe-39",
-      "recipe-35",
-      "recipe-30",
-      "recipe-32",
-      "recipe-15",
-      "recipe-07",
-      "recipe-13",
-      "recipe-12",
-      "recipe-02",
-      "recipe-29",
-      "recipe-19",
-      "recipe-28",
-      "recipe-18",
-      "recipe-01",
-      "recipe-10",
-      "recipe-05"
-    ]
   },
   {
     "id": "ing-69",
