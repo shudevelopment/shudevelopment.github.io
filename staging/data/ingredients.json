@@ -934,13 +934,14 @@
     "lastBoughtDate": "2026/12/15",
     "maker": "",
     "price": "",
-    "cookingTip": "グラニュー糖とはちみつを合わせてフルーツトーストに塗るのが定番。カプリ風サラダトーストのトマト代用にも使えます。",
+    "cookingTip": "グラニュー糖を入れてフルーツトーストに塗るのが定番。サラダトーストに塗るのも美味しいです。",
     "relatedRecipeIds": [
       "recipe-40",
       "recipe-23",
       "recipe-38",
       "recipe-22"
-    ]
+    ],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-45",
