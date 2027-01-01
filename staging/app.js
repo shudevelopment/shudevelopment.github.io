@@ -1402,8 +1402,12 @@
         </div>
 
         <details class="ing-qe-details">
-          <summary class="ing-qe-details-summary">価格・メモ・メーカーを編集</summary>
+          <summary class="ing-qe-details-summary">商品名・メーカー・価格・メモを編集</summary>
           <div class="ing-qe-details-body">
+            <div class="ing-qe-row">
+              <label class="ing-qe-label">商品名</label>
+              <input type="text" class="ing-qe-input" data-ing-qe-field="title" value="${escapeHtml(getItemTitle(item))}" placeholder="例：トップバリュ もやし">
+            </div>
             <div class="ing-qe-row">
               <label class="ing-qe-label">メーカー</label>
               <input type="text" class="ing-qe-input" data-ing-qe-field="maker" value="${escapeHtml(maker)}" placeholder="例：トップバリュ">
@@ -5348,21 +5352,29 @@
           const cookingTip = (card.querySelector('[data-ing-qe-field="cookingTip"]')?.value || "").trim();
           const prevCookingTip = String(targetItem.cookingTip || "").trim();
           const cookingTipChanged = cookingTip !== prevCookingTip;
-          const nextManualFlag = !cookingTip
-            ? ""
-            : cookingTipChanged
-              ? "要AI要約"
-              : String(targetItem.cookingTipManualFlag || "").trim();
           const relatedRecipeIds = (card.querySelector('[data-ing-qe-field="relatedRecipeIds"]')?.value || "")
             .split(/[,、\s]+/)
             .map((v) => v.trim())
             .filter(Boolean);
+          const titleInput = (card.querySelector('[data-ing-qe-field="title"]')?.value || "").trim();
+          const prevTitle = getItemTitle(targetItem).trim();
+          const title = titleInput || prevTitle;
+          const titleChanged = title !== prevTitle;
           const maker = (card.querySelector('[data-ing-qe-field="maker"]')?.value || "").trim();
+          const prevMaker = String(targetItem.maker || "").trim();
+          const makerChanged = maker !== prevMaker;
           const price = (card.querySelector('[data-ing-qe-field="price"]')?.value || "").trim();
           const summary = (card.querySelector('[data-ing-qe-field="summary"]')?.value || "").trim();
+          const needsAiReview = (cookingTipChanged && Boolean(cookingTip)) || titleChanged || makerChanged;
+          const nextManualFlag = needsAiReview
+            ? "要AI要約"
+            : !cookingTip && !titleChanged && !makerChanged && !String(targetItem.cookingTipManualFlag || "").trim()
+              ? ""
+              : String(targetItem.cookingTipManualFlag || "").trim();
 
           const updatedItem = {
             ...targetItem,
+            title,
             frequency,
             lastBoughtDate,
             lastPurchased: lastBoughtDate || targetItem.lastPurchased || "",
@@ -5389,6 +5401,9 @@
                 mode: "ingredients_update",
                 passcode: getStagingIngPasscode(),
                 cookingTipChanged,
+                titleChanged,
+                makerChanged,
+                needsAiReview,
                 item: updatedItem,
               });
             }
