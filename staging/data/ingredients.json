@@ -298,7 +298,7 @@
     "title": "こまつな",
     "store": "ザ・ビッグ",
     "foodCategory": "野菜・果物",
-    "summary": "税抜¥97（税込目安¥104）",
+    "summary": "税抜¥97（税込目安¥104）｜2回購入の定番",
     "affiliateLinks": [],
     "lastPurchased": "2026/12/15",
     "purchasedDates": [
@@ -309,10 +309,11 @@
     "lastBoughtDate": "2026/12/15",
     "maker": "",
     "price": "",
-    "cookingTip": "あと1品に便利な定番野菜。3cm幅に刻んでレンジ（500W）で4分加熱し、水気を切って4倍濃縮麺つゆとハイミーで和えるだけで美味しいおひたしになります。",
+    "cookingTip": "あと1品に便利な定番野菜。我が家では毎週おひたしにしています。安くて鉄分豊富です。",
     "relatedRecipeIds": [
       "recipe-03"
-    ]
+    ],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-18",
