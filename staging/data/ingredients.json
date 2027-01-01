@@ -297,6 +297,25 @@
     "relatedRecipeIds": []
   },
   {
+    "id": "ing-35",
+    "title": "しそ海苔納豆",
+    "store": "ザ・ビッグ",
+    "foodCategory": "豆腐・納豆・練り物",
+    "summary": "税抜¥127（税込目安¥137）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/23",
+    "purchasedDates": [
+      "2026/12/23"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "昔から大好きな納豆です。スーパーによって値段のバラツキが激しいので注意してください。私の行くスーパーだと、ラムーが1番安いです。",
+    "relatedRecipeIds": [],
+    "cookingTipManualFlag": "要AI要約"
+  },
+  {
     "id": "ing-17",
     "title": "こまつな",
     "store": "ザ・ビッグ",
@@ -464,24 +483,6 @@
       "recipe-22",
       "recipe-02"
     ]
-  },
-  {
-    "id": "ing-35",
-    "title": "しそ海苔納豆",
-    "store": "ザ・ビッグ",
-    "foodCategory": "豆腐・納豆・練り物",
-    "summary": "税抜¥127（税込目安¥137）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/23",
-    "purchasedDates": [
-      "2026/12/23"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/23",
-    "maker": "",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
   },
   {
     "id": "ing-38",
