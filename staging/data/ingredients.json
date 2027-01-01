@@ -438,12 +438,13 @@
     "lastBoughtDate": "2026/12/23",
     "maker": "",
     "price": "",
-    "cookingTip": "ワンパンパスタで水から煮込むと、えのき・舞茸と一緒に濃厚なきのこ出汁がソース全体へ溶け込みます。",
+    "cookingTip": "鍋やパスタ炒め物にも使えて旨みが楽しめる食材です。\nワンパンパスタで水から煮込むと、えのき・舞茸と一緒に濃厚なきのこ出汁がソース全体へ溶け込みます。",
     "relatedRecipeIds": [
       "recipe-37",
       "recipe-24",
       "recipe-20"
-    ]
+    ],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-31",
