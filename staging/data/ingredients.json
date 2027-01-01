@@ -1204,7 +1204,8 @@
     "maker": "",
     "price": "",
     "cookingTip": "",
-    "relatedRecipeIds": []
+    "relatedRecipeIds": [],
+    "hidden": true
   },
   {
     "id": "ing-48",
