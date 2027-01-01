@@ -1181,8 +1181,9 @@
     "lastBoughtDate": "2026/12/01",
     "maker": "",
     "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
+    "cookingTip": "トーストに塗って食べます。",
+    "relatedRecipeIds": [],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-47",
