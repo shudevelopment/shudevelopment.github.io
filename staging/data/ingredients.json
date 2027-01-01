@@ -842,8 +842,9 @@
     "lastBoughtDate": "2026/12/15",
     "maker": "",
     "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
+    "cookingTip": "食材を1品足したい時に凄く便利で、食物繊維を簡単に取ることができます。\n酢で疲れも取れるので我が家の定番です。",
+    "relatedRecipeIds": [],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-32",
