@@ -495,6 +495,31 @@
     "cookingTipManualFlag": "要AI要約"
   },
   {
+    "id": "ing-46",
+    "title": "トップバリュ ベストプライス スパゲッティ 1.7mm",
+    "store": "ザ・ビッグ",
+    "foodCategory": "パン・米・麺",
+    "summary": "トップバリュ ベストプライス｜税抜¥237（税込目安¥255）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/15",
+    "purchasedDates": [
+      "2026/12/15"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/15",
+    "maker": "",
+    "price": "",
+    "cookingTip": "フライパン1つのワンパン調理に最適で安くて美味しいパスタです。",
+    "relatedRecipeIds": [
+      "recipe-26",
+      "recipe-37",
+      "recipe-25",
+      "recipe-24",
+      "recipe-20"
+    ],
+    "cookingTipManualFlag": "要AI要約"
+  },
+  {
     "id": "ing-21",
     "title": "白ねぎ（束）",
     "store": "ザ・ビッグ",
@@ -963,30 +988,6 @@
     ],
     "cookingTipManualFlag": "要AI要約",
     "hidden": true
-  },
-  {
-    "id": "ing-46",
-    "title": "トップバリュ ベストプライス スパゲッティ 1.7mm",
-    "store": "ザ・ビッグ",
-    "foodCategory": "パン・米・麺",
-    "summary": "トップバリュ ベストプライス｜税抜¥237（税込目安¥255）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/15",
-    "purchasedDates": [
-      "2026/12/15"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/15",
-    "maker": "",
-    "price": "",
-    "cookingTip": "フライパン1つのワンパン調理が定番。具材と出汁を沸騰させてから約10分煮込むと、麺が旨みを吸って自然なとろみがつきます。",
-    "relatedRecipeIds": [
-      "recipe-26",
-      "recipe-37",
-      "recipe-25",
-      "recipe-24",
-      "recipe-20"
-    ]
   },
   {
     "id": "ing-53",
