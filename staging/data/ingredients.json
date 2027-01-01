@@ -823,14 +823,15 @@
     "lastBoughtDate": "2026/12/15",
     "maker": "",
     "price": "",
-    "cookingTip": "ねぎ塩豚しゃぶの特製塩ダレにたっぷり混ぜるほか、チャーハンや丼ものの仕上げに散らすだけで香りと彩りがぐっと上がります。",
+    "cookingTip": "刻みネギを切るのはめんどうなので、我が家では買ったその日にジップロックにいれて冷凍庫で保管しています。\n彩りをトッピングするときに最適です。",
     "relatedRecipeIds": [
       "recipe-31",
       "recipe-09",
       "recipe-07",
       "recipe-29",
       "recipe-28"
-    ]
+    ],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-29",
