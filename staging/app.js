@@ -1475,7 +1475,7 @@
     `;
   }
 
-  function renderIngredientCard(item, recipeMap = getRecipeLookupMap()) {
+  function renderIngredientCard(item, recipeMap = getRecipeLookupMap(), showStore = false) {
     const title = getItemTitle(item);
     const maker = (item.maker && String(item.maker).trim()) || "";
     const store = getIngredientStore(item);
@@ -1492,6 +1492,7 @@
 
     const topBadgesHtml = `
       <div class="ing-card-meta">
+        ${showStore && store ? `<span class="tag-label tag-label--sm">${escapeHtml(store)}</span>` : ""}
         ${maker ? `<span class="ing-card-maker">${escapeHtml(maker)}</span><span class="ing-card-meta-sep" aria-hidden="true">·</span>` : ""}
         <span class="tag-label tag-label--sm">${escapeHtml(foodCategory)}</span>
         ${freq === "★よく買う" ? `<span class="ing-freq-badge ing-freq-badge--star">★よく買う</span>` : ""}
@@ -1570,10 +1571,11 @@
     `;
   }
 
-  function renderGroupedIngredientList(items) {
+  function renderGroupedIngredientList(items, options = {}) {
     if (!Array.isArray(items) || items.length === 0) {
       return "";
     }
+    const showStore = Boolean(options && options.showStore);
     const visibleItems = items.filter((it) => !isIngredientHidden(it));
     const hiddenItems = items.filter((it) => isIngredientHidden(it));
     const sorted = sortIngredientsBySpec(visibleItems);
@@ -1612,7 +1614,7 @@
               </h2>
               <span class="ing-purchase-group-count">${g.items.length}件</span>
             </div>
-            <div class="ing-list">${g.items.map((item) => renderIngredientCard(item, recipeMap)).join("")}</div>
+            <div class="ing-list">${g.items.map((item) => renderIngredientCard(item, recipeMap, showStore)).join("")}</div>
           </section>
         `
       );
@@ -2097,10 +2099,14 @@
 
   function renderIngredientsStoreIndexView(cat) {
     const allItems = getItems(cat.id);
+    const visibleItems = allItems.filter((item) => !isIngredientHidden(item));
     const storeCounts = new Map();
-    allItems.forEach((item) => {
+    const foodCatCounts = new Map();
+    visibleItems.forEach((item) => {
       const store = getIngredientStore(item);
       storeCounts.set(store, (storeCounts.get(store) || 0) + 1);
+      const fc = getIngredientFoodCategory(item);
+      foodCatCounts.set(fc, (foodCatCounts.get(fc) || 0) + 1);
     });
 
     const orderedStores = Array.from(storeCounts.keys()).sort((a, b) => {
@@ -2112,8 +2118,17 @@
       return a.localeCompare(b, "ja");
     });
 
+    const orderedFoodCats = Array.from(foodCatCounts.keys()).sort((a, b) => {
+      const ia = INGREDIENT_CATEGORY_ORDER.indexOf(a);
+      const ib = INGREDIENT_CATEGORY_ORDER.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.localeCompare(b, "ja");
+    });
+
     const allRowHtml =
-      allItems.length > 0
+      visibleItems.length > 0
         ? `
           <li class="category-list-item category-list-item--all">
             <a href="#/category/${encodeURIComponent(cat.id)}/all" class="category-row">
@@ -2123,7 +2138,7 @@
                 <span class="category-ja">絞り込み検索</span>
               </span>
               <span class="category-row-right">
-                <span>全${allItems.length}件</span>
+                <span>全${visibleItems.length}件</span>
                 <span class="category-arrow" aria-hidden="true">→</span>
               </span>
             </a>
@@ -2151,6 +2166,26 @@
       })
       .join("");
 
+    const foodCatRowsHtml = orderedFoodCats
+      .map((fc) => {
+        const count = foodCatCounts.get(fc) || 0;
+        return `
+          <li class="category-list-item">
+            <a href="#/category/${encodeURIComponent(cat.id)}/food/${encodeURIComponent(fc)}" class="category-row">
+              <span class="category-row-left">
+                <span class="selvedge-dot" aria-hidden="true"></span>
+                <span class="category-name-ja">${escapeHtml(fc)}</span>
+              </span>
+              <span class="category-row-right">
+                <span>${count}件</span>
+                <span class="category-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </li>
+        `;
+      })
+      .join("");
+
     els.appMain.innerHTML = `
       <div class="page-topbar">
         <a href="#/" class="text-link-arrow"><span aria-hidden="true">←</span> Home</a>
@@ -2159,7 +2194,7 @@
       <header class="page-header">
         <div class="page-title-row">
           <h1 class="page-title">${escapeHtml(cat.label)}</h1>
-          <span class="page-count">${allItems.length}件</span>
+          <span class="page-count">${visibleItems.length}件</span>
         </div>
         ${cat.ja ? `<p class="page-subtitle">${escapeHtml(cat.ja)}</p>` : ""}
         ${renderCategoryConcept(cat.concept)}
@@ -2168,11 +2203,22 @@
       <section aria-labelledby="ing-store-heading">
         <h2 id="ing-store-heading" class="section-heading">スーパー別・絞り込み検索</h2>
         ${
-          allItems.length > 0
+          visibleItems.length > 0
             ? `<ul class="category-list">${allRowHtml}${storeRowsHtml}</ul>`
             : `<div class="empty-state">食材データがありません。</div>`
         }
       </section>
+
+      ${
+        visibleItems.length > 0
+          ? `
+            <section aria-labelledby="ing-food-index-heading" style="margin-top: 28px;">
+              <h2 id="ing-food-index-heading" class="section-heading">食材カテゴリー別・絞り込み検索</h2>
+              <ul class="category-list">${foodCatRowsHtml}</ul>
+            </section>
+          `
+          : ""
+      }
     `;
   }
 
@@ -2312,6 +2358,36 @@
     `;
   }
 
+  function renderIngredientsByFoodCategoryView(cat, foodCatName) {
+    const allItems = getItems(cat.id);
+    const scopedItems = allItems.filter((item) => getIngredientFoodCategory(item) === foodCatName);
+    const scopedVisibleItems = scopedItems.filter((item) => !isIngredientHidden(item));
+    const cardsHtml =
+      scopedItems.length > 0
+        ? renderGroupedIngredientList(scopedItems, { showStore: true })
+        : `<div class="empty-state">該当する食材がありません。</div>`;
+
+    els.appMain.innerHTML = `
+      <div class="page-topbar">
+        <a href="#/category/${encodeURIComponent(cat.id)}" class="text-link-arrow"><span aria-hidden="true">←</span> ${escapeHtml(cat.ja || cat.label)}</a>
+      </div>
+
+      <header class="page-header">
+        <div class="page-title-row">
+          <h1 class="page-title">${escapeHtml(foodCatName)}</h1>
+          <span class="page-count">${scopedVisibleItems.length}件</span>
+        </div>
+        <p class="page-subtitle">${escapeHtml(cat.ja || cat.label)}｜全スーパー横断</p>
+      </header>
+
+      ${renderIngredientsEditToolbar("")}
+
+      <div id="cat-results">
+        ${cardsHtml}
+      </div>
+    `;
+  }
+
   function renderCategoryView(catId, subCategory = null, subSubCategory = null) {
     const cat = getCategoryById(catId);
     if (!cat) {
@@ -2331,6 +2407,10 @@
     if (cat.type === "ingredients") {
       if (!subCategory) {
         renderIngredientsStoreIndexView(cat);
+        return;
+      }
+      if (subCategory === "food" && subSubCategory) {
+        renderIngredientsByFoodCategoryView(cat, subSubCategory);
         return;
       }
       if (subCategory !== "all") {
