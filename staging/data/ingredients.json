@@ -729,6 +729,45 @@
     "edited": true
   },
   {
+    "id": "ing-79",
+    "title": "トップバリュ ベストプライス ラベルレス天然水（ケース）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "飲料",
+    "summary": "トップバリュ ベストプライス｜税抜¥697（税込目安¥752）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/15",
+    "purchasedDates": [
+      "2026/12/15"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/15",
+    "maker": "",
+    "price": "",
+    "cookingTip": "赤ちゃんのミルク用に買っています。\n我が家は2階で生活しているので、水を汲みに行くのがめんどうなためです。",
+    "relatedRecipeIds": [],
+    "edited": true,
+    "cookingTipManualFlag": "要AI要約"
+  },
+  {
+    "id": "ing-80",
+    "title": "トップバリュ ベストプライス 天然水（ケース）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "飲料",
+    "summary": "トップバリュ ベストプライス｜税抜¥340（税込目安¥367）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/15",
+    "purchasedDates": [
+      "2026/12/15"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/15",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": [],
+    "edited": true
+  },
+  {
     "id": "ing-61",
     "title": "トップバリュ ベストプライス 海苔とたまごのふりかけ",
     "store": "ザ・ビッグ",
@@ -1019,7 +1058,8 @@
     "maker": "",
     "price": "",
     "cookingTip": "",
-    "relatedRecipeIds": []
+    "relatedRecipeIds": [],
+    "edited": true
   },
   {
     "id": "ing-78",
@@ -1037,7 +1077,8 @@
     "maker": "",
     "price": "",
     "cookingTip": "",
-    "relatedRecipeIds": []
+    "relatedRecipeIds": [],
+    "edited": true
   },
   {
     "id": "ing-82",
@@ -1255,42 +1296,6 @@
       "recipe-08"
     ],
     "edited": true
-  },
-  {
-    "id": "ing-79",
-    "title": "トップバリュ ベストプライス ラベルレス天然水（ケース）",
-    "store": "ザ・ビッグ",
-    "foodCategory": "飲料",
-    "summary": "トップバリュ ベストプライス｜税抜¥697（税込目安¥752）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/15",
-    "purchasedDates": [
-      "2026/12/15"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/15",
-    "maker": "",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
-  },
-  {
-    "id": "ing-80",
-    "title": "トップバリュ ベストプライス 天然水（ケース）",
-    "store": "ザ・ビッグ",
-    "foodCategory": "飲料",
-    "summary": "トップバリュ ベストプライス｜税抜¥340（税込目安¥367）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/15",
-    "purchasedDates": [
-      "2026/12/15"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/15",
-    "maker": "",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
   },
   {
     "id": "ing-25",
