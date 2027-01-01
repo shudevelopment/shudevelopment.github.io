@@ -964,6 +964,26 @@
     "edited": true
   },
   {
+    "id": "ing-81",
+    "title": "重曹",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "税抜¥77（税込目安¥83）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "YouTuber(クロッサム森田)の森田さんが多様しているため我が家も購入しました。\n玉ねぎを炒める前に少量いれたり、ブライン液に少量いれて肉を柔らかくジューシーにしたりしています。",
+    "relatedRecipeIds": [],
+    "edited": true,
+    "cookingTipManualFlag": "要AI要約"
+  },
+  {
     "id": "ing-21",
     "title": "白ねぎ（束）",
     "store": "ザ・ビッグ",
@@ -1512,24 +1532,6 @@
     "cookingTip": "",
     "relatedRecipeIds": [],
     "edited": true
-  },
-  {
-    "id": "ing-81",
-    "title": "重曹",
-    "store": "ザ・ビッグ",
-    "foodCategory": "調味料・だし",
-    "summary": "税抜¥77（税込目安¥83）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/01",
-    "maker": "",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
   },
   {
     "id": "ing-01",
