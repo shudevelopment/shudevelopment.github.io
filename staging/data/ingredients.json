@@ -1091,10 +1091,11 @@
     "lastBoughtDate": "2026/12/01",
     "maker": "",
     "price": "",
-    "cookingTip": "大きめにカットして人参・さつまいもと一緒に圧力鍋で柔らかく煮込むと、食べ応えのあるスパイスカレーに仕上がります。",
+    "cookingTip": "我が家では大きめにカットして、圧力鍋(アサヒ金属の活力鍋)で0分調理をして、カレーやシチューにいれています。",
     "relatedRecipeIds": [
       "recipe-35"
-    ]
+    ],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-26",
