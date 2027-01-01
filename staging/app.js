@@ -1450,7 +1450,6 @@
         ${maker ? `<span class="ing-card-maker">${escapeHtml(maker)}</span><span class="ing-card-meta-sep" aria-hidden="true">·</span>` : ""}
         <span class="tag-label tag-label--sm">${escapeHtml(foodCategory)}</span>
         ${freq === "★よく買う" ? `<span class="ing-freq-badge ing-freq-badge--star">★よく買う</span>` : ""}
-        ${lastBought ? `<span class="ing-card-date">最終購入: ${escapeHtml(lastBought)}</span>` : ""}
       </div>
     `;
 
