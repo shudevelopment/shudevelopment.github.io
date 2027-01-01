@@ -16,12 +16,11 @@
     "lastBoughtDate": "2026/12/23",
     "maker": "",
     "price": "",
-    "cookingTip": "簡単にサラダとして1品足すのも良し、お肉の下に敷いて彩りよく盛り付けるのも良いです。\n焼いたトーストにたっぷりのせ、ハムやチーズ・レモン系ドレッシングを合わせると手軽にサラダトーストになります。",
+    "cookingTip": "そのまま1品サラダやお肉の下に敷いて彩りに。焼いたトーストにハム・チーズ・レモンドレッシングと合わせれば、手軽にサラダトーストにもなります。",
     "relatedRecipeIds": [
       "recipe-48",
       "recipe-44"
-    ],
-    "cookingTipManualFlag": "要AI要約"
+    ]
   },
   {
     "id": "ing-13",
@@ -39,12 +38,11 @@
     "lastBoughtDate": "2026/12/23",
     "maker": "",
     "price": "",
-    "cookingTip": "困ったときに簡単に1品。\nレンジで5分加熱して水気を切り、温かいうちに豆板醤やごま油と和えるナムルや、強火で水分を飛ばす焼きそばに活躍します。",
+    "cookingTip": "あと1品に困ったときの定番。レンジ5分加熱で水気を切って豆板醤＆ごま油で和える旨辛ナムルや、強火で水分を飛ばす焼きそばに大活躍します。",
     "relatedRecipeIds": [
       "recipe-27",
       "recipe-01"
-    ],
-    "cookingTipManualFlag": "要AI要約"
+    ]
   },
   {
     "id": "ing-14",
@@ -107,12 +105,11 @@
     "lastBoughtDate": "2026/12/23",
     "maker": "",
     "price": "",
-    "cookingTip": "半分に切ってスプーンでよく食べます。輪切りでヨーグルト＆はちみつトーストにするほか、すりおろしてステーキ肉を10〜15分漬けると驚くほど柔らかく仕上がります。",
+    "cookingTip": "普段は半分に切ってスプーンでそのまま。輪切りでヨーグルト＆はちみつトーストにしたり、すりおろしてステーキ肉を10〜15分漬けると驚くほど柔らかく仕上がります。",
     "relatedRecipeIds": [
       "recipe-38",
       "recipe-13"
-    ],
-    "cookingTipManualFlag": "要AI要約"
+    ]
   },
   {
     "id": "ing-27",
@@ -311,11 +308,10 @@
     "lastBoughtDate": "2026/12/15",
     "maker": "",
     "price": "",
-    "cookingTip": "困った時に簡単に1品。3cm幅に刻んでレンジ（500W）で4分加熱し、水気を切って4倍濃縮麺つゆとハイミーで和えるだけで定番おひたしに。",
+    "cookingTip": "あと1品に便利な定番野菜。3cm幅に刻んでレンジ（500W）で4分加熱し、水気を切って4倍濃縮麺つゆとハイミーで和えるだけで美味しいおひたしになります。",
     "relatedRecipeIds": [
       "recipe-03"
-    ],
-    "cookingTipManualFlag": "要AI要約"
+    ]
   },
   {
     "id": "ing-18",
@@ -333,11 +329,10 @@
     "lastBoughtDate": "2026/12/15",
     "maker": "",
     "price": "",
-    "cookingTip": "チジミや、鍋、炒め料理などいろんな料理に入れてみると香りも彩りも良くなって美味しいです",
+    "cookingTip": "チヂミや鍋、炒め物に加えるだけで、香りと彩りがぐっと引き立つ万能野菜です。",
     "relatedRecipeIds": [
       "recipe-39"
-    ],
-    "cookingTipManualFlag": "要AI要約"
+    ]
   },
   {
     "id": "ing-19",
@@ -376,12 +371,11 @@
     "lastBoughtDate": "2026/12/15",
     "maker": "",
     "price": "",
-    "cookingTip": "溶かしたチョコと食べれば絶品デザートに、朝食には蜂蜜と合わせるととっても美味しいです。",
+    "cookingTip": "溶かしたチョコと合わせれば絶品デザートに。朝食ではヨーグルトやはちみつと合わせると格別の美味しさです。",
     "relatedRecipeIds": [
       "recipe-46",
       "recipe-23"
-    ],
-    "cookingTipManualFlag": "要AI要約"
+    ]
   },
   {
     "id": "ing-52",
@@ -417,11 +411,10 @@
     "lastBoughtDate": "2026/12/23",
     "maker": "",
     "price": "",
-    "cookingTip": "鍋やステーキの付け合せなどに最適です。\n白髪ネギにして丼ぶりの上に乗せるのも良いですね。",
+    "cookingTip": "鍋やステーキの付け合わせに最適。白髪ねぎにして丼ぶりの上にたっぷりのせると、食感と香りの良いアクセントになります。",
     "relatedRecipeIds": [
       "recipe-19"
-    ],
-    "cookingTipManualFlag": "要AI要約"
+    ]
   },
   {
     "id": "ing-22",
@@ -438,13 +431,12 @@
     "lastBoughtDate": "2026/12/23",
     "maker": "",
     "price": "",
-    "cookingTip": "鍋やパスタ炒め物にも使えて旨みが楽しめる食材です。\nワンパンパスタで水から煮込むと、えのき・舞茸と一緒に濃厚なきのこ出汁がソース全体へ溶け込みます。",
+    "cookingTip": "鍋・パスタ・炒め物まで幅広く旨みを足せる定番きのこ。ワンパンパスタで水から煮込むと、えのきや舞茸と一緒に濃厚な出汁がソース全体へ溶け込みます。",
     "relatedRecipeIds": [
       "recipe-37",
       "recipe-24",
       "recipe-20"
-    ],
-    "cookingTipManualFlag": "要AI要約"
+    ]
   },
   {
     "id": "ing-31",
@@ -804,9 +796,8 @@
     "lastBoughtDate": "2026/12/15",
     "maker": "",
     "price": "",
-    "cookingTip": "ピーラーで剥くと簡単に剥けます。めんどうな方は皮付きで食べちゃってください。朝食の果物によく食べます。",
-    "relatedRecipeIds": [],
-    "cookingTipManualFlag": "要AI要約"
+    "cookingTip": "朝食の果物として定番。ピーラーを使うと手軽に皮むきでき、時間がない日はよく洗って皮付きのままでも美味しく食べられます。",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-24",
@@ -823,15 +814,14 @@
     "lastBoughtDate": "2026/12/15",
     "maker": "",
     "price": "",
-    "cookingTip": "刻みネギを切るのはめんどうなので、我が家では買ったその日にジップロックにいれて冷凍庫で保管しています。\n彩りをトッピングするときに最適です。",
+    "cookingTip": "切る手間を省くため、買った当日にジップロックへ移して冷凍保存するのが我が家流。丼や麺の彩りトッピングにいつでもサッと使えます。",
     "relatedRecipeIds": [
       "recipe-31",
       "recipe-09",
       "recipe-07",
       "recipe-29",
       "recipe-28"
-    ],
-    "cookingTipManualFlag": "要AI要約"
+    ]
   },
   {
     "id": "ing-29",
@@ -1091,11 +1081,10 @@
     "lastBoughtDate": "2026/12/01",
     "maker": "",
     "price": "",
-    "cookingTip": "我が家では大きめにカットして、圧力鍋(アサヒ金属の活力鍋)で0分調理をして、カレーやシチューにいれています。",
+    "cookingTip": "大きめにカットして圧力鍋（アサヒ軽金属の活力鍋）で0分調理すると、煮崩れせずホクホクに。カレーやシチューの具材に定番です。",
     "relatedRecipeIds": [
       "recipe-35"
-    ],
-    "cookingTipManualFlag": "要AI要約"
+    ]
   },
   {
     "id": "ing-26",
@@ -1112,15 +1101,14 @@
     "lastBoughtDate": "2026/12/01",
     "maker": "",
     "price": "",
-    "cookingTip": "飴色に炒めて甘みを出すことで、パスタやカレーが絶品になります。卵、玉ねぎをレンジでチンして、マヨネーズを加えた簡単タルタルソースにも重宝します。",
+    "cookingTip": "飴色に炒めて甘みを引き出すとパスタやカレーが格段に美味しくなります。卵と一緒にレンジ加熱してマヨネーズを混ぜる簡単タルタルソースにも重宝します。",
     "relatedRecipeIds": [
       "recipe-41",
       "recipe-35",
       "recipe-30",
       "recipe-12",
       "recipe-05"
-    ],
-    "cookingTipManualFlag": "要AI要約"
+    ]
   },
   {
     "id": "ing-30",
