@@ -5199,6 +5199,13 @@
           const frequency = (card.querySelector('[data-ing-qe-field="frequency"]')?.value || "たまに買う").trim();
           const lastBoughtDate = formatDateIsoToSlash(card.querySelector('[data-ing-qe-field="lastBoughtDate"]')?.value || "");
           const cookingTip = (card.querySelector('[data-ing-qe-field="cookingTip"]')?.value || "").trim();
+          const prevCookingTip = String(targetItem.cookingTip || "").trim();
+          const cookingTipChanged = cookingTip !== prevCookingTip;
+          const nextManualFlag = !cookingTip
+            ? ""
+            : cookingTipChanged
+              ? "要AI要約"
+              : String(targetItem.cookingTipManualFlag || "").trim();
           const relatedRecipeIds = (card.querySelector('[data-ing-qe-field="relatedRecipeIds"]')?.value || "")
             .split(/[,、\s]+/)
             .map((v) => v.trim())
@@ -5218,16 +5225,23 @@
             price,
             summary,
           };
+          if (nextManualFlag) {
+            updatedItem.cookingTipManualFlag = nextManualFlag;
+          } else {
+            delete updatedItem.cookingTipManualFlag;
+          }
 
           ingEditorState.savingIds.add(id);
           saveBtn.disabled = true;
           saveBtn.textContent = "保存中...";
 
           try {
+            let res = null;
             if (!ingEditorState.previewOnly) {
-              await postIngredientsToGas({
+              res = await postIngredientsToGas({
                 mode: "ingredients_update",
                 passcode: getStagingIngPasscode(),
+                cookingTipChanged,
                 item: updatedItem,
               });
             }
@@ -5239,7 +5253,7 @@
             showToast(
               ingEditorState.previewOnly
                 ? "プレビュー表示へ反映しました（GAS未送信）"
-                : "スプレッドシート＆試験サイトへ保存しました"
+                : (res && res.message) || "スプレッドシート＆試験サイトへ保存しました"
             );
           } catch (err) {
             ingEditorState.savingIds.delete(id);
