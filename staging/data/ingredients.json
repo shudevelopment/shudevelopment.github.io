@@ -303,8 +303,10 @@
     "lastBoughtDate": "2026/12/23",
     "maker": "",
     "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
+    "cookingTip": "クーポンが出ていて安かったです。",
+    "relatedRecipeIds": [],
+    "edited": true,
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-35",
@@ -477,6 +479,84 @@
     "edited": true
   },
   {
+    "id": "ing-69",
+    "title": "トップバリュ ベストプライス ポテトチップス のりしお味",
+    "store": "ザ・ビッグ",
+    "foodCategory": "お菓子",
+    "summary": "トップバリュ ベストプライス｜税抜¥85（税込目安¥91）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/23",
+    "purchasedDates": [
+      "2026/12/23"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": [],
+    "edited": true
+  },
+  {
+    "id": "ing-70",
+    "title": "無限エビ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "お菓子",
+    "summary": "亀田製菓｜税抜¥157（税込目安¥169）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/23",
+    "purchasedDates": [
+      "2026/12/23"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "クーポンが出ていて安かったです。",
+    "relatedRecipeIds": [],
+    "edited": true,
+    "cookingTipManualFlag": "要AI要約"
+  },
+  {
+    "id": "ing-71",
+    "title": "雪の宿",
+    "store": "ザ・ビッグ",
+    "foodCategory": "お菓子",
+    "summary": "三幸製菓｜税抜¥197（税込目安¥212）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/23",
+    "purchasedDates": [
+      "2026/12/23"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": [],
+    "edited": true,
+    "cookingTipManualFlag": "要AI要約"
+  },
+  {
+    "id": "ing-72",
+    "title": "トップバリュ ベストプライス ポテトチップス うすしお味",
+    "store": "ザ・ビッグ",
+    "foodCategory": "お菓子",
+    "summary": "トップバリュ ベストプライス｜税抜¥85（税込目安¥91）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/23",
+    "purchasedDates": [
+      "2026/12/23"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": [],
+    "edited": true
+  },
+  {
     "id": "ing-17",
     "title": "こまつな",
     "store": "ザ・ビッグ",
@@ -630,6 +710,25 @@
     "edited": true
   },
   {
+    "id": "ing-73",
+    "title": "トップバリュ ベストプライス ひとくちチョコレート",
+    "store": "ザ・ビッグ",
+    "foodCategory": "お菓子",
+    "summary": "トップバリュ ベストプライス｜税抜¥257（税込目安¥277）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/15",
+    "purchasedDates": [
+      "2026/12/15"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/15",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": [],
+    "edited": true
+  },
+  {
     "id": "ing-61",
     "title": "トップバリュ ベストプライス 海苔とたまごのふりかけ",
     "store": "ザ・ビッグ",
@@ -769,6 +868,44 @@
     ]
   },
   {
+    "id": "ing-74",
+    "title": "トップバリュ ベストプライス ポテトチップス コンソメ味",
+    "store": "ザ・ビッグ",
+    "foodCategory": "お菓子",
+    "summary": "トップバリュ ベストプライス｜税抜¥85（税込目安¥91）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": [],
+    "edited": true
+  },
+  {
+    "id": "ing-75",
+    "title": "トップバリュ ベストプライス ポテトチップス サワークリーム味",
+    "store": "ザ・ビッグ",
+    "foodCategory": "お菓子",
+    "summary": "トップバリュ ベストプライス｜税抜¥97（税込目安¥104）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": [],
+    "edited": true
+  },
+  {
     "id": "ing-21",
     "title": "白ねぎ（束）",
     "store": "ザ・ビッグ",
@@ -865,78 +1002,6 @@
       "recipe-20"
     ],
     "edited": true
-  },
-  {
-    "id": "ing-69",
-    "title": "トップバリュ ベストプライス ポテトチップス のりしお味",
-    "store": "ザ・ビッグ",
-    "foodCategory": "お菓子",
-    "summary": "トップバリュ ベストプライス｜税抜¥85（税込目安¥91）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/23",
-    "purchasedDates": [
-      "2026/12/23"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/23",
-    "maker": "",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
-  },
-  {
-    "id": "ing-70",
-    "title": "無限エビ",
-    "store": "ザ・ビッグ",
-    "foodCategory": "お菓子",
-    "summary": "亀田製菓｜税抜¥157（税込目安¥169）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/23",
-    "purchasedDates": [
-      "2026/12/23"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/23",
-    "maker": "",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
-  },
-  {
-    "id": "ing-71",
-    "title": "雪の宿 サラダ",
-    "store": "ザ・ビッグ",
-    "foodCategory": "お菓子",
-    "summary": "三幸製菓｜税抜¥197（税込目安¥212）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/23",
-    "purchasedDates": [
-      "2026/12/23"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/23",
-    "maker": "",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
-  },
-  {
-    "id": "ing-72",
-    "title": "トップバリュ ベストプライス ポテトチップス うすしお味",
-    "store": "ザ・ビッグ",
-    "foodCategory": "お菓子",
-    "summary": "トップバリュ ベストプライス｜税抜¥85（税込目安¥91）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/23",
-    "purchasedDates": [
-      "2026/12/23"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/23",
-    "maker": "",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
   },
   {
     "id": "ing-77",
@@ -1192,24 +1257,6 @@
     "edited": true
   },
   {
-    "id": "ing-73",
-    "title": "トップバリュ ベストプライス ひとくちチョコレート",
-    "store": "ザ・ビッグ",
-    "foodCategory": "お菓子",
-    "summary": "トップバリュ ベストプライス｜税抜¥257（税込目安¥277）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/15",
-    "purchasedDates": [
-      "2026/12/15"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/15",
-    "maker": "",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
-  },
-  {
     "id": "ing-79",
     "title": "トップバリュ ベストプライス ラベルレス天然水（ケース）",
     "store": "ザ・ビッグ",
@@ -1461,60 +1508,6 @@
     "edited": true
   },
   {
-    "id": "ing-74",
-    "title": "トップバリュ ベストプライス ポテトチップス コンソメ味",
-    "store": "ザ・ビッグ",
-    "foodCategory": "お菓子",
-    "summary": "トップバリュ ベストプライス｜税抜¥85（税込目安¥91）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/01",
-    "maker": "",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
-  },
-  {
-    "id": "ing-75",
-    "title": "トップバリュ ベストプライス ポテトチップス サワークリーム味",
-    "store": "ザ・ビッグ",
-    "foodCategory": "お菓子",
-    "summary": "トップバリュ ベストプライス｜税抜¥97（税込目安¥104）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/01",
-    "maker": "",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
-  },
-  {
-    "id": "ing-76",
-    "title": "トップバリュ ベストプライス 半生ミックス 245g",
-    "store": "ザ・ビッグ",
-    "foodCategory": "お菓子",
-    "summary": "トップバリュ ベストプライス｜税抜¥327（税込目安¥353）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/01",
-    "maker": "",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
-  },
-  {
     "id": "ing-81",
     "title": "炭酸水",
     "store": "ザ・ビッグ",
@@ -1743,5 +1736,25 @@
     "price": "",
     "cookingTip": "",
     "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-76",
+    "title": "トップバリュ ベストプライス 半生ミックス 245g",
+    "store": "ザ・ビッグ",
+    "foodCategory": "お菓子",
+    "summary": "トップバリュ ベストプライス｜税抜¥327（税込目安¥353）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "お休み中",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "妻が大好きなお菓子です。沢山入っていて安いです。ダイエットのためお休み中",
+    "relatedRecipeIds": [],
+    "edited": true,
+    "cookingTipManualFlag": "要AI要約"
   }
 ]
