@@ -1280,6 +1280,53 @@
       .map((e) => e.item);
   }
 
+  function extractIngredientPriceSig(price, summary) {
+    const pDigits = String(price || "").trim().replace(/[^\d]/g, "");
+    if (pDigits) return pDigits;
+    const matches = String(summary || "").trim().match(/[¥￥]\s*[\d,]+/g);
+    if (matches && matches.length > 0) {
+      return matches.map((m) => m.replace(/[^\d]/g, "")).join("|");
+    }
+    return "";
+  }
+
+  function normalizeIngredientMatchKey(store, title) {
+    const norm = (v) =>
+      String(v || "")
+        .normalize("NFKC")
+        .toLowerCase()
+        .replace(/[\s　]+/g, "");
+    return `${norm(store || "ザ・ビッグ")}::${norm(title)}`;
+  }
+
+  function getIngredientIdNum(id) {
+    const s = String(id || "").trim();
+    const m = s.match(/^ing-(\d+)$/);
+    if (m) return Number(m[1]);
+    const localMatch = s.match(/^ing-local-(\d+)$/);
+    if (localMatch) return 1000000000 + Number(localMatch[1]);
+    return 0;
+  }
+
+  function sortIngredientsByRegisteredOrder(items) {
+    return (items || [])
+      .map((item, idx) => ({ item, idx }))
+      .sort((a, b) => {
+        const ta = a.item && a.item.priceChanged === true && a.item.priceChangedAt
+          ? Date.parse(a.item.priceChangedAt) || 0
+          : 0;
+        const tb = b.item && b.item.priceChanged === true && b.item.priceChangedAt
+          ? Date.parse(b.item.priceChangedAt) || 0
+          : 0;
+        if (ta !== tb) return tb - ta;
+        const na = getIngredientIdNum(a.item && a.item.id);
+        const nb = getIngredientIdNum(b.item && b.item.id);
+        if (na !== nb) return nb - na;
+        return a.idx - b.idx;
+      })
+      .map((e) => e.item);
+  }
+
   function getRecipeLookupMap() {
     const map = new Map();
     getItems("recipes").forEach((r) => {
@@ -1333,6 +1380,7 @@
     const summary = String(item.summary || "");
     const maker = String(item.maker || "");
     const isEdited = Boolean(item.edited === true);
+    const isPriceChanged = Boolean(item.priceChanged === true);
     const isSaving = ingEditorState.savingIds.has(id) || ingEditorState.bulkSaving;
 
     const freqButtonsHtml = INGREDIENT_FREQUENCIES.map((opt) => {
@@ -1351,6 +1399,21 @@
       .map(([rid, rtitle]) => `<option value="${escapeHtml(rid)}">${escapeHtml(rid)}：${escapeHtml(rtitle)}</option>`)
       .join("");
 
+    const priceChangedRowHtml = isPriceChanged
+      ? `
+        <div class="ing-qe-edited-row">
+          <span class="ing-qe-label">金額変更バッジ</span>
+          <button
+            type="button"
+            class="ing-qe-price-toggle is-on"
+            data-ing-qe-price-toggle
+            aria-pressed="true"
+          >金額変更（ON）</button>
+          <input type="hidden" data-ing-qe-field="priceChanged" value="true">
+        </div>
+      `
+      : `<input type="hidden" data-ing-qe-field="priceChanged" value="">`;
+
     return `
       <div class="ing-qe" data-ing-qe-card="${escapeHtml(id)}">
         <div class="ing-qe-edited-row">
@@ -1363,6 +1426,7 @@
           >${isEdited ? "✓ 編集済み（ON）" : "未編集（OFF）"}</button>
           <input type="hidden" data-ing-qe-field="edited" value="${isEdited ? "true" : "false"}">
         </div>
+        ${priceChangedRowHtml}
 
         <div class="ing-qe-row">
           <span class="ing-qe-label">購入頻度</span>
@@ -1503,6 +1567,7 @@
     const summary = (item.summary && String(item.summary).trim()) || "";
     const freq = getIngredientFrequency(item);
     const isEdited = Boolean(item.edited === true);
+    const isPriceChanged = Boolean(item.priceChanged === true);
     const isDirty = IS_STAGING_ENV && ingEditorState.active && ingEditorState.dirtyIds.has(id);
     const cookingTip = (item.cookingTip && String(item.cookingTip).trim()) || "";
     const relatedIds = Array.isArray(item.relatedRecipeIds)
@@ -1516,6 +1581,7 @@
         ${maker ? `<span class="ing-card-maker">${escapeHtml(maker)}</span><span class="ing-card-meta-sep" aria-hidden="true">·</span>` : ""}
         <span class="tag-label tag-label--sm">${escapeHtml(foodCategory)}</span>
         ${freq === "★よく買う" ? `<span class="ing-freq-badge ing-freq-badge--star">★よく買う</span>` : ""}
+        ${IS_STAGING_ENV && isPriceChanged ? `<span class="ing-price-changed-badge" data-ing-price-changed-badge>金額変更</span>` : ""}
         ${IS_STAGING_ENV && ingEditorState.active && isEdited ? `<span class="ing-edited-badge" data-ing-edited-badge>✓ 編集済み</span>` : ""}
         ${isDirty ? `<span class="ing-dirty-badge" data-ing-dirty-badge>未保存</span>` : ""}
       </div>
@@ -1681,6 +1747,41 @@
     }
 
     return blocks.join("") + renderBulkSaveBar();
+  }
+
+  function renderIngredientsRegisteredList(items) {
+    if (!IS_STAGING_ENV) return "";
+    if (!Array.isArray(items) || items.length === 0) {
+      return `<div class="empty-state">食材データがありません。</div>`;
+    }
+    const visibleItems = items.filter((it) => !isIngredientHidden(it));
+    const hiddenItems = items.filter((it) => isIngredientHidden(it));
+    const sorted = sortIngredientsByRegisteredOrder(visibleItems);
+    const recipeMap = getRecipeLookupMap();
+
+    let html = "";
+    if (sorted.length > 0) {
+      html += `<div class="ing-list">${sorted.map((item) => renderIngredientCard(item, recipeMap, true)).join("")}</div>`;
+    } else {
+      html += `<div class="empty-state">表示中の食材がありません。</div>`;
+    }
+
+    if (ingEditorState.active && hiddenItems.length > 0) {
+      html += `
+        <section class="ing-purchase-group ing-purchase-group--hidden" aria-label="非表示中の食材">
+          <div class="ing-purchase-group-head">
+            <h2 class="ing-purchase-group-title">
+              <span class="ing-purchase-group-dot" aria-hidden="true"></span>
+              <span>非表示中の食材（編集モードのみ表示）</span>
+            </h2>
+            <span class="ing-purchase-group-count">${hiddenItems.length}件</span>
+          </div>
+          <div class="ing-list">${hiddenItems.map((item) => renderHiddenIngredientCard(item)).join("")}</div>
+        </section>
+      `;
+    }
+
+    return html + renderBulkSaveBar();
   }
 
   function getHaulPreviewItems(haul, limit = 4) {
@@ -2257,6 +2358,22 @@
             <section aria-labelledby="ing-food-index-heading" style="margin-top: 28px;">
               <h2 id="ing-food-index-heading" class="section-heading">食材カテゴリー別・絞り込み検索</h2>
               <ul class="category-list">${foodCatRowsHtml}</ul>
+            </section>
+          `
+          : ""
+      }
+
+      ${
+        IS_STAGING_ENV && allItems.length > 0
+          ? `
+            <section class="ing-registered-all-section" aria-labelledby="ing-registered-all-heading">
+              <div class="ing-registered-all-head">
+                <h2 id="ing-registered-all-heading" class="section-heading">すべての食材（登録順）</h2>
+                <span class="ing-registered-all-count">全${visibleItems.length}件</span>
+              </div>
+              <p class="ing-registered-all-note">新しい登録・金額変更があった商品ほど上に表示されます（試験環境のみ）</p>
+              ${renderIngredientsEditToolbar("")}
+              ${renderIngredientsRegisteredList(allItems)}
             </section>
           `
           : ""
@@ -5427,26 +5544,67 @@
           }
           try {
             let assignedId = `ing-local-${Date.now()}`;
+            let gasRes = null;
             if (!ingEditorState.previewOnly) {
-              const res = await postIngredientsToGas({
+              gasRes = await postIngredientsToGas({
                 mode: "ingredients_add",
                 passcode: getStagingIngPasscode(),
                 item: newItem,
               });
-              if (res && res.id) assignedId = res.id;
+              if (gasRes && gasRes.id) assignedId = gasRes.id;
             }
             const current = getItems("ingredients");
-            state.categoryData.ingredients = sortIngredientsBySpec([
-              ...current,
-              { ...newItem, id: assignedId, lastPurchased: newItem.lastBoughtDate },
-            ]);
+            const targetKey = normalizeIngredientMatchKey(newItem.store, newItem.title);
+            const matchedIdx = current.findIndex(
+              (entry) => normalizeIngredientMatchKey(entry.store, entry.title) === targetKey
+            );
+
+            let toastMsg = "";
+            if (matchedIdx !== -1) {
+              const prev = current[matchedIdx];
+              const prevSig = extractIngredientPriceSig(prev.price, prev.summary);
+              const nextPrice = newItem.price || String(prev.price || "").trim();
+              const nextSummary = newItem.summary || String(prev.summary || "").trim();
+              const nextSig = extractIngredientPriceSig(nextPrice, nextSummary);
+              const isPriceDiff = Boolean(
+                (gasRes && gasRes.priceChanged) || (nextSig && prevSig !== nextSig)
+              );
+              const nowIso = (gasRes && gasRes.priceChangedAt) || new Date().toISOString();
+              const merged = {
+                ...prev,
+                maker: newItem.maker || prev.maker || "",
+                foodCategory: newItem.foodCategory || prev.foodCategory || "その他",
+                price: nextPrice,
+                summary: nextSummary,
+                frequency: newItem.frequency || prev.frequency || "★よく買う",
+                lastBoughtDate: newItem.lastBoughtDate || prev.lastBoughtDate || "",
+                lastPurchased: newItem.lastBoughtDate || prev.lastPurchased || "",
+                cookingTip: newItem.cookingTip || prev.cookingTip || "",
+              };
+              delete merged.hidden;
+              if (isPriceDiff) {
+                merged.priceChanged = true;
+                merged.priceChangedAt = nowIso;
+              }
+              const nextList = current.map((it, i) => (i === matchedIdx ? merged : it));
+              state.categoryData.ingredients = sortIngredientsBySpec(nextList);
+              toastMsg =
+                (gasRes && gasRes.message) ||
+                (isPriceDiff
+                  ? `既存商品「${newItem.title}」の金額変更として更新しました（登録順も先頭へ移動）`
+                  : `既存商品「${newItem.title}」の情報を更新しました`);
+            } else {
+              state.categoryData.ingredients = sortIngredientsBySpec([
+                ...current,
+                { ...newItem, id: assignedId, lastPurchased: newItem.lastBoughtDate },
+              ]);
+              toastMsg = ingEditorState.previewOnly
+                ? `「${newItem.title}」をプレビューへ追加しました`
+                : (gasRes && gasRes.message) || `「${newItem.title}」をスプレッドシート＆試験サイトへ追加しました`;
+            }
             closeIngEditorModal();
             render();
-            showToast(
-              ingEditorState.previewOnly
-                ? `「${newItem.title}」をプレビューへ追加しました`
-                : `「${newItem.title}」をスプレッドシート＆試験サイトへ追加しました`
-            );
+            showToast(toastMsg);
           } catch (err) {
             showToast(err && err.message ? err.message : "追加に失敗しました");
             if (btn) {
@@ -5529,6 +5687,23 @@
         const makerChanged = maker !== prevMaker;
         const price = (card.querySelector('[data-ing-qe-field="price"]')?.value || "").trim();
         const summary = (card.querySelector('[data-ing-qe-field="summary"]')?.value || "").trim();
+        const prevPriceSig = extractIngredientPriceSig(targetItem.price, targetItem.summary);
+        const nextPriceSig = extractIngredientPriceSig(price, summary);
+        const detectedPriceDiff = Boolean(prevPriceSig && nextPriceSig && prevPriceSig !== nextPriceSig);
+        const priceChangedFieldVal = (card.querySelector('[data-ing-qe-field="priceChanged"]')?.value || "").trim();
+        let nextPriceChanged = Boolean(targetItem.priceChanged === true);
+        let nextPriceChangedAt = String(targetItem.priceChangedAt || "").trim();
+        if (detectedPriceDiff) {
+          nextPriceChanged = true;
+          nextPriceChangedAt = new Date().toISOString();
+        } else if (priceChangedFieldVal === "false") {
+          nextPriceChanged = false;
+          nextPriceChangedAt = "";
+        } else if (priceChangedFieldVal === "true") {
+          nextPriceChanged = true;
+          if (!nextPriceChangedAt) nextPriceChangedAt = new Date().toISOString();
+        }
+
         const edited = (card.querySelector('[data-ing-qe-field="edited"]')?.value || "false") === "true";
         const needsAiReview = (cookingTipChanged && Boolean(cookingTip)) || titleChanged || makerChanged;
         const nextManualFlag = needsAiReview
@@ -5553,6 +5728,13 @@
         if (!edited) {
           delete updatedItem.edited;
         }
+        if (nextPriceChanged) {
+          updatedItem.priceChanged = true;
+          updatedItem.priceChangedAt = nextPriceChangedAt;
+        } else {
+          delete updatedItem.priceChanged;
+          delete updatedItem.priceChangedAt;
+        }
         if (nextManualFlag) {
           updatedItem.cookingTipManualFlag = nextManualFlag;
         } else {
@@ -5566,7 +5748,12 @@
             titleChanged,
             makerChanged,
             needsAiReview,
-            item: { ...updatedItem, edited },
+            item: {
+              ...updatedItem,
+              edited,
+              priceChanged: nextPriceChanged,
+              priceChangedAt: nextPriceChangedAt,
+            },
           },
         };
       }
@@ -5667,6 +5854,21 @@
             editedToggleBtn.classList.toggle("is-on", nextOn);
             editedToggleBtn.setAttribute("aria-pressed", nextOn ? "true" : "false");
             editedToggleBtn.textContent = nextOn ? "✓ 編集済み（ON）" : "未編集（OFF）";
+            markIngCardDirty(card, false);
+          }
+          return;
+        }
+
+        const priceToggleBtn = event.target.closest("[data-ing-qe-price-toggle]");
+        if (priceToggleBtn && IS_STAGING_ENV) {
+          const card = priceToggleBtn.closest("[data-ing-qe-card]");
+          if (card) {
+            const hidden = card.querySelector('[data-ing-qe-field="priceChanged"]');
+            const nextOn = !(hidden && hidden.value === "true");
+            if (hidden) hidden.value = nextOn ? "true" : "false";
+            priceToggleBtn.classList.toggle("is-on", nextOn);
+            priceToggleBtn.setAttribute("aria-pressed", nextOn ? "true" : "false");
+            priceToggleBtn.textContent = nextOn ? "金額変更（ON）" : "金額変更（OFF）";
             markIngCardDirty(card, false);
           }
           return;

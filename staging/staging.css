@@ -759,4 +759,72 @@
   cursor: wait;
 }
 
+/* 試験環境限定：金額変更バッジ ＆ 我が家の食材トップ 登録順全件セクション */
+.ing-price-changed-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background-color: rgba(196, 114, 54, 0.16);
+  border: 1px solid rgba(196, 114, 54, 0.45);
+  color: #9A4E1A;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
 
+.ing-qe-price-toggle {
+  appearance: none;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(80, 84, 86, 0.3);
+  background-color: #F4F4F2;
+  color: var(--text-sub, #505456);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ing-qe-price-toggle.is-on {
+  background-color: #C47236;
+  border-color: #C47236;
+  color: #FFFFFF;
+}
+
+.ing-registered-all-section {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.ing-registered-all-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ing-registered-all-head .section-heading {
+  margin: 0;
+}
+
+.ing-registered-all-count {
+  flex-shrink: 0;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-sub, #505456);
+  white-space: nowrap;
+}
+
+.ing-registered-all-note {
+  margin: 0 0 14px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-sub, #505456);
+}
