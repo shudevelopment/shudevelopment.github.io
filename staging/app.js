@@ -1463,21 +1463,37 @@
       `
       : "";
 
+    const renderRecipeChip = (rid) => {
+      const rtitle = recipeMap.get(rid) || rid;
+      return `
+        <a href="#/item/recipes/${encodeURIComponent(rid)}" class="ing-recipe-chip">
+          <span class="ing-recipe-chip-text">この食材のレシピ：${escapeHtml(rtitle)}</span>
+          <span class="ing-recipe-chip-arrow" aria-hidden="true">→</span>
+        </a>
+      `;
+    };
+
+    const VISIBLE_RECIPE_LIMIT = 3;
+    const primaryRecipeIds = relatedIds.slice(0, VISIBLE_RECIPE_LIMIT);
+    const extraRecipeIds = relatedIds.slice(VISIBLE_RECIPE_LIMIT);
+
     const recipeChipsHtml =
       relatedIds.length > 0
         ? `
           <div class="ing-related-recipes">
-            ${relatedIds
-              .map((rid) => {
-                const rtitle = recipeMap.get(rid) || rid;
-                return `
-                  <a href="#/item/recipes/${encodeURIComponent(rid)}" class="ing-recipe-chip">
-                    <span class="ing-recipe-chip-text">この食材のレシピ：${escapeHtml(rtitle)}</span>
-                    <span class="ing-recipe-chip-arrow" aria-hidden="true">→</span>
-                  </a>
-                `;
-              })
-              .join("")}
+            ${primaryRecipeIds.map(renderRecipeChip).join("")}
+            ${
+              extraRecipeIds.length > 0
+                ? `
+                  <details class="ing-related-more">
+                    <summary class="ing-related-more-summary">ほか ${extraRecipeIds.length}件のレシピを見る</summary>
+                    <div class="ing-related-more-list">
+                      ${extraRecipeIds.map(renderRecipeChip).join("")}
+                    </div>
+                  </details>
+                `
+                : ""
+            }
           </div>
         `
         : "";
