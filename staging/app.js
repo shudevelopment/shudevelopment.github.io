@@ -1467,7 +1467,7 @@
       const rtitle = recipeMap.get(rid) || rid;
       return `
         <a href="#/item/recipes/${encodeURIComponent(rid)}" class="ing-recipe-chip">
-          <span class="ing-recipe-chip-text">この食材のレシピ：${escapeHtml(rtitle)}</span>
+          <span class="ing-recipe-chip-text">${escapeHtml(rtitle)}</span>
           <span class="ing-recipe-chip-arrow" aria-hidden="true">→</span>
         </a>
       `;
@@ -1481,7 +1481,10 @@
       relatedIds.length > 0
         ? `
           <div class="ing-related-recipes">
-            ${primaryRecipeIds.map(renderRecipeChip).join("")}
+            <div class="ing-related-recipes-label">この食材のレシピ</div>
+            <div class="ing-related-recipes-list">
+              ${primaryRecipeIds.map(renderRecipeChip).join("")}
+            </div>
             ${
               extraRecipeIds.length > 0
                 ? `
