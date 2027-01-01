@@ -417,10 +417,11 @@
     "lastBoughtDate": "2026/12/23",
     "maker": "",
     "price": "",
-    "cookingTip": "食べやすい大きさに切ってスンドゥブで煮込むと、牡蠣やしじみの出汁と合わさって甘みが引き立ちます。",
+    "cookingTip": "鍋やステーキの付け合せなどに最適です。\n白髪ネギにして丼ぶりの上に乗せるのも良いですね。",
     "relatedRecipeIds": [
       "recipe-19"
-    ]
+    ],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-22",
