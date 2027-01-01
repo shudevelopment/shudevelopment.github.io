@@ -735,6 +735,30 @@
     "cookingTipManualFlag": "要AI要約"
   },
   {
+    "id": "ing-67",
+    "title": "レモン果汁",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "税抜¥97（税込目安¥104）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "オリーブオイル・砂糖・塩と合わせるカプリ風ドレッシングや、ねぎ塩豚しゃぶの特製塩ダレなど、さっぱり仕上げたい料理の要です。",
+    "relatedRecipeIds": [
+      "recipe-48",
+      "recipe-44",
+      "recipe-22",
+      "recipe-09",
+      "recipe-02"
+    ]
+  },
+  {
     "id": "ing-21",
     "title": "白ねぎ（束）",
     "store": "ザ・ビッグ",
@@ -1416,30 +1440,6 @@
     "cookingTip": "",
     "relatedRecipeIds": [],
     "cookingTipManualFlag": "要AI要約"
-  },
-  {
-    "id": "ing-67",
-    "title": "レモン果汁",
-    "store": "ザ・ビッグ",
-    "foodCategory": "調味料・だし",
-    "summary": "税抜¥97（税込目安¥104）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/01",
-    "maker": "",
-    "price": "",
-    "cookingTip": "オリーブオイル・砂糖・塩と合わせるカプリ風ドレッシングや、ねぎ塩豚しゃぶの特製塩ダレなど、さっぱり仕上げたい料理の要です。",
-    "relatedRecipeIds": [
-      "recipe-48",
-      "recipe-44",
-      "recipe-22",
-      "recipe-09",
-      "recipe-02"
-    ]
   },
   {
     "id": "ing-74",
