@@ -542,4 +542,221 @@
   cursor: pointer;
 }
 
+/* 編集済みバッジ・未保存ハイライト・編集済みON/OFFトグル */
+.ing-edited-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background-color: rgba(93, 122, 104, 0.16);
+  border: 1px solid rgba(93, 122, 104, 0.38);
+  color: #3D5A47;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.ing-dirty-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background-color: #C47236;
+  color: #FFFFFF;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.ing-card--dirty {
+  box-shadow: 0 0 0 2px rgba(196, 114, 54, 0.45);
+}
+
+.ing-qe-edited-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background-color: rgba(231, 231, 229, 0.7);
+  border: 1px solid rgba(80, 84, 86, 0.18);
+}
+
+.ing-qe-edited-toggle {
+  appearance: none;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(80, 84, 86, 0.3);
+  background-color: #F4F4F2;
+  color: var(--text-sub, #505456);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ing-qe-edited-toggle.is-on {
+  background-color: #5D7A68;
+  border-color: #5D7A68;
+  color: #FFFFFF;
+}
+
+/* 複数件まとめて保存 フローティングバー */
+.ing-bulk-save-bar {
+  position: sticky;
+  bottom: 12px;
+  z-index: 45;
+  margin-top: 20px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: rgba(80, 84, 86, 0.96);
+  color: #FFFFFF;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ing-bulk-save-status {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  min-width: 0;
+}
+
+.ing-bulk-save-btn {
+  flex-shrink: 0;
+  appearance: none;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 7px;
+  background-color: #C47236;
+  color: #FFFFFF;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ing-bulk-save-btn:disabled {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.65);
+  cursor: default;
+}
+
+/* レシピ詳細最下部：試験環境限定の登録食材管理パネル */
+.recipe-staging-ings {
+  margin-top: 28px;
+  padding: 16px 14px;
+  border-radius: 10px;
+  background-color: var(--surface, #DBDBDA);
+  border: 1px dashed rgba(180, 83, 9, 0.45);
+}
+
+.recipe-staging-ings-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.recipe-staging-ings-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text, #505456);
+}
+
+.recipe-staging-ings-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recipe-staging-ing-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background-color: var(--bg, #E7E7E5);
+  border: 1px solid rgba(80, 84, 86, 0.16);
+}
+
+.recipe-staging-ing-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.recipe-staging-ing-meta {
+  font-size: 11px;
+  color: var(--text-sub, #505456);
+  margin-bottom: 2px;
+}
+
+.recipe-staging-ing-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text, #505456);
+  text-decoration: none;
+  display: inline-block;
+  overflow-wrap: anywhere;
+}
+
+.recipe-staging-ing-remove {
+  flex-shrink: 0;
+  appearance: none;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(80, 84, 86, 0.28);
+  background-color: transparent;
+  color: var(--text-sub, #505456);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.recipe-staging-ing-add {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(80, 84, 86, 0.22);
+}
+
+.recipe-staging-ing-add-btn {
+  appearance: none;
+  width: 100%;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: #C47236;
+  color: #FFFFFF;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.recipe-staging-ing-add-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 

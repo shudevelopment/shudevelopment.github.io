@@ -1215,6 +1215,8 @@
     active: IS_STAGING_ENV && localStorage.getItem(STAGING_ING_STORAGE_KEYS.editMode) === "1",
     previewOnly: IS_STAGING_ENV && localStorage.getItem(STAGING_ING_STORAGE_KEYS.previewMode) === "1",
     savingIds: new Set(),
+    dirtyIds: new Set(),
+    bulkSaving: false,
   };
 
   function getStagingIngGasUrl() {
@@ -1330,7 +1332,8 @@
     const price = String(item.price || "");
     const summary = String(item.summary || "");
     const maker = String(item.maker || "");
-    const isSaving = ingEditorState.savingIds.has(id);
+    const isEdited = Boolean(item.edited === true);
+    const isSaving = ingEditorState.savingIds.has(id) || ingEditorState.bulkSaving;
 
     const freqButtonsHtml = INGREDIENT_FREQUENCIES.map((opt) => {
       const isActive = freq === opt;
@@ -1350,6 +1353,17 @@
 
     return `
       <div class="ing-qe" data-ing-qe-card="${escapeHtml(id)}">
+        <div class="ing-qe-edited-row">
+          <span class="ing-qe-label">編集ステータス</span>
+          <button
+            type="button"
+            class="ing-qe-edited-toggle${isEdited ? " is-on" : ""}"
+            data-ing-qe-edited-toggle
+            aria-pressed="${isEdited ? "true" : "false"}"
+          >${isEdited ? "✓ 編集済み（ON）" : "未編集（OFF）"}</button>
+          <input type="hidden" data-ing-qe-field="edited" value="${isEdited ? "true" : "false"}">
+        </div>
+
         <div class="ing-qe-row">
           <span class="ing-qe-label">購入頻度</span>
           <div class="ing-qe-freq-group" role="group" aria-label="購入頻度">
@@ -1429,7 +1443,7 @@
             class="ing-qe-save-btn"
             data-ing-qe-save="${escapeHtml(id)}"
             ${isSaving ? "disabled" : ""}
-          >${isSaving ? "保存中..." : "保存して反映"}</button>
+          >${isSaving ? "保存中..." : "この1件だけ保存"}</button>
           <button
             type="button"
             class="ing-qe-hide-btn"
@@ -1480,6 +1494,7 @@
   }
 
   function renderIngredientCard(item, recipeMap = getRecipeLookupMap(), showStore = false) {
+    const id = String(item.id || "");
     const title = getItemTitle(item);
     const maker = (item.maker && String(item.maker).trim()) || "";
     const store = getIngredientStore(item);
@@ -1487,7 +1502,8 @@
     const price = (item.price && String(item.price).trim()) || "";
     const summary = (item.summary && String(item.summary).trim()) || "";
     const freq = getIngredientFrequency(item);
-    const lastBought = getIngredientLastBoughtDate(item);
+    const isEdited = Boolean(item.edited === true);
+    const isDirty = IS_STAGING_ENV && ingEditorState.active && ingEditorState.dirtyIds.has(id);
     const cookingTip = (item.cookingTip && String(item.cookingTip).trim()) || "";
     const relatedIds = Array.isArray(item.relatedRecipeIds)
       ? item.relatedRecipeIds.map((v) => String(v || "").trim()).filter(Boolean)
@@ -1500,6 +1516,8 @@
         ${maker ? `<span class="ing-card-maker">${escapeHtml(maker)}</span><span class="ing-card-meta-sep" aria-hidden="true">·</span>` : ""}
         <span class="tag-label tag-label--sm">${escapeHtml(foodCategory)}</span>
         ${freq === "★よく買う" ? `<span class="ing-freq-badge ing-freq-badge--star">★よく買う</span>` : ""}
+        ${IS_STAGING_ENV && ingEditorState.active && isEdited ? `<span class="ing-edited-badge" data-ing-edited-badge>✓ 編集済み</span>` : ""}
+        ${isDirty ? `<span class="ing-dirty-badge" data-ing-dirty-badge>未保存</span>` : ""}
       </div>
     `;
 
@@ -1558,7 +1576,7 @@
           : "";
 
     return `
-      <article class="ing-card${cardFreqClass}" data-ing-id="${escapeHtml(item.id || "")}">
+      <article class="ing-card${cardFreqClass}${isDirty ? " ing-card--dirty" : ""}" data-ing-id="${escapeHtml(id)}">
         ${topBadgesHtml}
         <div class="ing-card-head">
           <div class="ing-card-main">
@@ -1572,6 +1590,26 @@
         ${links.length > 0 ? `<div class="ing-card-actions ing-card-actions--bottom">${renderAffiliateButtons(links, true)}</div>` : ""}
         ${renderIngredientQuickEditor(item, recipeMap)}
       </article>
+    `;
+  }
+
+  function renderBulkSaveBar() {
+    if (!IS_STAGING_ENV || !ingEditorState.active) return "";
+    const count = ingEditorState.dirtyIds.size;
+    const isSaving = ingEditorState.bulkSaving;
+    return `
+      <div class="ing-bulk-save-bar" id="ing-bulk-save-bar">
+        <span class="ing-bulk-save-status" id="ing-bulk-save-status">
+          ${count > 0 ? `未保存の変更：${count}件` : "複数件編集してまとめて保存できます"}
+        </span>
+        <button
+          type="button"
+          class="ing-bulk-save-btn"
+          id="ing-bulk-save-btn"
+          data-ing-bulk-save
+          ${count === 0 || isSaving ? "disabled" : ""}
+        >${isSaving ? "一括保存中..." : `まとめて保存（${count}件）`}</button>
+      </div>
     `;
   }
 
@@ -1642,7 +1680,7 @@
       return `<div class="empty-state">表示中の食材がありません。</div>`;
     }
 
-    return blocks.join("");
+    return blocks.join("") + renderBulkSaveBar();
   }
 
   function getHaulPreviewItems(haul, limit = 4) {
@@ -2985,7 +3023,83 @@
         ${tipsHtml}
 
         ${usedGearHtml}
+
+        ${renderRecipeLinkedIngredientsStagingSection(recipe)}
       </article>
+    `;
+  }
+
+  function renderRecipeLinkedIngredientsStagingSection(recipe) {
+    if (!IS_STAGING_ENV || !recipe || !recipe.id) return "";
+    const recipeId = String(recipe.id);
+    const allIngs = getItems("ingredients").filter((it) => !isIngredientHidden(it));
+    const linked = allIngs.filter(
+      (it) => Array.isArray(it.relatedRecipeIds) && it.relatedRecipeIds.includes(recipeId)
+    );
+    const linkedIds = new Set(linked.map((it) => String(it.id || "")));
+    const unlinked = allIngs.filter((it) => !linkedIds.has(String(it.id || "")));
+
+    const linkedListHtml =
+      linked.length > 0
+        ? `
+          <ul class="recipe-staging-ings-list">
+            ${linked
+              .map((it) => {
+                const store = getIngredientStore(it);
+                const fc = getIngredientFoodCategory(it);
+                const title = getItemTitle(it);
+                return `
+                  <li class="recipe-staging-ing-row">
+                    <div class="recipe-staging-ing-info">
+                      <div class="recipe-staging-ing-meta">${escapeHtml(store)} · ${escapeHtml(fc)}</div>
+                      <a href="#/category/ingredients/${encodeURIComponent(store)}/${encodeURIComponent(fc)}" class="recipe-staging-ing-name">${escapeHtml(title)}</a>
+                    </div>
+                    <button
+                      type="button"
+                      class="recipe-staging-ing-remove"
+                      data-recipe-unlink-ing="${escapeHtml(it.id || "")}"
+                      data-recipe-id="${escapeHtml(recipeId)}"
+                    >解除</button>
+                  </li>
+                `;
+              })
+              .join("")}
+          </ul>
+        `
+        : `<p class="ing-modal-desc" style="margin-bottom: 12px;">まだこのレシピに紐づけられている食材はありません。</p>`;
+
+    const optionsHtml = unlinked
+      .map((it) => {
+        const store = getIngredientStore(it);
+        const fc = getIngredientFoodCategory(it);
+        const title = getItemTitle(it);
+        return `<option value="${escapeHtml(it.id || "")}">${escapeHtml(store)}｜${escapeHtml(fc)}｜${escapeHtml(title)}</option>`;
+      })
+      .join("");
+
+    return `
+      <section class="recipe-staging-ings" aria-labelledby="recipe-staging-ings-heading">
+        <div class="recipe-staging-ings-head">
+          <h2 id="recipe-staging-ings-heading" class="recipe-staging-ings-title">このレシピに登録されている食材（${linked.length}件）</h2>
+          <span class="roadmap-sub-badge">試験環境のみ表示</span>
+        </div>
+
+        ${linkedListHtml}
+
+        <div class="recipe-staging-ing-add">
+          <label class="ing-qe-label" for="recipe-add-ing-select">食材を手動で追加登録</label>
+          <select id="recipe-add-ing-select" class="ing-qe-select" data-recipe-add-ing-select>
+            <option value="">食材を選択してください（未登録 ${unlinked.length}件）</option>
+            ${optionsHtml}
+          </select>
+          <button
+            type="button"
+            class="recipe-staging-ing-add-btn"
+            data-recipe-link-ing-btn
+            data-recipe-id="${escapeHtml(recipeId)}"
+          >＋ このレシピへ食材を登録</button>
+        </div>
+      </section>
     `;
   }
 
@@ -5244,6 +5358,118 @@
     }
 
     if (els.appMain) {
+      function syncBulkSaveBarUi() {
+        const count = ingEditorState.dirtyIds.size;
+        const statusEl = document.getElementById("ing-bulk-save-status");
+        const btnEl = document.getElementById("ing-bulk-save-btn");
+        if (statusEl) {
+          statusEl.textContent = count > 0
+            ? `未保存の変更：${count}件`
+            : "複数件編集してまとめて保存できます";
+        }
+        if (btnEl) {
+          btnEl.disabled = count === 0 || ingEditorState.bulkSaving;
+          btnEl.textContent = ingEditorState.bulkSaving
+            ? "一括保存中..."
+            : `まとめて保存（${count}件）`;
+        }
+      }
+
+      function markIngCardDirty(card, autoTurnOnEdited = true) {
+        if (!card || !IS_STAGING_ENV) return;
+        const id = card.getAttribute("data-ing-qe-card") || "";
+        if (!id) return;
+        ingEditorState.dirtyIds.add(id);
+
+        if (autoTurnOnEdited) {
+          const editedInput = card.querySelector('[data-ing-qe-field="edited"]');
+          const editedBtn = card.querySelector("[data-ing-qe-edited-toggle]");
+          if (editedInput && editedInput.value !== "true") {
+            editedInput.value = "true";
+            if (editedBtn) {
+              editedBtn.classList.add("is-on");
+              editedBtn.setAttribute("aria-pressed", "true");
+              editedBtn.textContent = "✓ 編集済み（ON）";
+            }
+          }
+        }
+
+        const article = card.closest(".ing-card");
+        if (article) {
+          article.classList.add("ing-card--dirty");
+          const meta = article.querySelector(".ing-card-meta");
+          if (meta && !meta.querySelector("[data-ing-dirty-badge]")) {
+            const badge = document.createElement("span");
+            badge.className = "ing-dirty-badge";
+            badge.setAttribute("data-ing-dirty-badge", "");
+            badge.textContent = "未保存";
+            meta.appendChild(badge);
+          }
+        }
+        syncBulkSaveBarUi();
+      }
+
+      function collectIngCardPayload(card, targetItem) {
+        const frequency = (card.querySelector('[data-ing-qe-field="frequency"]')?.value || "たまに買う").trim();
+        const lastBoughtDate = formatDateIsoToSlash(card.querySelector('[data-ing-qe-field="lastBoughtDate"]')?.value || "");
+        const cookingTip = (card.querySelector('[data-ing-qe-field="cookingTip"]')?.value || "").trim();
+        const prevCookingTip = String(targetItem.cookingTip || "").trim();
+        const cookingTipChanged = cookingTip !== prevCookingTip;
+        const relatedRecipeIds = (card.querySelector('[data-ing-qe-field="relatedRecipeIds"]')?.value || "")
+          .split(/[,、\s]+/)
+          .map((v) => v.trim())
+          .filter(Boolean);
+        const titleInput = (card.querySelector('[data-ing-qe-field="title"]')?.value || "").trim();
+        const prevTitle = getItemTitle(targetItem).trim();
+        const title = titleInput || prevTitle;
+        const titleChanged = title !== prevTitle;
+        const maker = (card.querySelector('[data-ing-qe-field="maker"]')?.value || "").trim();
+        const prevMaker = String(targetItem.maker || "").trim();
+        const makerChanged = maker !== prevMaker;
+        const price = (card.querySelector('[data-ing-qe-field="price"]')?.value || "").trim();
+        const summary = (card.querySelector('[data-ing-qe-field="summary"]')?.value || "").trim();
+        const edited = (card.querySelector('[data-ing-qe-field="edited"]')?.value || "false") === "true";
+        const needsAiReview = (cookingTipChanged && Boolean(cookingTip)) || titleChanged || makerChanged;
+        const nextManualFlag = needsAiReview
+          ? "要AI要約"
+          : !cookingTip && !titleChanged && !makerChanged && !String(targetItem.cookingTipManualFlag || "").trim()
+            ? ""
+            : String(targetItem.cookingTipManualFlag || "").trim();
+
+        const updatedItem = {
+          ...targetItem,
+          title,
+          frequency,
+          lastBoughtDate,
+          lastPurchased: lastBoughtDate || targetItem.lastPurchased || "",
+          cookingTip,
+          relatedRecipeIds,
+          maker,
+          price,
+          summary,
+          edited,
+        };
+        if (!edited) {
+          delete updatedItem.edited;
+        }
+        if (nextManualFlag) {
+          updatedItem.cookingTipManualFlag = nextManualFlag;
+        } else {
+          delete updatedItem.cookingTipManualFlag;
+        }
+
+        return {
+          updatedItem,
+          gasEntry: {
+            cookingTipChanged,
+            titleChanged,
+            makerChanged,
+            needsAiReview,
+            item: { ...updatedItem, edited },
+          },
+        };
+      }
+
       els.appMain.addEventListener("change", (event) => {
         const picker = event.target.closest && event.target.closest("[data-ing-qe-recipe-picker]");
         if (picker) {
@@ -5258,9 +5484,17 @@
             if (!existing.includes(val)) {
               existing.push(val);
               input.value = existing.join(", ");
+              markIngCardDirty(card, true);
             }
           }
           picker.value = "";
+          return;
+        }
+
+        const qeField = event.target.closest && event.target.closest("[data-ing-qe-field]");
+        if (qeField && IS_STAGING_ENV) {
+          const card = qeField.closest("[data-ing-qe-card]");
+          if (card) markIngCardDirty(card, true);
         }
       });
 
@@ -5271,6 +5505,12 @@
           if (route.view === "category") {
             updateCategoryResultsInPlace(route.id, route.subCategory);
           }
+          return;
+        }
+        const qeField = event.target && event.target.closest && event.target.closest("[data-ing-qe-field]");
+        if (qeField && IS_STAGING_ENV) {
+          const card = qeField.closest("[data-ing-qe-card]");
+          if (card) markIngCardDirty(card, true);
         }
       });
 
@@ -5291,6 +5531,7 @@
             }
           } else {
             ingEditorState.active = false;
+            ingEditorState.dirtyIds.clear();
             localStorage.setItem(STAGING_ING_STORAGE_KEYS.editMode, "0");
             render();
             showToast("編集モードを終了しました");
@@ -5310,6 +5551,21 @@
           return;
         }
 
+        const editedToggleBtn = event.target.closest("[data-ing-qe-edited-toggle]");
+        if (editedToggleBtn && IS_STAGING_ENV) {
+          const card = editedToggleBtn.closest("[data-ing-qe-card]");
+          if (card) {
+            const hidden = card.querySelector('[data-ing-qe-field="edited"]');
+            const nextOn = !(hidden && hidden.value === "true");
+            if (hidden) hidden.value = nextOn ? "true" : "false";
+            editedToggleBtn.classList.toggle("is-on", nextOn);
+            editedToggleBtn.setAttribute("aria-pressed", nextOn ? "true" : "false");
+            editedToggleBtn.textContent = nextOn ? "✓ 編集済み（ON）" : "未編集（OFF）";
+            markIngCardDirty(card, false);
+          }
+          return;
+        }
+
         const freqBtn = event.target.closest("[data-ing-qe-freq]");
         if (freqBtn && IS_STAGING_ENV) {
           const card = freqBtn.closest("[data-ing-qe-card]");
@@ -5322,6 +5578,7 @@
               b.classList.toggle("is-active", active);
               b.setAttribute("aria-pressed", active ? "true" : "false");
             });
+            markIngCardDirty(card, true);
           }
           return;
         }
@@ -5332,7 +5589,60 @@
           const dateInput = card ? card.querySelector('[data-ing-qe-field="lastBoughtDate"]') : null;
           if (dateInput) {
             dateInput.value = formatDateSlashToIso(getTodaySlashDate());
+            markIngCardDirty(card, true);
             showToast(`最終購入日に今日（${getTodaySlashDate()}）をセットしました`);
+          }
+          return;
+        }
+
+        const bulkSaveBtn = event.target.closest("[data-ing-bulk-save]");
+        if (bulkSaveBtn && IS_STAGING_ENV) {
+          const dirtyList = Array.from(ingEditorState.dirtyIds);
+          if (dirtyList.length === 0 || ingEditorState.bulkSaving) return;
+
+          const currentItems = getItems("ingredients");
+          const itemMap = new Map(currentItems.map((it) => [String(it.id || ""), it]));
+          const gasEntries = [];
+          const updatedMap = new Map();
+
+          dirtyList.forEach((id) => {
+            const card = els.appMain.querySelector(`[data-ing-qe-card="${CSS.escape(id)}"]`);
+            const targetItem = itemMap.get(id);
+            if (!card || !targetItem) return;
+            const collected = collectIngCardPayload(card, targetItem);
+            gasEntries.push(collected.gasEntry);
+            updatedMap.set(id, collected.updatedItem);
+          });
+
+          if (gasEntries.length === 0) return;
+
+          ingEditorState.bulkSaving = true;
+          syncBulkSaveBarUi();
+
+          try {
+            let res = null;
+            if (!ingEditorState.previewOnly) {
+              res = await postIngredientsToGas({
+                mode: "ingredients_bulk_update",
+                passcode: getStagingIngPasscode(),
+                items: gasEntries,
+              });
+            }
+            state.categoryData.ingredients = sortIngredientsBySpec(
+              currentItems.map((it) => updatedMap.get(String(it.id || "")) || it)
+            );
+            ingEditorState.dirtyIds.clear();
+            ingEditorState.bulkSaving = false;
+            render();
+            showToast(
+              ingEditorState.previewOnly
+                ? `${gasEntries.length}件をプレビューへまとめて反映しました（GAS未送信）`
+                : (res && res.message) || `${gasEntries.length}件をまとめて保存しました`
+            );
+          } catch (err) {
+            ingEditorState.bulkSaving = false;
+            syncBulkSaveBarUi();
+            showToast(err && err.message ? err.message : "一括保存に失敗しました");
           }
           return;
         }
@@ -5347,48 +5657,7 @@
           const targetItem = currentItems.find((it) => String(it.id || "") === id);
           if (!targetItem) return;
 
-          const frequency = (card.querySelector('[data-ing-qe-field="frequency"]')?.value || "たまに買う").trim();
-          const lastBoughtDate = formatDateIsoToSlash(card.querySelector('[data-ing-qe-field="lastBoughtDate"]')?.value || "");
-          const cookingTip = (card.querySelector('[data-ing-qe-field="cookingTip"]')?.value || "").trim();
-          const prevCookingTip = String(targetItem.cookingTip || "").trim();
-          const cookingTipChanged = cookingTip !== prevCookingTip;
-          const relatedRecipeIds = (card.querySelector('[data-ing-qe-field="relatedRecipeIds"]')?.value || "")
-            .split(/[,、\s]+/)
-            .map((v) => v.trim())
-            .filter(Boolean);
-          const titleInput = (card.querySelector('[data-ing-qe-field="title"]')?.value || "").trim();
-          const prevTitle = getItemTitle(targetItem).trim();
-          const title = titleInput || prevTitle;
-          const titleChanged = title !== prevTitle;
-          const maker = (card.querySelector('[data-ing-qe-field="maker"]')?.value || "").trim();
-          const prevMaker = String(targetItem.maker || "").trim();
-          const makerChanged = maker !== prevMaker;
-          const price = (card.querySelector('[data-ing-qe-field="price"]')?.value || "").trim();
-          const summary = (card.querySelector('[data-ing-qe-field="summary"]')?.value || "").trim();
-          const needsAiReview = (cookingTipChanged && Boolean(cookingTip)) || titleChanged || makerChanged;
-          const nextManualFlag = needsAiReview
-            ? "要AI要約"
-            : !cookingTip && !titleChanged && !makerChanged && !String(targetItem.cookingTipManualFlag || "").trim()
-              ? ""
-              : String(targetItem.cookingTipManualFlag || "").trim();
-
-          const updatedItem = {
-            ...targetItem,
-            title,
-            frequency,
-            lastBoughtDate,
-            lastPurchased: lastBoughtDate || targetItem.lastPurchased || "",
-            cookingTip,
-            relatedRecipeIds,
-            maker,
-            price,
-            summary,
-          };
-          if (nextManualFlag) {
-            updatedItem.cookingTipManualFlag = nextManualFlag;
-          } else {
-            delete updatedItem.cookingTipManualFlag;
-          }
+          const { updatedItem, gasEntry } = collectIngCardPayload(card, targetItem);
 
           ingEditorState.savingIds.add(id);
           saveBtn.disabled = true;
@@ -5400,17 +5669,14 @@
               res = await postIngredientsToGas({
                 mode: "ingredients_update",
                 passcode: getStagingIngPasscode(),
-                cookingTipChanged,
-                titleChanged,
-                makerChanged,
-                needsAiReview,
-                item: updatedItem,
+                ...gasEntry,
               });
             }
             state.categoryData.ingredients = sortIngredientsBySpec(
               currentItems.map((it) => (String(it.id || "") === id ? updatedItem : it))
             );
             ingEditorState.savingIds.delete(id);
+            ingEditorState.dirtyIds.delete(id);
             render();
             showToast(
               ingEditorState.previewOnly
@@ -5420,8 +5686,94 @@
           } catch (err) {
             ingEditorState.savingIds.delete(id);
             saveBtn.disabled = false;
-            saveBtn.textContent = "保存して反映";
+            saveBtn.textContent = "この1件だけ保存";
             showToast(err && err.message ? err.message : "保存に失敗しました");
+          }
+          return;
+        }
+
+        const recipeLinkBtn = event.target.closest("[data-recipe-link-ing-btn]");
+        if (recipeLinkBtn && IS_STAGING_ENV) {
+          const recipeId = recipeLinkBtn.getAttribute("data-recipe-id") || "";
+          const selectEl = els.appMain.querySelector("[data-recipe-add-ing-select]");
+          const ingId = (selectEl && selectEl.value ? selectEl.value : "").trim();
+          if (!recipeId || !ingId) {
+            showToast("追加する食材を選択してください");
+            return;
+          }
+          if (!ingEditorState.previewOnly && !getStagingIngPasscode()) {
+            openIngPasscodeModal();
+            return;
+          }
+          const currentItems = getItems("ingredients");
+          const targetItem = currentItems.find((it) => String(it.id || "") === ingId);
+          if (!targetItem) return;
+
+          const nextIds = Array.from(
+            new Set([...(Array.isArray(targetItem.relatedRecipeIds) ? targetItem.relatedRecipeIds : []), recipeId])
+          );
+          const updatedItem = { ...targetItem, relatedRecipeIds: nextIds };
+
+          recipeLinkBtn.disabled = true;
+          recipeLinkBtn.textContent = "登録中...";
+          try {
+            if (!ingEditorState.previewOnly) {
+              await postIngredientsToGas({
+                mode: "ingredients_update",
+                passcode: getStagingIngPasscode(),
+                item: updatedItem,
+              });
+            }
+            state.categoryData.ingredients = sortIngredientsBySpec(
+              currentItems.map((it) => (String(it.id || "") === ingId ? updatedItem : it))
+            );
+            render();
+            showToast(`「${getItemTitle(targetItem)}」をこのレシピへ登録しました`);
+          } catch (err) {
+            recipeLinkBtn.disabled = false;
+            recipeLinkBtn.textContent = "＋ このレシピへ食材を登録";
+            showToast(err && err.message ? err.message : "登録に失敗しました");
+          }
+          return;
+        }
+
+        const recipeUnlinkBtn = event.target.closest("[data-recipe-unlink-ing]");
+        if (recipeUnlinkBtn && IS_STAGING_ENV) {
+          const ingId = recipeUnlinkBtn.getAttribute("data-recipe-unlink-ing") || "";
+          const recipeId = recipeUnlinkBtn.getAttribute("data-recipe-id") || "";
+          if (!ingId || !recipeId) return;
+          if (!ingEditorState.previewOnly && !getStagingIngPasscode()) {
+            openIngPasscodeModal();
+            return;
+          }
+          const currentItems = getItems("ingredients");
+          const targetItem = currentItems.find((it) => String(it.id || "") === ingId);
+          if (!targetItem) return;
+
+          const nextIds = (Array.isArray(targetItem.relatedRecipeIds) ? targetItem.relatedRecipeIds : []).filter(
+            (rid) => rid !== recipeId
+          );
+          const updatedItem = { ...targetItem, relatedRecipeIds: nextIds };
+
+          recipeUnlinkBtn.disabled = true;
+          recipeUnlinkBtn.textContent = "解除中...";
+          try {
+            if (!ingEditorState.previewOnly) {
+              await postIngredientsToGas({
+                mode: "ingredients_update",
+                passcode: getStagingIngPasscode(),
+                item: updatedItem,
+              });
+            }
+            state.categoryData.ingredients = sortIngredientsBySpec(
+              currentItems.map((it) => (String(it.id || "") === ingId ? updatedItem : it))
+            );
+            render();
+            showToast(`「${getItemTitle(targetItem)}」の紐づけを解除しました`);
+          } catch (err) {
+            recipeUnlinkBtn.disabled = false;
+            recipeUnlinkBtn.textContent = "解除";
+            showToast(err && err.message ? err.message : "解除に失敗しました");
           }
           return;
         }

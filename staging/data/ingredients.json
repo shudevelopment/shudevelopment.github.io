@@ -20,7 +20,8 @@
     "relatedRecipeIds": [
       "recipe-48",
       "recipe-44"
-    ]
+    ],
+    "edited": true
   },
   {
     "id": "ing-13",
@@ -42,7 +43,8 @@
     "relatedRecipeIds": [
       "recipe-27",
       "recipe-01"
-    ]
+    ],
+    "edited": true
   },
   {
     "id": "ing-14",
@@ -87,7 +89,8 @@
     "cookingTip": "ペティナイフでさっとカットして朝食に1品添えるだけで、食卓がぐっとおしゃれに。トーストにのせて焼いても美味しく楽しめます。",
     "relatedRecipeIds": [
       "recipe-36"
-    ]
+    ],
+    "edited": true
   },
   {
     "id": "ing-16",
@@ -109,7 +112,8 @@
     "relatedRecipeIds": [
       "recipe-38",
       "recipe-13"
-    ]
+    ],
+    "edited": true
   },
   {
     "id": "ing-27",
@@ -131,7 +135,8 @@
     "cookingTip": "水曜日限定で安く買える冷凍魚で、食べたいときに使えるのが便利。流水解凍してアジシオを振り、くっつかないアルミホイルにのせてトースターで身側5分・皮側3分焼くだけで手軽に食べられます。",
     "relatedRecipeIds": [
       "recipe-14"
-    ]
+    ],
+    "edited": true
   },
   {
     "id": "ing-28",
@@ -150,7 +155,8 @@
     "maker": "",
     "price": "",
     "cookingTip": "あと1品足したいときに重宝する我が家の定番。食物繊維を手軽に摂れて、お酢のさっぱり感で疲れも和らぎます。",
-    "relatedRecipeIds": []
+    "relatedRecipeIds": [],
+    "edited": true
   },
   {
     "id": "ing-33",
@@ -169,9 +175,9 @@
     "lastBoughtDate": "2026/12/23",
     "maker": "",
     "price": "",
-    "cookingTip": "レンジで温めて、大根おろしと刻みネギ、麺つゆをかけるだけで最高のおかずになります。\nお酒のアテにも持ってこいな1品です。",
+    "cookingTip": "レンジで温めて大根おろし・刻みねぎ・麺つゆをかけるだけで絶品おかずに。お酒のおつまみにもぴったりの1品です。",
     "relatedRecipeIds": [],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-34",
@@ -189,12 +195,12 @@
     "lastBoughtDate": "2026/12/23",
     "maker": "",
     "price": "",
-    "cookingTip": "そのまま食べたり、鍋やすき焼きに入れます。すき焼きに入れるときは表面を焼くと香ばしく、見た目も良くなり美味しいです。",
+    "cookingTip": "冷奴や鍋、すき焼きに活躍。すき焼きに入れる際は表面をさっと焼くと香ばしく、見た目もぐっと美味しく仕上がります。",
     "relatedRecipeIds": [
       "recipe-47",
       "recipe-18"
     ],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-37",
@@ -212,12 +218,12 @@
     "lastBoughtDate": "2026/12/23",
     "maker": "",
     "price": "",
-    "cookingTip": "パスタやグラタンに使います。200mlパックがワンパンのクリームパスタやカルボナーラ1回分にぴったり使い切れて無駄が出ません。",
+    "cookingTip": "パスタやグラタンに活躍。200mlパックがワンパンのクリームパスタやカルボナーラ1回分にぴったり使い切れて無駄が出ません。",
     "relatedRecipeIds": [
       "recipe-37",
       "recipe-20"
     ],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-49",
@@ -238,7 +244,7 @@
     "price": "",
     "cookingTip": "",
     "relatedRecipeIds": [],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-50",
@@ -259,7 +265,7 @@
     "price": "",
     "cookingTip": "",
     "relatedRecipeIds": [],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-51",
@@ -279,7 +285,7 @@
     "price": "",
     "cookingTip": "",
     "relatedRecipeIds": [],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-68",
@@ -315,9 +321,9 @@
     "lastBoughtDate": "2026/12/23",
     "maker": "",
     "price": "",
-    "cookingTip": "昔から大好きな納豆です。スーパーによって値段のバラツキが激しいので注意してください。私の行くスーパーだと、ラムーが1番安いです。",
+    "cookingTip": "昔からのお気に入り納豆。店舗によって価格差が大きいので注意が必要ですが、よく行くお店の中ではラ・ムーが一番お得です。",
     "relatedRecipeIds": [],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-43",
@@ -372,7 +378,7 @@
       "recipe-29",
       "recipe-28"
     ],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-59",
@@ -405,7 +411,7 @@
       "recipe-18",
       "recipe-06"
     ],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-58",
@@ -422,13 +428,13 @@
     "lastBoughtDate": "2026/12/23",
     "maker": "",
     "price": "",
-    "cookingTip": "パスタやオムライスのソースには半分しか使わないので、残った分はジップロックで冷凍して次回使いましょう。",
+    "cookingTip": "パスタやオムライスのソースでは1/2缶だけ使うので、残った分はジップロックに入れて冷凍保存しておくと次回すぐ使えて便利です。",
     "relatedRecipeIds": [
       "recipe-26",
       "recipe-41",
       "recipe-12"
     ],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-60",
@@ -468,7 +474,7 @@
       "recipe-10",
       "recipe-05"
     ],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-17",
@@ -489,7 +495,8 @@
     "cookingTip": "安くて鉄分豊富、あと1品に頼れる定番野菜。我が家では毎週のようにレンジおひたしにして楽しんでいます。",
     "relatedRecipeIds": [
       "recipe-03"
-    ]
+    ],
+    "edited": true
   },
   {
     "id": "ing-18",
@@ -510,7 +517,8 @@
     "cookingTip": "チヂミ・鍋・炒め物など幅広い料理に合う万能野菜。さっと加えるだけで香りと彩りがぐっと引き立ちます。",
     "relatedRecipeIds": [
       "recipe-39"
-    ]
+    ],
+    "edited": true
   },
   {
     "id": "ing-19",
@@ -531,7 +539,8 @@
     "cookingTip": "皮をむいてお皿に並べるだけで、毎朝の朝食がワンランクおしゃれに。ヨーグルトと合わせてトーストにのせても格別の美味しさです。",
     "relatedRecipeIds": [
       "recipe-40"
-    ]
+    ],
+    "edited": true
   },
   {
     "id": "ing-20",
@@ -553,7 +562,8 @@
     "relatedRecipeIds": [
       "recipe-46",
       "recipe-23"
-    ]
+    ],
+    "edited": true
   },
   {
     "id": "ing-52",
@@ -573,7 +583,7 @@
     "price": "",
     "cookingTip": "",
     "relatedRecipeIds": [],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-45",
@@ -590,9 +600,9 @@
     "lastBoughtDate": "2026/12/15",
     "maker": "",
     "price": "",
-    "cookingTip": "細麺で稲庭うどんみたいですが、コシが凄くあって美味しいです。ゆで時間が12分と長いのが難点です。",
+    "cookingTip": "稲庭うどんのような細麺ながらコシがしっかりあって絶品。ゆで時間は12分とやや長めですが、それだけの美味しさがあります。",
     "relatedRecipeIds": [],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-46",
@@ -609,7 +619,7 @@
     "lastBoughtDate": "2026/12/15",
     "maker": "",
     "price": "",
-    "cookingTip": "フライパン1つのワンパン調理に最適で安くて美味しいパスタです。",
+    "cookingTip": "安くて美味しい我が家の定番パスタ。フライパン1つのワンパン調理とも相性抜群です。",
     "relatedRecipeIds": [
       "recipe-26",
       "recipe-37",
@@ -617,7 +627,7 @@
       "recipe-24",
       "recipe-20"
     ],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-61",
@@ -652,9 +662,9 @@
     "lastBoughtDate": "2026/12/01",
     "maker": "",
     "price": "",
-    "cookingTip": "顆粒和風だしを小さじ1/2の半分ぐらい入れると美味しい味噌汁になります。そこに残った大根おろしを入れるのも美味しいです。",
+    "cookingTip": "顆粒の和風だしを小さじ1/4ほど足すだけでぐっと本格的な味噌汁に。余った大根おろしを加えるアレンジもおすすめです。",
     "relatedRecipeIds": [],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-63",
@@ -689,9 +699,9 @@
     "lastBoughtDate": "2026/12/01",
     "maker": "",
     "price": "",
-    "cookingTip": "圧力鍋(アサヒ金属 活力鍋)で野菜の出汁を沢山出して、そこにこのカレールーを入れています。とても安くて、とても美味しいです。",
+    "cookingTip": "圧力鍋（アサヒ軽金属の活力鍋）で野菜の旨みをたっぷり引き出してからこのルウを溶かすのが我が家流。コスパ抜群でとても美味しく仕上がります。",
     "relatedRecipeIds": [],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-65",
@@ -708,9 +718,9 @@
     "lastBoughtDate": "2026/12/01",
     "maker": "",
     "price": "",
-    "cookingTip": "沢山入っているので、冷凍保存してください。ゴマだれや、ペペロンチーノのチーズの代わりに使ったり、応用の効く食材です。",
+    "cookingTip": "大容量なので冷凍保存がおすすめ。ごまだれ作りはもちろん、ペペロンチーノのチーズ代わりにも使える応用の効く食材です。",
     "relatedRecipeIds": [],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-66",
@@ -727,12 +737,12 @@
     "lastBoughtDate": "2026/12/01",
     "maker": "",
     "price": "",
-    "cookingTip": "普段はインスタント味噌汁に入れるのに重宝しています。料理にももちろん使います。",
+    "cookingTip": "インスタント味噌汁のちょい足しに大活躍。鍋や煮物など普段の料理にも幅広く使っています。",
     "relatedRecipeIds": [
       "recipe-19",
       "recipe-18"
     ],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-67",
@@ -776,7 +786,8 @@
     "cookingTip": "鍋やステーキの付け合わせに最適。白髪ねぎにして丼ぶりの上にたっぷりのせると、食感と香りの良いアクセントになります。",
     "relatedRecipeIds": [
       "recipe-19"
-    ]
+    ],
+    "edited": true
   },
   {
     "id": "ing-22",
@@ -798,7 +809,8 @@
       "recipe-37",
       "recipe-24",
       "recipe-20"
-    ]
+    ],
+    "edited": true
   },
   {
     "id": "ing-31",
@@ -821,7 +833,8 @@
       "recipe-44",
       "recipe-22",
       "recipe-02"
-    ]
+    ],
+    "edited": true
   },
   {
     "id": "ing-38",
@@ -838,7 +851,7 @@
     "lastBoughtDate": "2026/12/23",
     "maker": "",
     "price": "",
-    "cookingTip": "香りがとっても良く、加熱するとよく伸びるので見た目もバッチリ。とても美味しいチーズです。コレステロールカットのシュレッドチーズは安いですが美味しく無いのでこちらがオススメです。",
+    "cookingTip": "香りが良く、加熱するとしっかり伸びて見た目も抜群。コレステロールカットの安いタイプより断然美味しくおすすめです。",
     "relatedRecipeIds": [
       "recipe-26",
       "recipe-48",
@@ -851,7 +864,7 @@
       "recipe-24",
       "recipe-20"
     ],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-69",
@@ -995,7 +1008,8 @@
     "maker": "",
     "price": "",
     "cookingTip": "朝食の果物として定番。ピーラーを使うと手軽に皮むきでき、時間がない日はよく洗って皮付きのままでも美味しく食べられます。",
-    "relatedRecipeIds": []
+    "relatedRecipeIds": [],
+    "edited": true
   },
   {
     "id": "ing-24",
@@ -1019,7 +1033,8 @@
       "recipe-07",
       "recipe-29",
       "recipe-28"
-    ]
+    ],
+    "edited": true
   },
   {
     "id": "ing-29",
@@ -1037,7 +1052,8 @@
     "maker": "",
     "price": "",
     "cookingTip": "あと1品足したいときに便利な我が家の定番。手軽に食物繊維を摂れるうえ、黒酢のコクと酸味でさっぱり疲れを癒やしてくれます。",
-    "relatedRecipeIds": []
+    "relatedRecipeIds": [],
+    "edited": true
   },
   {
     "id": "ing-32",
@@ -1078,9 +1094,9 @@
     "lastBoughtDate": "2026/12/15",
     "maker": "",
     "price": "",
-    "cookingTip": "すき焼きや肉じゃがに使います。",
+    "cookingTip": "すき焼きや肉じゃがの定番具材として重宝しています。",
     "relatedRecipeIds": [],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-39",
@@ -1097,7 +1113,7 @@
     "lastBoughtDate": "2026/12/15",
     "maker": "",
     "price": "",
-    "cookingTip": "ビッグは水曜日によく50円引きクーポンが出ているので安く買っています。",
+    "cookingTip": "ザ・ビッグは水曜日に50円引きクーポンが出ることが多く、お得にまとめ買いしています。",
     "relatedRecipeIds": [
       "recipe-31",
       "recipe-41",
@@ -1108,7 +1124,7 @@
       "recipe-29",
       "recipe-28"
     ],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-40",
@@ -1125,15 +1141,15 @@
     "lastBoughtDate": "2026/12/15",
     "maker": "",
     "price": "",
-    "cookingTip": "グラニュー糖を入れてフルーツトーストに塗るのが定番。サラダトーストに塗るのも美味しいです。",
+    "cookingTip": "グラニュー糖を混ぜてフルーツトーストに塗るのが定番。サラダトーストに合わせるのもさっぱりして美味しいです。",
     "relatedRecipeIds": [
       "recipe-40",
       "recipe-23",
       "recipe-38",
       "recipe-22"
     ],
-    "cookingTipManualFlag": "要AI要約",
-    "hidden": true
+    "hidden": true,
+    "edited": true
   },
   {
     "id": "ing-53",
@@ -1152,11 +1168,11 @@
     "price": "",
     "cookingTip": "",
     "relatedRecipeIds": [],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-57",
-    "title": "ベストプライス チルド肉餃子",
+    "title": "トップバリュ ベストプライス チルド肉餃子",
     "store": "ザ・ビッグ",
     "foodCategory": "加工食品",
     "summary": "トップバリュ ベストプライス｜税抜¥177（税込目安¥191）",
@@ -1169,11 +1185,11 @@
     "lastBoughtDate": "2026/12/15",
     "maker": "",
     "price": "",
-    "cookingTip": "フライパンで焼くだけなので凄く簡単です。焦げ目がついたら、蓋をして3分弱火で焼くだけです。\n品数に困った場合に重宝します。",
+    "cookingTip": "フライパンで焼くだけの手軽さが魅力。焼き目がついたら蓋をして弱火で3分蒸し焼きにするだけで、あと1品に困ったとき重宝します。",
     "relatedRecipeIds": [
       "recipe-08"
     ],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-73",
@@ -1247,7 +1263,8 @@
     "cookingTip": "大きめにカットして圧力鍋（アサヒ軽金属の活力鍋）で0分調理すると、煮崩れせずホクホクに。カレーやシチューの具材に定番です。",
     "relatedRecipeIds": [
       "recipe-35"
-    ]
+    ],
+    "edited": true
   },
   {
     "id": "ing-26",
@@ -1271,7 +1288,8 @@
       "recipe-30",
       "recipe-12",
       "recipe-05"
-    ]
+    ],
+    "edited": true
   },
   {
     "id": "ing-30",
@@ -1291,7 +1309,8 @@
     "cookingTip": "秋〜初冬の水曜日限定で安く買える冷凍さんま（旬の時期は毎週食べるほどのお気に入り）。水気を拭いて塩を振り、くっつかないアルミホイルで180℃のトースター両面5分ずつ焼くだけで絶品です。",
     "relatedRecipeIds": [
       "recipe-16"
-    ]
+    ],
+    "edited": true
   },
   {
     "id": "ing-41",
@@ -1308,14 +1327,14 @@
     "lastBoughtDate": "2026/12/01",
     "maker": "",
     "price": "",
-    "cookingTip": "グラニュー糖を入れてフルーツトーストに塗るのが定番。サラダトーストに塗るのも美味しいです。",
+    "cookingTip": "グラニュー糖を混ぜてフルーツトーストに塗るのが定番。サラダトーストに合わせるのもさっぱりして美味しいです。",
     "relatedRecipeIds": [
       "recipe-40",
       "recipe-23",
       "recipe-38",
       "recipe-22"
     ],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-42",
@@ -1332,9 +1351,9 @@
     "lastBoughtDate": "2026/12/01",
     "maker": "",
     "price": "",
-    "cookingTip": "トーストに塗って食べます。",
+    "cookingTip": "朝のトーストにさっと塗る定番アイテムとして重宝しています。",
     "relatedRecipeIds": [],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-47",
@@ -1401,7 +1420,7 @@
     "price": "",
     "cookingTip": "",
     "relatedRecipeIds": [],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-55",
@@ -1420,7 +1439,7 @@
     "price": "",
     "cookingTip": "",
     "relatedRecipeIds": [],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-56",
@@ -1439,7 +1458,7 @@
     "price": "",
     "cookingTip": "",
     "relatedRecipeIds": [],
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-74",
