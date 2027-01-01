@@ -3019,7 +3019,7 @@
     return null;
   }
 
-  function renderIngredientRow(ing, linkedIngredients = []) {
+  function renderIngredientRow(ing, linkedIngredients = [], reserveHomeBtnSlot = false) {
     const name = ing.name || "";
     const product = ing.product ? ing.product.trim() : "";
     const amount = ing.amount || "";
@@ -3044,7 +3044,9 @@
             </a>
           `;
         })()
-      : "";
+      : reserveHomeBtnSlot
+        ? `<span class="ing-home-btn-spacer" aria-hidden="true"></span>`
+        : "";
 
     return `
       <li
@@ -3111,13 +3113,16 @@
     );
 
     const groupedIngredients = groupIngredients(recipe.ingredients);
+    const hasAnyHomeBtn = groupedIngredients.some((grp) =>
+      grp.items.some((ing) => Boolean(findMatchingHomeIngredient(ing, linkedHomeIngredients)))
+    );
     const ingredientsHtml = groupedIngredients
       .map(
         (grp) => `
           <div class="ingredient-group">
             <h3 class="ingredient-group-title">${escapeHtml(grp.name)}</h3>
             <ul class="ingredients-list">
-              ${grp.items.map((ing) => renderIngredientRow(ing, linkedHomeIngredients)).join("")}
+              ${grp.items.map((ing) => renderIngredientRow(ing, linkedHomeIngredients, hasAnyHomeBtn)).join("")}
             </ul>
           </div>
         `

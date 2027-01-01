@@ -1740,7 +1740,9 @@ button {
 .ing-home-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: space-between;
   gap: 4px;
+  width: 74px;
   padding: 2px 6px;
   border-radius: 5px;
   border: 1px solid rgba(124, 142, 150, 0.45);
@@ -1748,7 +1750,14 @@ button {
   color: var(--text);
   text-decoration: none;
   flex-shrink: 0;
+  box-sizing: border-box;
   transition: background-color var(--transition), border-color var(--transition);
+}
+
+.ing-home-btn-spacer {
+  display: inline-block;
+  width: 74px;
+  flex-shrink: 0;
 }
 
 .ing-home-btn:hover {
