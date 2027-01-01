@@ -320,7 +320,7 @@
     "title": "にら",
     "store": "ザ・ビッグ",
     "foodCategory": "野菜・果物",
-    "summary": "税抜¥97〜¥137",
+    "summary": "税抜¥97〜¥137｜2回購入の定番",
     "affiliateLinks": [],
     "lastPurchased": "2026/12/15",
     "purchasedDates": [
@@ -331,10 +331,11 @@
     "lastBoughtDate": "2026/12/15",
     "maker": "",
     "price": "",
-    "cookingTip": "チヂミや鍋、炒め物に加えるだけで、香りと彩りがぐっと引き立つ万能野菜です。",
+    "cookingTip": "チヂミや鍋、炒め物に加えるだけで、香りと彩りがぐっと引き立つ意外とどんな料理にも合う万能野菜です。",
     "relatedRecipeIds": [
       "recipe-39"
-    ]
+    ],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-19",
