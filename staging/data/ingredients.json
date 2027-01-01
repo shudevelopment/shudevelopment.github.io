@@ -342,7 +342,7 @@
     "title": "八女みかん",
     "store": "ザ・ビッグ",
     "foodCategory": "野菜・果物",
-    "summary": "税抜¥297〜¥377",
+    "summary": "税抜¥297〜¥377｜2回購入の定番",
     "affiliateLinks": [],
     "lastPurchased": "2026/12/15",
     "purchasedDates": [
@@ -353,10 +353,11 @@
     "lastBoughtDate": "2026/12/15",
     "maker": "",
     "price": "",
-    "cookingTip": "ヨーグルトとグラニュー糖を塗った食パンにのせ、はちみつをかけると爽やかな朝食トーストに仕上がります。",
+    "cookingTip": "剥いてお皿に並べると毎朝の朝食がワンランクオシャレになります。トーストに載せて食べるのもとっても美味しいです。",
     "relatedRecipeIds": [
       "recipe-40"
-    ]
+    ],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-20",
