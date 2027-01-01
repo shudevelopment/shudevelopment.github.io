@@ -1261,7 +1261,7 @@
   },
   {
     "id": "ing-55",
-    "title": "とり天 のり塩味（冷凍）",
+    "title": "テーブルマーク とり天 のり塩味",
     "store": "ザ・ビッグ",
     "foodCategory": "冷凍食品",
     "summary": "税抜¥147（税込目安¥158）",
@@ -1275,7 +1275,8 @@
     "maker": "",
     "price": "",
     "cookingTip": "",
-    "relatedRecipeIds": []
+    "relatedRecipeIds": [],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-56",
