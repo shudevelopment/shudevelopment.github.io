@@ -169,8 +169,9 @@
     "lastBoughtDate": "2026/12/23",
     "maker": "",
     "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
+    "cookingTip": "レンジで温めて、大根おろしと刻みネギ、麺つゆをかけるだけで最高のおかずになります。\nお酒のアテにも持ってこいな1品です。",
+    "relatedRecipeIds": [],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-34",
