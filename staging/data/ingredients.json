@@ -73,7 +73,7 @@
     "title": "カットバナナ",
     "store": "ザ・ビッグ",
     "foodCategory": "野菜・果物",
-    "summary": "税抜¥99（税込目安¥106）",
+    "summary": "税抜¥99（税込目安¥106）｜2回購入の定番",
     "affiliateLinks": [],
     "lastPurchased": "2026/12/23",
     "purchasedDates": [
@@ -84,10 +84,11 @@
     "lastBoughtDate": "2026/12/23",
     "maker": "",
     "price": "",
-    "cookingTip": "輪切りにして食パンにのせ、オリーブオイル・塩胡椒・はちみつをかけて180℃で2分焼くと甘じょっぱいトーストに。",
+    "cookingTip": "ペティナイフでさっとカットして、朝食の1品にプラスすると、ちょっとだけオシャレになります。トーストに乗せても美味しいです。",
     "relatedRecipeIds": [
       "recipe-36"
-    ]
+    ],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-16",
