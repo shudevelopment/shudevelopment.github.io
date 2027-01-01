@@ -17,7 +17,9 @@
     "maker": "",
     "price": "",
     "cookingTip": "",
-    "relatedRecipeIds": []
+    "relatedRecipeIds": [
+      "recipe-48"
+    ]
   },
   {
     "id": "ing-13",
