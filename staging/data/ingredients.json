@@ -675,6 +675,25 @@
     "relatedRecipeIds": []
   },
   {
+    "id": "ing-64",
+    "title": "トップバリュ ベストプライス カレールウ 中辛",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "トップバリュ ベストプライス｜税抜¥117（税込目安¥126）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "圧力鍋(アサヒ金属 活力鍋)で野菜の出汁を沢山出して、そこにこのカレールーを入れています。とても安くて、とても美味しいです。",
+    "relatedRecipeIds": [],
+    "cookingTipManualFlag": "要AI要約"
+  },
+  {
     "id": "ing-21",
     "title": "白ねぎ（束）",
     "store": "ザ・ビッグ",
@@ -1356,24 +1375,6 @@
     "cookingTip": "",
     "relatedRecipeIds": [],
     "cookingTipManualFlag": "要AI要約"
-  },
-  {
-    "id": "ing-64",
-    "title": "トップバリュ ベストプライス カレールウ 中辛",
-    "store": "ザ・ビッグ",
-    "foodCategory": "調味料・だし",
-    "summary": "トップバリュ ベストプライス｜税抜¥117（税込目安¥126）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/01",
-    "maker": "",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
   },
   {
     "id": "ing-65",
