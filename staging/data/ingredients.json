@@ -633,12 +633,13 @@
     "lastBoughtDate": "2026/12/23",
     "maker": "",
     "price": "",
-    "cookingTip": "ワンパントマトパスタやオムライスの特製トマトソース（1/2缶）、魚ソテーの自家製ポモドーロソースまで幅広く使えます。",
+    "cookingTip": "パスタやオムライスのソースには半分しか使わないので、残った分はジップロックで冷凍して次回使いましょう。",
     "relatedRecipeIds": [
       "recipe-26",
       "recipe-41",
       "recipe-12"
-    ]
+    ],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-59",
