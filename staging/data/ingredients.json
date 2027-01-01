@@ -941,7 +941,8 @@
       "recipe-38",
       "recipe-22"
     ],
-    "cookingTipManualFlag": "要AI要約"
+    "cookingTipManualFlag": "要AI要約",
+    "hidden": true
   },
   {
     "id": "ing-45",
