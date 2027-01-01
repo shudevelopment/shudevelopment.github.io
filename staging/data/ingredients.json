@@ -189,11 +189,12 @@
     "lastBoughtDate": "2026/12/23",
     "maker": "",
     "price": "",
-    "cookingTip": "食べやすい大きさに切ってちゃんこ鍋に加えると、鶏ガラやWだしの旨みをしっかり吸って満足感が出ます。",
+    "cookingTip": "そのまま食べたり、鍋やすき焼きに入れます。すき焼きに入れるときは表面を焼くと香ばしく、見た目も良くなり美味しいです。",
     "relatedRecipeIds": [
       "recipe-47",
       "recipe-18"
-    ]
+    ],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-37",
