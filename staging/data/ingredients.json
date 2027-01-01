@@ -652,8 +652,9 @@
     "lastBoughtDate": "2026/12/01",
     "maker": "",
     "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
+    "cookingTip": "顆粒和風だしを小さじ1/2の半分ぐらい入れると美味しい味噌汁になります。そこに残った大根おろしを入れるのも美味しいです。",
+    "relatedRecipeIds": [],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-21",
