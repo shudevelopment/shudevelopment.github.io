@@ -375,6 +375,39 @@
     "cookingTipManualFlag": "要AI要約"
   },
   {
+    "id": "ing-59",
+    "title": "トップバリュ ベストプライス みりんタイプ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "トップバリュ ベストプライス｜税抜¥177（税込目安¥191）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/23",
+    "purchasedDates": [
+      "2026/12/23"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": [
+      "recipe-27",
+      "recipe-31",
+      "recipe-47",
+      "recipe-45",
+      "recipe-39",
+      "recipe-30",
+      "recipe-32",
+      "recipe-15",
+      "recipe-13",
+      "recipe-29",
+      "recipe-19",
+      "recipe-18",
+      "recipe-06"
+    ],
+    "cookingTipManualFlag": "要AI要約"
+  },
+  {
     "id": "ing-17",
     "title": "こまつな",
     "store": "ザ・ビッグ",
@@ -640,38 +673,6 @@
       "recipe-12"
     ],
     "cookingTipManualFlag": "要AI要約"
-  },
-  {
-    "id": "ing-59",
-    "title": "トップバリュ ベストプライス みりんタイプ",
-    "store": "ザ・ビッグ",
-    "foodCategory": "調味料・だし",
-    "summary": "トップバリュ ベストプライス｜税抜¥177（税込目安¥191）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/23",
-    "purchasedDates": [
-      "2026/12/23"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/23",
-    "maker": "",
-    "price": "",
-    "cookingTip": "醤油と同量で合わせるだけで、丼もの・ちゃんこ鍋・唐揚げ重のタレ・甘辛ソースまで幅広い和風味付けが決まります。",
-    "relatedRecipeIds": [
-      "recipe-27",
-      "recipe-31",
-      "recipe-47",
-      "recipe-45",
-      "recipe-39",
-      "recipe-30",
-      "recipe-32",
-      "recipe-15",
-      "recipe-13",
-      "recipe-29",
-      "recipe-19",
-      "recipe-18",
-      "recipe-06"
-    ]
   },
   {
     "id": "ing-60",
