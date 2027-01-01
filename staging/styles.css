@@ -1786,6 +1786,14 @@ button {
   background-color: var(--selvedge-soft);
 }
 
+.ingredient-right {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
 .ingredient-amount {
   flex-shrink: 0;
   text-align: right;

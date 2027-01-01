@@ -2944,14 +2944,16 @@
               ${product ? `<span class="ingredient-product">（${escapeHtml(product)}）</span>` : ""}
             </span>
           </label>
-          ${homeBtnHtml}
           ${
             hasLink
               ? `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" class="ing-link">${escapeHtml(linkLabel)} <span aria-hidden="true">↗</span></a>`
               : ""
           }
         </div>
-        <span class="ingredient-amount">${escapeHtml(amount)}</span>
+        <div class="ingredient-right">
+          <span class="ingredient-amount">${escapeHtml(amount)}</span>
+          ${homeBtnHtml}
+        </div>
       </li>
     `;
   }
