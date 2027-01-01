@@ -39,11 +39,12 @@
     "lastBoughtDate": "2026/12/23",
     "maker": "",
     "price": "",
-    "cookingTip": "レンジで5分加熱して水気を切り、温かいうちに豆板醤やごま油と和えるナムルや、強火で水分を飛ばす焼きそばに活躍します。",
+    "cookingTip": "困ったときに簡単に1品。\nレンジで5分加熱して水気を切り、温かいうちに豆板醤やごま油と和えるナムルや、強火で水分を飛ばす焼きそばに活躍します。",
     "relatedRecipeIds": [
       "recipe-27",
       "recipe-01"
-    ]
+    ],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-14",
