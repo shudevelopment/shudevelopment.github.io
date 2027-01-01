@@ -1212,6 +1212,7 @@ button {
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 6px;
+  margin-bottom: 6px;
 }
 
 .ing-card-meta-sep {
@@ -2668,7 +2669,7 @@ button {
    ========================================================= */
 
 .ing-purchase-group {
-  margin-top: 24px;
+  margin-top: 26px;
 }
 
 .ing-purchase-group:first-child {
@@ -2676,7 +2677,7 @@ button {
 }
 
 .ing-purchase-group--older {
-  padding-top: 20px;
+  padding-top: 22px;
   border-top: 1px dashed var(--border);
 }
 
@@ -2690,7 +2691,7 @@ button {
 
 .ing-purchase-group-title {
   margin: 0;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--text);
@@ -2707,6 +2708,10 @@ button {
   flex-shrink: 0;
 }
 
+.ing-purchase-group--favorite .ing-purchase-group-dot {
+  background-color: #C47236;
+}
+
 .ing-purchase-group--older .ing-purchase-group-dot {
   background-color: rgba(80, 84, 86, 0.35);
 }
@@ -2715,16 +2720,127 @@ button {
   font-family: var(--font-ui);
   font-size: 12px;
   color: var(--text-sub);
+  flex-shrink: 0;
 }
 
 .ing-purchase-group--older .ing-card {
-  opacity: 0.82;
+  opacity: 0.78;
+}
+
+.ing-card--favorite {
+  border-left-color: #C47236;
+}
+
+.ing-card--resting {
+  border-left-color: rgba(80, 84, 86, 0.3);
+}
+
+.ing-card-maker {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-sub);
+}
+
+.ing-freq-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.ing-freq-badge--star {
+  background-color: rgba(196, 114, 54, 0.14);
+  color: #9A4E1C;
+  border: 1px solid rgba(196, 114, 54, 0.32);
 }
 
 .ing-card-date {
   font-family: var(--font-ui);
   font-size: 11px;
   color: var(--text-sub);
+  white-space: nowrap;
+}
+
+.ing-card-price {
+  margin-top: 2px;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.ing-cooking-tip {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background-color: var(--bg, #E7E7E5);
+  border-left: 3px solid var(--accent, #7C8E96);
+  border-radius: 0 6px 6px 0;
+}
+
+.ing-cooking-tip-label {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--accent, #7C8E96);
+  margin-bottom: 4px;
+}
+
+.ing-cooking-tip-body {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text);
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.ing-related-recipes {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ing-recipe-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background-color: rgba(124, 142, 150, 0.14);
+  border: 1px solid rgba(124, 142, 150, 0.35);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ing-recipe-chip:hover {
+  background-color: rgba(124, 142, 150, 0.24);
+  border-color: var(--accent, #7C8E96);
+}
+
+.ing-recipe-chip-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ing-recipe-chip-arrow {
+  flex-shrink: 0;
+  color: var(--accent, #7C8E96);
+}
+
+.ing-card-actions--bottom {
+  margin-top: 10px;
 }
 
 /* Saving：太字強調・前提条件・金額ハイライト・メリットデメリット */

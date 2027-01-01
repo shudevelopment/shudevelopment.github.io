@@ -181,4 +181,295 @@
   color: #B45309;
 }
 
+/* =========================================================
+   試験環境限定：「我が家の食材」直接編集モード UI（375px対応）
+   ========================================================= */
+
+.ing-editor-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 10px 12px;
+  background-color: var(--surface, #DBDBDA);
+  border: 1px dashed rgba(80, 84, 86, 0.28);
+  border-radius: 8px;
+}
+
+.ing-editor-bar--active {
+  border-style: solid;
+  border-color: rgba(196, 114, 54, 0.45);
+  background-color: rgba(196, 114, 54, 0.08);
+}
+
+.ing-editor-bar-left,
+.ing-editor-bar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ing-editor-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background-color: #C47236;
+  color: #FFFFFF;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ing-editor-badge--preview {
+  background-color: #7C8E96;
+}
+
+.ing-editor-hint {
+  font-size: 11.5px;
+  color: var(--text-sub, #505456);
+  line-height: 1.4;
+}
+
+.ing-editor-btn {
+  appearance: none;
+  border: 1px solid rgba(80, 84, 86, 0.25);
+  border-radius: 6px;
+  padding: 6px 11px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  background-color: var(--bg, #E7E7E5);
+  color: var(--text, #505456);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ing-editor-btn--primary {
+  background-color: var(--text, #505456);
+  border-color: var(--text, #505456);
+  color: #FFFFFF;
+}
+
+.ing-editor-btn--accent {
+  background-color: #C47236;
+  border-color: #C47236;
+  color: #FFFFFF;
+}
+
+.ing-editor-btn--ghost {
+  background-color: transparent;
+}
+
+.ing-qe {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(80, 84, 86, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ing-qe-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ing-qe-label {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-sub, #505456);
+}
+
+.ing-qe-freq-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ing-qe-freq-btn {
+  appearance: none;
+  padding: 7px 4px;
+  border-radius: 6px;
+  border: 1px solid rgba(80, 84, 86, 0.24);
+  background-color: var(--bg, #E7E7E5);
+  color: var(--text, #505456);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.ing-qe-freq-btn.is-active {
+  background-color: var(--accent, #7C8E96);
+  border-color: var(--accent, #7C8E96);
+  color: #FFFFFF;
+}
+
+.ing-qe-freq-btn.is-star.is-active {
+  background-color: #C47236;
+  border-color: #C47236;
+  color: #FFFFFF;
+}
+
+.ing-qe-date-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ing-qe-input,
+.ing-qe-textarea,
+.ing-qe-select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid rgba(80, 84, 86, 0.28);
+  border-radius: 6px;
+  background-color: #F4F4F2;
+  color: var(--text, #505456);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.ing-qe-input--date {
+  flex: 1;
+  min-width: 0;
+}
+
+.ing-qe-today-btn {
+  flex-shrink: 0;
+  appearance: none;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #C47236;
+  background-color: rgba(196, 114, 54, 0.12);
+  color: #9A4E1C;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ing-qe-recipe-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ing-qe-details {
+  border: 1px solid rgba(80, 84, 86, 0.18);
+  border-radius: 6px;
+  padding: 6px 10px;
+  background-color: rgba(231, 231, 229, 0.55);
+}
+
+.ing-qe-details-summary {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-sub, #505456);
+  cursor: pointer;
+}
+
+.ing-qe-details-body {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ing-qe-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ing-qe-save-btn {
+  appearance: none;
+  width: 100%;
+  padding: 9px 14px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--text, #505456);
+  color: #FFFFFF;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ing-qe-save-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* 試験環境モーダル */
+.ing-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(40, 44, 46, 0.52);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.ing-modal {
+  width: 100%;
+  max-width: 420px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background-color: var(--bg, #E7E7E5);
+  border: 1px solid rgba(80, 84, 86, 0.24);
+  border-radius: 12px;
+  padding: 18px 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+.ing-modal-title {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text, #505456);
+}
+
+.ing-modal-desc {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-sub, #505456);
+}
+
+.ing-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ing-modal-actions {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.ing-store-all-section {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
 

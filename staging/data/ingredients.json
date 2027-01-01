@@ -11,7 +11,13 @@
       "2026/12/23",
       "2026/12/15",
       "2026/12/01"
-    ]
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-13",
@@ -24,7 +30,13 @@
     "purchasedDates": [
       "2026/12/23",
       "2026/12/15"
-    ]
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-14",
@@ -37,7 +49,13 @@
     "purchasedDates": [
       "2026/12/23",
       "2026/12/15"
-    ]
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-15",
@@ -50,7 +68,13 @@
     "purchasedDates": [
       "2026/12/23",
       "2026/12/01"
-    ]
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-16",
@@ -63,131 +87,13 @@
     "purchasedDates": [
       "2026/12/23",
       "2026/12/01"
-    ]
-  },
-  {
-    "id": "ing-17",
-    "title": "こまつな",
-    "store": "ザ・ビッグ",
-    "foodCategory": "野菜・果物",
-    "summary": "税抜¥97（税込目安¥104）｜2回購入の定番",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/15",
-    "purchasedDates": [
-      "2026/12/15",
-      "2026/12/01"
-    ]
-  },
-  {
-    "id": "ing-18",
-    "title": "にら",
-    "store": "ザ・ビッグ",
-    "foodCategory": "野菜・果物",
-    "summary": "税抜¥97〜¥137｜2回購入の定番",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/15",
-    "purchasedDates": [
-      "2026/12/15",
-      "2026/12/01"
-    ]
-  },
-  {
-    "id": "ing-19",
-    "title": "八女みかん",
-    "store": "ザ・ビッグ",
-    "foodCategory": "野菜・果物",
-    "summary": "税抜¥297〜¥377｜2回購入の定番",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/15",
-    "purchasedDates": [
-      "2026/12/15",
-      "2026/12/01"
-    ]
-  },
-  {
-    "id": "ing-20",
-    "title": "いちご",
-    "store": "ザ・ビッグ",
-    "foodCategory": "野菜・果物",
-    "summary": "税抜¥397（税込目安¥428）｜2回購入の定番",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/15",
-    "purchasedDates": [
-      "2026/12/15",
-      "2026/12/01"
-    ]
-  },
-  {
-    "id": "ing-21",
-    "title": "白ねぎ（束）",
-    "store": "ザ・ビッグ",
-    "foodCategory": "野菜・果物",
-    "summary": "税抜¥137（税込目安¥147）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/23",
-    "purchasedDates": [
-      "2026/12/23"
-    ]
-  },
-  {
-    "id": "ing-22",
-    "title": "ぶなしめじ",
-    "store": "ザ・ビッグ",
-    "foodCategory": "野菜・果物",
-    "summary": "税抜¥97（税込目安¥104）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/23",
-    "purchasedDates": [
-      "2026/12/23"
-    ]
-  },
-  {
-    "id": "ing-23",
-    "title": "りんご（赤）",
-    "store": "ザ・ビッグ",
-    "foodCategory": "野菜・果物",
-    "summary": "税抜¥157（税込目安¥169）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/15",
-    "purchasedDates": [
-      "2026/12/15"
-    ]
-  },
-  {
-    "id": "ing-24",
-    "title": "きざみねぎ（大）",
-    "store": "ザ・ビッグ",
-    "foodCategory": "野菜・果物",
-    "summary": "税抜¥97（税込目安¥104）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/15",
-    "purchasedDates": [
-      "2026/12/15"
-    ]
-  },
-  {
-    "id": "ing-25",
-    "title": "じゃがいも（バラ）",
-    "store": "ザ・ビッグ",
-    "foodCategory": "野菜・果物",
-    "summary": "税抜¥27（税込目安¥29）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ]
-  },
-  {
-    "id": "ing-26",
-    "title": "たまねぎ（バラ）",
-    "store": "ザ・ビッグ",
-    "foodCategory": "野菜・果物",
-    "summary": "税抜¥37（税込目安¥39）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ]
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-27",
@@ -201,7 +107,13 @@
       "2026/12/23",
       "2026/12/15",
       "2026/12/01"
-    ]
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-28",
@@ -214,55 +126,13 @@
     "purchasedDates": [
       "2026/12/23",
       "2026/12/01"
-    ]
-  },
-  {
-    "id": "ing-29",
-    "title": "黒酢もずく",
-    "store": "ザ・ビッグ",
-    "foodCategory": "魚介・海藻",
-    "summary": "税抜¥99（税込目安¥106）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/15",
-    "purchasedDates": [
-      "2026/12/15"
-    ]
-  },
-  {
-    "id": "ing-30",
-    "title": "生さんま",
-    "store": "ザ・ビッグ",
-    "foodCategory": "魚介・海藻",
-    "summary": "税抜¥127（税込目安¥137）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ]
-  },
-  {
-    "id": "ing-31",
-    "title": "ロースハム",
-    "store": "ザ・ビッグ",
-    "foodCategory": "肉・加工肉",
-    "summary": "税抜¥197（税込目安¥212）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/23",
-    "purchasedDates": [
-      "2026/12/23"
-    ]
-  },
-  {
-    "id": "ing-32",
-    "title": "新鮮ロースハム 3連",
-    "store": "ザ・ビッグ",
-    "foodCategory": "肉・加工肉",
-    "summary": "税抜¥187（税込目安¥201）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/15",
-    "purchasedDates": [
-      "2026/12/15"
-    ]
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-33",
@@ -276,7 +146,13 @@
       "2026/12/23",
       "2026/12/15",
       "2026/12/01"
-    ]
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-34",
@@ -289,31 +165,13 @@
     "purchasedDates": [
       "2026/12/23",
       "2026/12/15"
-    ]
-  },
-  {
-    "id": "ing-35",
-    "title": "しそ海苔納豆",
-    "store": "ザ・ビッグ",
-    "foodCategory": "豆腐・納豆・練り物",
-    "summary": "税抜¥127（税込目安¥137）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/23",
-    "purchasedDates": [
-      "2026/12/23"
-    ]
-  },
-  {
-    "id": "ing-36",
-    "title": "元気こんにゃく 徳用糸こんにゃく（黒）",
-    "store": "ザ・ビッグ",
-    "foodCategory": "豆腐・納豆・練り物",
-    "summary": "税抜¥127（税込目安¥137）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/15",
-    "purchasedDates": [
-      "2026/12/15"
-    ]
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-37",
@@ -326,139 +184,13 @@
     "purchasedDates": [
       "2026/12/23",
       "2026/12/01"
-    ]
-  },
-  {
-    "id": "ing-38",
-    "title": "トップバリュ ベストプライス とろけるモッツァレラチーズ",
-    "store": "ザ・ビッグ",
-    "foodCategory": "乳製品・卵",
-    "summary": "トップバリュ ベストプライス｜税抜¥697（税込目安¥752）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/23",
-    "purchasedDates": [
-      "2026/12/23"
-    ]
-  },
-  {
-    "id": "ing-39",
-    "title": "ファミリーエッグ",
-    "store": "ザ・ビッグ",
-    "foodCategory": "乳製品・卵",
-    "summary": "税抜¥237（税込目安¥255）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/15",
-    "purchasedDates": [
-      "2026/12/15"
-    ]
-  },
-  {
-    "id": "ing-40",
-    "title": "ヨーグルト",
-    "store": "ザ・ビッグ",
-    "foodCategory": "乳製品・卵",
-    "summary": "税抜¥138（税込目安¥149）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/15",
-    "purchasedDates": [
-      "2026/12/15"
-    ]
-  },
-  {
-    "id": "ing-41",
-    "title": "トップバリュ ベストプライス ヨーグルト",
-    "store": "ザ・ビッグ",
-    "foodCategory": "乳製品・卵",
-    "summary": "トップバリュ ベストプライス｜税抜¥127（税込目安¥137）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ]
-  },
-  {
-    "id": "ing-42",
-    "title": "トップバリュ ベストプライス バター風味クリーム",
-    "store": "ザ・ビッグ",
-    "foodCategory": "乳製品・卵",
-    "summary": "トップバリュ ベストプライス｜税抜¥197（税込目安¥212）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ]
-  },
-  {
-    "id": "ing-43",
-    "title": "朝のひかり食パン",
-    "store": "ザ・ビッグ",
-    "foodCategory": "パン・米・麺",
-    "summary": "税抜¥95（税込目安¥102）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/23",
-    "purchasedDates": [
-      "2026/12/23"
-    ]
-  },
-  {
-    "id": "ing-44",
-    "title": "しあわせごはん 国内産（お米）",
-    "store": "ザ・ビッグ",
-    "foodCategory": "パン・米・麺",
-    "summary": "税抜¥2,970（税込目安¥3,207）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/23",
-    "purchasedDates": [
-      "2026/12/23"
-    ]
-  },
-  {
-    "id": "ing-45",
-    "title": "和日彩々 さぬきうどん",
-    "store": "ザ・ビッグ",
-    "foodCategory": "パン・米・麺",
-    "summary": "トップバリュ 和日彩々｜税抜¥137（税込目安¥147）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/15",
-    "purchasedDates": [
-      "2026/12/15"
-    ]
-  },
-  {
-    "id": "ing-46",
-    "title": "トップバリュ ベストプライス スパゲッティ 1.7mm",
-    "store": "ザ・ビッグ",
-    "foodCategory": "パン・米・麺",
-    "summary": "トップバリュ ベストプライス｜税抜¥237（税込目安¥255）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/15",
-    "purchasedDates": [
-      "2026/12/15"
-    ]
-  },
-  {
-    "id": "ing-47",
-    "title": "うまかっちゃん 濃厚新味（5食パック）",
-    "store": "ザ・ビッグ",
-    "foodCategory": "パン・米・麺",
-    "summary": "ハウス食品｜税抜¥357（税込目安¥385）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ]
-  },
-  {
-    "id": "ing-48",
-    "title": "ロイヤルブレッド 6枚",
-    "store": "ザ・ビッグ",
-    "foodCategory": "パン・米・麺",
-    "summary": "山崎製パン｜税抜¥187（税込目安¥201）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ]
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-49",
@@ -472,7 +204,13 @@
       "2026/12/23",
       "2026/12/15",
       "2026/12/01"
-    ]
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-50",
@@ -486,7 +224,13 @@
       "2026/12/23",
       "2026/12/15",
       "2026/12/01"
-    ]
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-51",
@@ -499,200 +243,13 @@
     "purchasedDates": [
       "2026/12/23",
       "2026/12/01"
-    ]
-  },
-  {
-    "id": "ing-52",
-    "title": "ミニハンバーグ（冷凍）",
-    "store": "ザ・ビッグ",
-    "foodCategory": "冷凍食品",
-    "summary": "税抜¥147（税込目安¥158）｜2回購入の定番",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/15",
-    "purchasedDates": [
-      "2026/12/15",
-      "2026/12/01"
-    ]
-  },
-  {
-    "id": "ing-53",
-    "title": "からあげチキン（冷凍）",
-    "store": "ザ・ビッグ",
-    "foodCategory": "冷凍食品",
-    "summary": "税抜¥147（税込目安¥158）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/15",
-    "purchasedDates": [
-      "2026/12/15"
-    ]
-  },
-  {
-    "id": "ing-54",
-    "title": "ニッスイ ちくわの磯辺揚げ（冷凍）",
-    "store": "ザ・ビッグ",
-    "foodCategory": "冷凍食品",
-    "summary": "ニッスイ｜税抜¥147（税込目安¥158）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ]
-  },
-  {
-    "id": "ing-55",
-    "title": "とり天 のり塩味（冷凍）",
-    "store": "ザ・ビッグ",
-    "foodCategory": "冷凍食品",
-    "summary": "税抜¥147（税込目安¥158）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ]
-  },
-  {
-    "id": "ing-56",
-    "title": "じゃがいもコロッケ",
-    "store": "ザ・ビッグ",
-    "foodCategory": "冷凍食品",
-    "summary": "税抜¥97（税込目安¥104）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ]
-  },
-  {
-    "id": "ing-57",
-    "title": "トップバリュ ベストプライス チルド肉餃子",
-    "store": "ザ・ビッグ",
-    "foodCategory": "加工食品",
-    "summary": "トップバリュ ベストプライス｜税抜¥177（税込目安¥191）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/15",
-    "purchasedDates": [
-      "2026/12/15"
-    ]
-  },
-  {
-    "id": "ing-58",
-    "title": "トップバリュ ベストプライス カットトマト",
-    "store": "ザ・ビッグ",
-    "foodCategory": "調味料・だし",
-    "summary": "トップバリュ ベストプライス｜税抜¥117（税込目安¥126）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/23",
-    "purchasedDates": [
-      "2026/12/23"
-    ]
-  },
-  {
-    "id": "ing-59",
-    "title": "トップバリュ ベストプライス みりんタイプ",
-    "store": "ザ・ビッグ",
-    "foodCategory": "調味料・だし",
-    "summary": "トップバリュ ベストプライス｜税抜¥177（税込目安¥191）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/23",
-    "purchasedDates": [
-      "2026/12/23"
-    ]
-  },
-  {
-    "id": "ing-60",
-    "title": "トップバリュ ベストプライス 特級こいくちしょうゆ（西）",
-    "store": "ザ・ビッグ",
-    "foodCategory": "調味料・だし",
-    "summary": "トップバリュ ベストプライス｜税抜¥177（税込目安¥191）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/23",
-    "purchasedDates": [
-      "2026/12/23"
-    ]
-  },
-  {
-    "id": "ing-61",
-    "title": "トップバリュ ベストプライス 海苔とたまごのふりかけ",
-    "store": "ザ・ビッグ",
-    "foodCategory": "調味料・だし",
-    "summary": "トップバリュ ベストプライス｜税抜¥157（税込目安¥169）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ]
-  },
-  {
-    "id": "ing-62",
-    "title": "トップバリュ ベストプライス みそ汁 わかめ",
-    "store": "ザ・ビッグ",
-    "foodCategory": "調味料・だし",
-    "summary": "トップバリュ ベストプライス｜税抜¥87（税込目安¥93）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ]
-  },
-  {
-    "id": "ing-63",
-    "title": "焙煎ごまドレッシング",
-    "store": "ザ・ビッグ",
-    "foodCategory": "調味料・だし",
-    "summary": "税抜¥497（税込目安¥536）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ]
-  },
-  {
-    "id": "ing-64",
-    "title": "トップバリュ ベストプライス カレールウ 中辛",
-    "store": "ザ・ビッグ",
-    "foodCategory": "調味料・だし",
-    "summary": "トップバリュ ベストプライス｜税抜¥117（税込目安¥126）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ]
-  },
-  {
-    "id": "ing-65",
-    "title": "トップバリュ すりごま 白（大）",
-    "store": "ザ・ビッグ",
-    "foodCategory": "調味料・だし",
-    "summary": "トップバリュ｜税抜¥177（税込目安¥191）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ]
-  },
-  {
-    "id": "ing-66",
-    "title": "トップバリュ ベストプライス 和風だし",
-    "store": "ザ・ビッグ",
-    "foodCategory": "調味料・だし",
-    "summary": "トップバリュ ベストプライス｜税抜¥117（税込目安¥126）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ]
-  },
-  {
-    "id": "ing-67",
-    "title": "レモン果汁",
-    "store": "ザ・ビッグ",
-    "foodCategory": "調味料・だし",
-    "summary": "税抜¥97（税込目安¥104）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ]
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-68",
@@ -705,7 +262,290 @@
     "purchasedDates": [
       "2026/12/23",
       "2026/12/15"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-17",
+    "title": "こまつな",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜・果物",
+    "summary": "税抜¥97（税込目安¥104）｜2回購入の定番",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/15",
+    "purchasedDates": [
+      "2026/12/15",
+      "2026/12/01"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/15",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-18",
+    "title": "にら",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜・果物",
+    "summary": "税抜¥97〜¥137｜2回購入の定番",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/15",
+    "purchasedDates": [
+      "2026/12/15",
+      "2026/12/01"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/15",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-19",
+    "title": "八女みかん",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜・果物",
+    "summary": "税抜¥297〜¥377｜2回購入の定番",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/15",
+    "purchasedDates": [
+      "2026/12/15",
+      "2026/12/01"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/15",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": [
+      "recipe-40"
     ]
+  },
+  {
+    "id": "ing-20",
+    "title": "いちご",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜・果物",
+    "summary": "税抜¥397（税込目安¥428）｜2回購入の定番",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/15",
+    "purchasedDates": [
+      "2026/12/15",
+      "2026/12/01"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/15",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-52",
+    "title": "ミニハンバーグ（冷凍）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "冷凍食品",
+    "summary": "税抜¥147（税込目安¥158）｜2回購入の定番",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/15",
+    "purchasedDates": [
+      "2026/12/15",
+      "2026/12/01"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/15",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-21",
+    "title": "白ねぎ（束）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜・果物",
+    "summary": "税抜¥137（税込目安¥147）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/23",
+    "purchasedDates": [
+      "2026/12/23"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-22",
+    "title": "ぶなしめじ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜・果物",
+    "summary": "税抜¥97（税込目安¥104）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/23",
+    "purchasedDates": [
+      "2026/12/23"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-31",
+    "title": "ロースハム",
+    "store": "ザ・ビッグ",
+    "foodCategory": "肉・加工肉",
+    "summary": "税抜¥197（税込目安¥212）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/23",
+    "purchasedDates": [
+      "2026/12/23"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-35",
+    "title": "しそ海苔納豆",
+    "store": "ザ・ビッグ",
+    "foodCategory": "豆腐・納豆・練り物",
+    "summary": "税抜¥127（税込目安¥137）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/23",
+    "purchasedDates": [
+      "2026/12/23"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-38",
+    "title": "トップバリュ ベストプライス とろけるモッツァレラチーズ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "乳製品・卵",
+    "summary": "トップバリュ ベストプライス｜税抜¥697（税込目安¥752）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/23",
+    "purchasedDates": [
+      "2026/12/23"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-43",
+    "title": "朝のひかり食パン",
+    "store": "ザ・ビッグ",
+    "foodCategory": "パン・米・麺",
+    "summary": "税抜¥95（税込目安¥102）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/23",
+    "purchasedDates": [
+      "2026/12/23"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-44",
+    "title": "しあわせごはん 国内産（お米）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "パン・米・麺",
+    "summary": "税抜¥2,970（税込目安¥3,207）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/23",
+    "purchasedDates": [
+      "2026/12/23"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-58",
+    "title": "トップバリュ ベストプライス カットトマト",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "トップバリュ ベストプライス｜税抜¥117（税込目安¥126）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/23",
+    "purchasedDates": [
+      "2026/12/23"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-59",
+    "title": "トップバリュ ベストプライス みりんタイプ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "トップバリュ ベストプライス｜税抜¥177（税込目安¥191）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/23",
+    "purchasedDates": [
+      "2026/12/23"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-60",
+    "title": "トップバリュ ベストプライス 特級こいくちしょうゆ（西）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "トップバリュ ベストプライス｜税抜¥177（税込目安¥191）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/23",
+    "purchasedDates": [
+      "2026/12/23"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-69",
@@ -717,7 +557,13 @@
     "lastPurchased": "2026/12/23",
     "purchasedDates": [
       "2026/12/23"
-    ]
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-70",
@@ -729,7 +575,13 @@
     "lastPurchased": "2026/12/23",
     "purchasedDates": [
       "2026/12/23"
-    ]
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-71",
@@ -741,7 +593,13 @@
     "lastPurchased": "2026/12/23",
     "purchasedDates": [
       "2026/12/23"
-    ]
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-72",
@@ -753,55 +611,13 @@
     "lastPurchased": "2026/12/23",
     "purchasedDates": [
       "2026/12/23"
-    ]
-  },
-  {
-    "id": "ing-73",
-    "title": "トップバリュ ベストプライス ひとくちチョコレート",
-    "store": "ザ・ビッグ",
-    "foodCategory": "お菓子",
-    "summary": "トップバリュ ベストプライス｜税抜¥257（税込目安¥277）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/15",
-    "purchasedDates": [
-      "2026/12/15"
-    ]
-  },
-  {
-    "id": "ing-74",
-    "title": "トップバリュ ベストプライス ポテトチップス コンソメ味",
-    "store": "ザ・ビッグ",
-    "foodCategory": "お菓子",
-    "summary": "トップバリュ ベストプライス｜税抜¥85（税込目安¥91）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ]
-  },
-  {
-    "id": "ing-75",
-    "title": "トップバリュ ベストプライス ポテトチップス サワークリーム味",
-    "store": "ザ・ビッグ",
-    "foodCategory": "お菓子",
-    "summary": "トップバリュ ベストプライス｜税抜¥97（税込目安¥104）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ]
-  },
-  {
-    "id": "ing-76",
-    "title": "トップバリュ ベストプライス 半生ミックス 245g",
-    "store": "ザ・ビッグ",
-    "foodCategory": "お菓子",
-    "summary": "トップバリュ ベストプライス｜税抜¥327（税込目安¥353）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ]
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-77",
@@ -813,7 +629,13 @@
     "lastPurchased": "2026/12/23",
     "purchasedDates": [
       "2026/12/23"
-    ]
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-78",
@@ -825,43 +647,13 @@
     "lastPurchased": "2026/12/23",
     "purchasedDates": [
       "2026/12/23"
-    ]
-  },
-  {
-    "id": "ing-79",
-    "title": "トップバリュ ベストプライス ラベルレス天然水（ケース）",
-    "store": "ザ・ビッグ",
-    "foodCategory": "飲料",
-    "summary": "トップバリュ ベストプライス｜税抜¥697（税込目安¥752）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/15",
-    "purchasedDates": [
-      "2026/12/15"
-    ]
-  },
-  {
-    "id": "ing-80",
-    "title": "トップバリュ ベストプライス 天然水（ケース）",
-    "store": "ザ・ビッグ",
-    "foodCategory": "飲料",
-    "summary": "トップバリュ ベストプライス｜税抜¥340（税込目安¥367）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/15",
-    "purchasedDates": [
-      "2026/12/15"
-    ]
-  },
-  {
-    "id": "ing-81",
-    "title": "炭酸水",
-    "store": "ザ・ビッグ",
-    "foodCategory": "飲料",
-    "summary": "税抜¥77（税込目安¥83）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ]
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-82",
@@ -873,7 +665,643 @@
     "lastPurchased": "2026/12/23",
     "purchasedDates": [
       "2026/12/23"
-    ]
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-23",
+    "title": "りんご（赤）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜・果物",
+    "summary": "税抜¥157（税込目安¥169）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/15",
+    "purchasedDates": [
+      "2026/12/15"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/15",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-24",
+    "title": "きざみねぎ（大）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜・果物",
+    "summary": "税抜¥97（税込目安¥104）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/15",
+    "purchasedDates": [
+      "2026/12/15"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/15",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-29",
+    "title": "黒酢もずく",
+    "store": "ザ・ビッグ",
+    "foodCategory": "魚介・海藻",
+    "summary": "税抜¥99（税込目安¥106）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/15",
+    "purchasedDates": [
+      "2026/12/15"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/15",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-32",
+    "title": "新鮮ロースハム 3連",
+    "store": "ザ・ビッグ",
+    "foodCategory": "肉・加工肉",
+    "summary": "税抜¥187（税込目安¥201）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/15",
+    "purchasedDates": [
+      "2026/12/15"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/15",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-36",
+    "title": "元気こんにゃく 徳用糸こんにゃく（黒）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "豆腐・納豆・練り物",
+    "summary": "税抜¥127（税込目安¥137）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/15",
+    "purchasedDates": [
+      "2026/12/15"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/15",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-39",
+    "title": "ファミリーエッグ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "乳製品・卵",
+    "summary": "税抜¥237（税込目安¥255）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/15",
+    "purchasedDates": [
+      "2026/12/15"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/15",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-40",
+    "title": "ヨーグルト",
+    "store": "ザ・ビッグ",
+    "foodCategory": "乳製品・卵",
+    "summary": "税抜¥138（税込目安¥149）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/15",
+    "purchasedDates": [
+      "2026/12/15"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/15",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-45",
+    "title": "和日彩々 さぬきうどん",
+    "store": "ザ・ビッグ",
+    "foodCategory": "パン・米・麺",
+    "summary": "トップバリュ 和日彩々｜税抜¥137（税込目安¥147）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/15",
+    "purchasedDates": [
+      "2026/12/15"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/15",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-46",
+    "title": "トップバリュ ベストプライス スパゲッティ 1.7mm",
+    "store": "ザ・ビッグ",
+    "foodCategory": "パン・米・麺",
+    "summary": "トップバリュ ベストプライス｜税抜¥237（税込目安¥255）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/15",
+    "purchasedDates": [
+      "2026/12/15"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/15",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-53",
+    "title": "からあげチキン（冷凍）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "冷凍食品",
+    "summary": "税抜¥147（税込目安¥158）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/15",
+    "purchasedDates": [
+      "2026/12/15"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/15",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-57",
+    "title": "トップバリュ ベストプライス チルド肉餃子",
+    "store": "ザ・ビッグ",
+    "foodCategory": "加工食品",
+    "summary": "トップバリュ ベストプライス｜税抜¥177（税込目安¥191）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/15",
+    "purchasedDates": [
+      "2026/12/15"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/15",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-73",
+    "title": "トップバリュ ベストプライス ひとくちチョコレート",
+    "store": "ザ・ビッグ",
+    "foodCategory": "お菓子",
+    "summary": "トップバリュ ベストプライス｜税抜¥257（税込目安¥277）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/15",
+    "purchasedDates": [
+      "2026/12/15"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/15",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-79",
+    "title": "トップバリュ ベストプライス ラベルレス天然水（ケース）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "飲料",
+    "summary": "トップバリュ ベストプライス｜税抜¥697（税込目安¥752）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/15",
+    "purchasedDates": [
+      "2026/12/15"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/15",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-80",
+    "title": "トップバリュ ベストプライス 天然水（ケース）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "飲料",
+    "summary": "トップバリュ ベストプライス｜税抜¥340（税込目安¥367）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/15",
+    "purchasedDates": [
+      "2026/12/15"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/15",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-25",
+    "title": "じゃがいも（バラ）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜・果物",
+    "summary": "税抜¥27（税込目安¥29）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-26",
+    "title": "たまねぎ（バラ）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜・果物",
+    "summary": "税抜¥37（税込目安¥39）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-30",
+    "title": "生さんま",
+    "store": "ザ・ビッグ",
+    "foodCategory": "魚介・海藻",
+    "summary": "税抜¥127（税込目安¥137）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-41",
+    "title": "トップバリュ ベストプライス ヨーグルト",
+    "store": "ザ・ビッグ",
+    "foodCategory": "乳製品・卵",
+    "summary": "トップバリュ ベストプライス｜税抜¥127（税込目安¥137）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-42",
+    "title": "トップバリュ ベストプライス バター風味クリーム",
+    "store": "ザ・ビッグ",
+    "foodCategory": "乳製品・卵",
+    "summary": "トップバリュ ベストプライス｜税抜¥197（税込目安¥212）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-47",
+    "title": "うまかっちゃん 濃厚新味（5食パック）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "パン・米・麺",
+    "summary": "ハウス食品｜税抜¥357（税込目安¥385）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-48",
+    "title": "ロイヤルブレッド 6枚",
+    "store": "ザ・ビッグ",
+    "foodCategory": "パン・米・麺",
+    "summary": "山崎製パン｜税抜¥187（税込目安¥201）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-54",
+    "title": "ニッスイ ちくわの磯辺揚げ（冷凍）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "冷凍食品",
+    "summary": "ニッスイ｜税抜¥147（税込目安¥158）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-55",
+    "title": "とり天 のり塩味（冷凍）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "冷凍食品",
+    "summary": "税抜¥147（税込目安¥158）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-56",
+    "title": "じゃがいもコロッケ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "冷凍食品",
+    "summary": "税抜¥97（税込目安¥104）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-61",
+    "title": "トップバリュ ベストプライス 海苔とたまごのふりかけ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "トップバリュ ベストプライス｜税抜¥157（税込目安¥169）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-62",
+    "title": "トップバリュ ベストプライス みそ汁 わかめ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "トップバリュ ベストプライス｜税抜¥87（税込目安¥93）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-63",
+    "title": "焙煎ごまドレッシング",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "税抜¥497（税込目安¥536）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-64",
+    "title": "トップバリュ ベストプライス カレールウ 中辛",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "トップバリュ ベストプライス｜税抜¥117（税込目安¥126）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-65",
+    "title": "トップバリュ すりごま 白（大）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "トップバリュ｜税抜¥177（税込目安¥191）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-66",
+    "title": "トップバリュ ベストプライス 和風だし",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "トップバリュ ベストプライス｜税抜¥117（税込目安¥126）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-67",
+    "title": "レモン果汁",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "税抜¥97（税込目安¥104）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-74",
+    "title": "トップバリュ ベストプライス ポテトチップス コンソメ味",
+    "store": "ザ・ビッグ",
+    "foodCategory": "お菓子",
+    "summary": "トップバリュ ベストプライス｜税抜¥85（税込目安¥91）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-75",
+    "title": "トップバリュ ベストプライス ポテトチップス サワークリーム味",
+    "store": "ザ・ビッグ",
+    "foodCategory": "お菓子",
+    "summary": "トップバリュ ベストプライス｜税抜¥97（税込目安¥104）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-76",
+    "title": "トップバリュ ベストプライス 半生ミックス 245g",
+    "store": "ザ・ビッグ",
+    "foodCategory": "お菓子",
+    "summary": "トップバリュ ベストプライス｜税抜¥327（税込目安¥353）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-81",
+    "title": "炭酸水",
+    "store": "ザ・ビッグ",
+    "foodCategory": "飲料",
+    "summary": "税抜¥77（税込目安¥83）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-01",
@@ -885,7 +1313,13 @@
     "lastPurchased": "2026/12/23",
     "purchasedDates": [
       "2026/12/23"
-    ]
+    ],
+    "frequency": "お休み中",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-02",
@@ -897,7 +1331,13 @@
     "lastPurchased": "2026/12/23",
     "purchasedDates": [
       "2026/12/23"
-    ]
+    ],
+    "frequency": "お休み中",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-03",
@@ -909,7 +1349,13 @@
     "lastPurchased": "2026/12/23",
     "purchasedDates": [
       "2026/12/23"
-    ]
+    ],
+    "frequency": "お休み中",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-04",
@@ -921,6 +1367,14 @@
     "lastPurchased": "2026/12/23",
     "purchasedDates": [
       "2026/12/23"
+    ],
+    "frequency": "お休み中",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": [
+      "recipe-46"
     ]
   },
   {
@@ -933,6 +1387,14 @@
     "lastPurchased": "2026/12/23",
     "purchasedDates": [
       "2026/12/23"
+    ],
+    "frequency": "お休み中",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": [
+      "recipe-46"
     ]
   },
   {
@@ -945,7 +1407,13 @@
     "lastPurchased": "2026/12/23",
     "purchasedDates": [
       "2026/12/23"
-    ]
+    ],
+    "frequency": "お休み中",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-07",
@@ -957,7 +1425,13 @@
     "lastPurchased": "2026/12/23",
     "purchasedDates": [
       "2026/12/23"
-    ]
+    ],
+    "frequency": "お休み中",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-08",
@@ -969,7 +1443,13 @@
     "lastPurchased": "2026/12/23",
     "purchasedDates": [
       "2026/12/23"
-    ]
+    ],
+    "frequency": "お休み中",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-09",
@@ -981,7 +1461,13 @@
     "lastPurchased": "2026/12/23",
     "purchasedDates": [
       "2026/12/23"
-    ]
+    ],
+    "frequency": "お休み中",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-10",
@@ -993,7 +1479,13 @@
     "lastPurchased": "2026/12/23",
     "purchasedDates": [
       "2026/12/23"
-    ]
+    ],
+    "frequency": "お休み中",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-11",
@@ -1005,6 +1497,12 @@
     "lastPurchased": "2026/12/23",
     "purchasedDates": [
       "2026/12/23"
-    ]
+    ],
+    "frequency": "お休み中",
+    "lastBoughtDate": "2026/12/23",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   }
 ]
