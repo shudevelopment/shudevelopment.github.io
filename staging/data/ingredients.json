@@ -804,8 +804,9 @@
     "lastBoughtDate": "2026/12/15",
     "maker": "",
     "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
+    "cookingTip": "ピーラーで剥くと簡単に剥けます。めんどうな方は皮付きで食べちゃってください。朝食の果物によく食べます。",
+    "relatedRecipeIds": [],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-24",
