@@ -457,13 +457,14 @@
     "lastBoughtDate": "2026/12/23",
     "maker": "",
     "price": "",
-    "cookingTip": "トーストにのせる前にレンジで30秒温めると香ばしさアップ。春菊サラダでは舞茸と一緒に油なしで炒めて使います。",
+    "cookingTip": "ラップに包んでレンジで30秒温めると香ばしさアップします。トーストやサラダによく使います。夏には冷やし中華を毎週食べるので、そこにも大活躍です。",
     "relatedRecipeIds": [
       "recipe-48",
       "recipe-44",
       "recipe-22",
       "recipe-02"
-    ]
+    ],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-35",
