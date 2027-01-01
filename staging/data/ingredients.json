@@ -128,8 +128,11 @@
     "lastBoughtDate": "2026/12/23",
     "maker": "",
     "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
+    "cookingTip": "水曜日だけ売っている魚です。安くて冷凍で売っているので食べたい時に食べれるのも良いです。\n水で解凍して、アジシオを振って、くっつかないアルミホイルに乗せて、トースターで表面(身側)5分、裏面(皮側)3分焼けばすぐに食べられます。",
+    "relatedRecipeIds": [
+      "recipe-14"
+    ],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-28",
