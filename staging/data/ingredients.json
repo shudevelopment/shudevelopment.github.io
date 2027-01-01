@@ -713,6 +713,28 @@
     "cookingTipManualFlag": "要AI要約"
   },
   {
+    "id": "ing-66",
+    "title": "トップバリュ ベストプライス 和風だし",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "トップバリュ ベストプライス｜税抜¥117（税込目安¥126）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "普段はインスタント味噌汁に入れるのに重宝しています。料理にももちろん使います。",
+    "relatedRecipeIds": [
+      "recipe-19",
+      "recipe-18"
+    ],
+    "cookingTipManualFlag": "要AI要約"
+  },
+  {
     "id": "ing-21",
     "title": "白ねぎ（束）",
     "store": "ザ・ビッグ",
@@ -1394,27 +1416,6 @@
     "cookingTip": "",
     "relatedRecipeIds": [],
     "cookingTipManualFlag": "要AI要約"
-  },
-  {
-    "id": "ing-66",
-    "title": "トップバリュ ベストプライス 和風だし",
-    "store": "ザ・ビッグ",
-    "foodCategory": "調味料・だし",
-    "summary": "トップバリュ ベストプライス｜税抜¥117（税込目安¥126）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/01",
-    "maker": "",
-    "price": "",
-    "cookingTip": "鶏がらスープの素と1:1で合わせるWだしちゃんこ鍋や、貝の旨みを引き立てるスンドゥブのベースとして活躍します。",
-    "relatedRecipeIds": [
-      "recipe-19",
-      "recipe-18"
-    ]
   },
   {
     "id": "ing-67",
