@@ -1112,14 +1112,15 @@
     "lastBoughtDate": "2026/12/01",
     "maker": "",
     "price": "",
-    "cookingTip": "南蛮漬けでは最初にタレへ漬けておくと辛味が抜けます。親子丼やスパイスカレーでは強火で炒めて甘みを引き出して使います。",
+    "cookingTip": "飴色に炒めて甘みを出すことで、パスタやカレーが絶品になります。卵、玉ねぎをレンジでチンして、マヨネーズを加えた簡単タルタルソースにも重宝します。",
     "relatedRecipeIds": [
       "recipe-41",
       "recipe-35",
       "recipe-30",
       "recipe-12",
       "recipe-05"
-    ]
+    ],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-30",
