@@ -959,8 +959,9 @@
     "lastBoughtDate": "2026/12/15",
     "maker": "",
     "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
+    "cookingTip": "細麺で稲庭うどんみたいですが、コシが凄くあって美味しいです。ゆで時間が12分と長いのが難点です。",
+    "relatedRecipeIds": [],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-46",
