@@ -212,11 +212,12 @@
     "lastBoughtDate": "2026/12/23",
     "maker": "",
     "price": "",
-    "cookingTip": "200mlパックがワンパンのクリームパスタやカルボナーラ1回分にぴったり使い切れて無駄が出ません。",
+    "cookingTip": "パスタやグラタンに使います。200mlパックがワンパンのクリームパスタやカルボナーラ1回分にぴったり使い切れて無駄が出ません。",
     "relatedRecipeIds": [
       "recipe-37",
       "recipe-20"
-    ]
+    ],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-49",
