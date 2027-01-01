@@ -620,6 +620,24 @@
     "cookingTipManualFlag": "要AI要約"
   },
   {
+    "id": "ing-61",
+    "title": "トップバリュ ベストプライス 海苔とたまごのふりかけ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "トップバリュ ベストプライス｜税抜¥157（税込目安¥169）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/01",
+    "purchasedDates": [
+      "2026/12/01"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/01",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
     "id": "ing-21",
     "title": "白ねぎ（束）",
     "store": "ザ・ビッグ",
@@ -1301,24 +1319,6 @@
     "cookingTip": "",
     "relatedRecipeIds": [],
     "cookingTipManualFlag": "要AI要約"
-  },
-  {
-    "id": "ing-61",
-    "title": "トップバリュ ベストプライス 海苔とたまごのふりかけ",
-    "store": "ザ・ビッグ",
-    "foodCategory": "調味料・だし",
-    "summary": "トップバリュ ベストプライス｜税抜¥157（税込目安¥169）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/01",
-    "purchasedDates": [
-      "2026/12/01"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/01",
-    "maker": "",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
   },
   {
     "id": "ing-62",
