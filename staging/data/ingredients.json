@@ -475,6 +475,25 @@
     "relatedRecipeIds": []
   },
   {
+    "id": "ing-45",
+    "title": "和日彩々 さぬきうどん",
+    "store": "ザ・ビッグ",
+    "foodCategory": "パン・米・麺",
+    "summary": "トップバリュ 和日彩々｜税抜¥137（税込目安¥147）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/15",
+    "purchasedDates": [
+      "2026/12/15"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/15",
+    "maker": "",
+    "price": "",
+    "cookingTip": "細麺で稲庭うどんみたいですが、コシが凄くあって美味しいです。ゆで時間が12分と長いのが難点です。",
+    "relatedRecipeIds": [],
+    "cookingTipManualFlag": "要AI要約"
+  },
+  {
     "id": "ing-21",
     "title": "白ねぎ（束）",
     "store": "ザ・ビッグ",
@@ -943,25 +962,6 @@
     ],
     "cookingTipManualFlag": "要AI要約",
     "hidden": true
-  },
-  {
-    "id": "ing-45",
-    "title": "和日彩々 さぬきうどん",
-    "store": "ザ・ビッグ",
-    "foodCategory": "パン・米・麺",
-    "summary": "トップバリュ 和日彩々｜税抜¥137（税込目安¥147）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/15",
-    "purchasedDates": [
-      "2026/12/15"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/15",
-    "maker": "",
-    "price": "",
-    "cookingTip": "細麺で稲庭うどんみたいですが、コシが凄くあって美味しいです。ゆで時間が12分と長いのが難点です。",
-    "relatedRecipeIds": [],
-    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-46",
