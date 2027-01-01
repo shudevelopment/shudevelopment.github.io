@@ -376,11 +376,12 @@
     "lastBoughtDate": "2026/12/15",
     "maker": "",
     "price": "",
-    "cookingTip": "ヨーグルト＆はちみつトーストの彩りに。ケーキでは半分に切って先端を中心に向けて並べるときれいに仕上がります。",
+    "cookingTip": "溶かしたチョコと食べれば絶品デザートに、朝食には蜂蜜と合わせるととっても美味しいです。",
     "relatedRecipeIds": [
       "recipe-46",
       "recipe-23"
-    ]
+    ],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-52",
