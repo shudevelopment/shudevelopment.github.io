@@ -472,4 +472,74 @@
   border-top: 1px solid var(--border);
 }
 
+.ing-qe-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ing-qe-hide-btn {
+  appearance: none;
+  width: 100%;
+  padding: 7px 12px;
+  border: 1px solid rgba(80, 84, 86, 0.28);
+  border-radius: 6px;
+  background-color: transparent;
+  color: var(--text-sub, #505456);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ing-qe-hide-btn:disabled,
+.ing-qe-unhide-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.ing-purchase-group--hidden {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px dashed rgba(80, 84, 86, 0.35);
+}
+
+.ing-purchase-group--hidden .ing-purchase-group-dot {
+  background-color: rgba(80, 84, 86, 0.35);
+}
+
+.ing-card--hidden {
+  opacity: 0.72;
+  border-style: dashed;
+  border-left: 3px dashed rgba(80, 84, 86, 0.4);
+}
+
+.ing-hidden-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background-color: rgba(80, 84, 86, 0.14);
+  color: var(--text, #505456);
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ing-qe-unhide-btn {
+  flex-shrink: 0;
+  appearance: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--accent, #7C8E96);
+  background-color: var(--accent, #7C8E96);
+  color: #FFFFFF;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
 

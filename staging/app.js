@@ -1426,8 +1426,52 @@
             data-ing-qe-save="${escapeHtml(id)}"
             ${isSaving ? "disabled" : ""}
           >${isSaving ? "保存中..." : "保存して反映"}</button>
+          <button
+            type="button"
+            class="ing-qe-hide-btn"
+            data-ing-qe-visibility="${escapeHtml(id)}"
+            data-target-hidden="true"
+            ${isSaving ? "disabled" : ""}
+          >この食材を非表示にする</button>
         </div>
       </div>
+    `;
+  }
+
+  function isIngredientHidden(item) {
+    return Boolean(item && item.hidden === true);
+  }
+
+  function renderHiddenIngredientCard(item) {
+    const id = String(item.id || "");
+    const title = getItemTitle(item);
+    const foodCategory = getIngredientFoodCategory(item);
+    const store = getIngredientStore(item);
+    const summary = (item.summary && String(item.summary).trim()) || "";
+    const isSaving = ingEditorState.savingIds.has(id);
+
+    return `
+      <article class="ing-card ing-card--hidden" data-ing-id="${escapeHtml(id)}">
+        <div class="ing-card-meta">
+          <span class="ing-hidden-badge">非表示中</span>
+          <span class="tag-label tag-label--sm">${escapeHtml(store)}</span>
+          <span class="ing-card-meta-sep" aria-hidden="true">·</span>
+          <span class="tag-label tag-label--sm">${escapeHtml(foodCategory)}</span>
+        </div>
+        <div class="ing-card-head">
+          <div class="ing-card-main">
+            <h2 class="ing-card-title">${escapeHtml(title)}</h2>
+          </div>
+          <button
+            type="button"
+            class="ing-qe-unhide-btn"
+            data-ing-qe-visibility="${escapeHtml(id)}"
+            data-target-hidden="false"
+            ${isSaving ? "disabled" : ""}
+          >${isSaving ? "処理中..." : "再表示する"}</button>
+        </div>
+        ${summary ? `<p class="ing-card-summary">${escapeHtml(summary)}</p>` : ""}
+      </article>
     `;
   }
 
@@ -1530,7 +1574,9 @@
     if (!Array.isArray(items) || items.length === 0) {
       return "";
     }
-    const sorted = sortIngredientsBySpec(items);
+    const visibleItems = items.filter((it) => !isIngredientHidden(it));
+    const hiddenItems = items.filter((it) => isIngredientHidden(it));
+    const sorted = sortIngredientsBySpec(visibleItems);
     const recipeMap = getRecipeLookupMap();
 
     const groups = [
@@ -1570,6 +1616,25 @@
           </section>
         `
       );
+
+    if (IS_STAGING_ENV && ingEditorState.active && hiddenItems.length > 0) {
+      blocks.push(`
+        <section class="ing-purchase-group ing-purchase-group--hidden" aria-label="非表示中の食材">
+          <div class="ing-purchase-group-head">
+            <h2 class="ing-purchase-group-title">
+              <span class="ing-purchase-group-dot" aria-hidden="true"></span>
+              <span>非表示中の食材（編集モードのみ表示）</span>
+            </h2>
+            <span class="ing-purchase-group-count">${hiddenItems.length}件</span>
+          </div>
+          <div class="ing-list">${hiddenItems.map((item) => renderHiddenIngredientCard(item)).join("")}</div>
+        </section>
+      `);
+    }
+
+    if (blocks.length === 0) {
+      return `<div class="empty-state">表示中の食材がありません。</div>`;
+    }
 
     return blocks.join("");
   }
@@ -2114,8 +2179,9 @@
   function renderIngredientsFoodCategoryIndexView(cat, storeName) {
     const allItems = getItems(cat.id);
     const storeItems = allItems.filter((item) => getIngredientStore(item) === storeName);
+    const storeVisibleItems = storeItems.filter((item) => !isIngredientHidden(item));
     const foodCatCounts = new Map();
-    storeItems.forEach((item) => {
+    storeVisibleItems.forEach((item) => {
       const fc = getIngredientFoodCategory(item);
       foodCatCounts.set(fc, (foodCatCounts.get(fc) || 0) + 1);
     });
@@ -2150,7 +2216,7 @@
       .join("");
 
     const storeAllRowHtml =
-      storeItems.length > 0
+      storeVisibleItems.length > 0
         ? `
           <li class="category-list-item category-list-item--all">
             <a href="#/category/${encodeURIComponent(cat.id)}/${encodeURIComponent(storeName)}/all" class="category-row">
@@ -2159,7 +2225,7 @@
                 <span class="category-name-ja">${escapeHtml(storeName)}のすべてを表示</span>
               </span>
               <span class="category-row-right">
-                <span>全${storeItems.length}件</span>
+                <span>全${storeVisibleItems.length}件</span>
                 <span class="category-arrow" aria-hidden="true">→</span>
               </span>
             </a>
@@ -2180,7 +2246,7 @@
       <header class="page-header">
         <div class="page-title-row">
           <h1 class="page-title">${escapeHtml(storeName)}</h1>
-          <span class="page-count">${storeItems.length}件</span>
+          <span class="page-count">${storeVisibleItems.length}件</span>
         </div>
         <p class="page-subtitle">${escapeHtml(cat.ja || cat.label)}｜カテゴリー別・頻度順</p>
       </header>
@@ -2190,7 +2256,7 @@
       <section aria-labelledby="ing-foodcat-heading">
         <h2 id="ing-foodcat-heading" class="section-heading">食材カテゴリー</h2>
         ${
-          storeItems.length > 0
+          storeVisibleItems.length > 0
             ? `<ul class="category-list">${foodCatRowsHtml}${storeAllRowHtml}</ul>`
             : `<div class="empty-state">該当する店舗の食材がありません。</div>`
         }
@@ -2217,6 +2283,7 @@
     const scopedItems = isAllInStore
       ? storeItems
       : storeItems.filter((item) => getIngredientFoodCategory(item) === foodCatName);
+    const scopedVisibleItems = scopedItems.filter((item) => !isIngredientHidden(item));
 
     const displayTitle = isAllInStore ? `${storeName}（すべて）` : foodCatName;
     const cardsHtml =
@@ -2232,7 +2299,7 @@
       <header class="page-header">
         <div class="page-title-row">
           <h1 class="page-title">${escapeHtml(displayTitle)}</h1>
-          <span class="page-count">${scopedItems.length}件</span>
+          <span class="page-count">${scopedVisibleItems.length}件</span>
         </div>
         <p class="page-subtitle">${escapeHtml(storeName)}｜${escapeHtml(cat.ja || cat.label)}</p>
       </header>
@@ -5260,6 +5327,58 @@
             saveBtn.disabled = false;
             saveBtn.textContent = "保存して反映";
             showToast(err && err.message ? err.message : "保存に失敗しました");
+          }
+          return;
+        }
+
+        const visBtn = event.target.closest("[data-ing-qe-visibility]");
+        if (visBtn && IS_STAGING_ENV) {
+          const id = visBtn.getAttribute("data-ing-qe-visibility") || "";
+          const targetHidden = visBtn.getAttribute("data-target-hidden") === "true";
+          if (!id) return;
+
+          const currentItems = getItems("ingredients");
+          const targetItem = currentItems.find((it) => String(it.id || "") === id);
+          if (!targetItem) return;
+
+          const updatedItem = { ...targetItem };
+          if (targetHidden) {
+            updatedItem.hidden = true;
+          } else {
+            delete updatedItem.hidden;
+          }
+
+          ingEditorState.savingIds.add(id);
+          visBtn.disabled = true;
+          visBtn.textContent = targetHidden ? "非表示中..." : "再表示中...";
+
+          try {
+            let res = null;
+            if (!ingEditorState.previewOnly) {
+              res = await postIngredientsToGas({
+                mode: "ingredients_update",
+                passcode: getStagingIngPasscode(),
+                visibilityToggleOnly: true,
+                item: { ...updatedItem, hidden: targetHidden },
+              });
+            }
+            state.categoryData.ingredients = sortIngredientsBySpec(
+              currentItems.map((it) => (String(it.id || "") === id ? updatedItem : it))
+            );
+            ingEditorState.savingIds.delete(id);
+            render();
+            showToast(
+              ingEditorState.previewOnly
+                ? targetHidden
+                  ? "プレビュー上で非表示にしました（下部の「非表示中の食材」から再表示できます）"
+                  : "プレビュー上で再表示しました"
+                : (res && res.message) || (targetHidden ? "非表示にしました" : "再表示しました")
+            );
+          } catch (err) {
+            ingEditorState.savingIds.delete(id);
+            visBtn.disabled = false;
+            visBtn.textContent = targetHidden ? "この食材を非表示にする" : "再表示する";
+            showToast(err && err.message ? err.message : "更新に失敗しました");
           }
           return;
         }
