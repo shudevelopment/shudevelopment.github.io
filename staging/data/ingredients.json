@@ -310,10 +310,11 @@
     "lastBoughtDate": "2026/12/15",
     "maker": "",
     "price": "",
-    "cookingTip": "3cm幅に刻んでレンジ（500W）で4分加熱し、水気を切って4倍濃縮麺つゆとハイミーで和えるだけで定番おひたしに。",
+    "cookingTip": "困った時に簡単に1品。3cm幅に刻んでレンジ（500W）で4分加熱し、水気を切って4倍濃縮麺つゆとハイミーで和えるだけで定番おひたしに。",
     "relatedRecipeIds": [
       "recipe-03"
-    ]
+    ],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-18",
