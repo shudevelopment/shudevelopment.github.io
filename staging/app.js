@@ -3754,6 +3754,7 @@
           ${renderProsCons(blk.prosCons)}
           ${renderCheckCards(blk.checkCards)}
           ${renderSubSections(blk.subSections)}
+          ${renderCallout(blk.midCallout)}
           ${renderParagraphs(blk.afterParagraphs)}
           ${renderCallout(blk.callout)}
           ${subBoxHtml}
