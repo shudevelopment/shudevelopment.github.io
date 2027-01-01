@@ -242,7 +242,7 @@
   },
   {
     "id": "ing-50",
-    "title": "トップバリュ ベストプライス 3種のおかず（冷凍）",
+    "title": "トップバリュ ベストプライス 3種のおかず",
     "store": "ザ・ビッグ",
     "foodCategory": "冷凍食品",
     "summary": "トップバリュ ベストプライス｜税抜¥147（税込目安¥158）",
@@ -258,7 +258,8 @@
     "maker": "",
     "price": "",
     "cookingTip": "",
-    "relatedRecipeIds": []
+    "relatedRecipeIds": [],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-51",
