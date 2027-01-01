@@ -906,7 +906,7 @@
     "lastBoughtDate": "2026/12/15",
     "maker": "",
     "price": "",
-    "cookingTip": "オムライス・親子丼・カルボナーラは火を止めて余熱で固めるととろとろに。チャーハンはご飯の上へ直接割って強火で炒めるとパラパラに。",
+    "cookingTip": "ビッグは水曜日によく50円引きクーポンが出ているので安く買っています。",
     "relatedRecipeIds": [
       "recipe-31",
       "recipe-41",
@@ -916,7 +916,8 @@
       "recipe-21",
       "recipe-29",
       "recipe-28"
-    ]
+    ],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-40",
