@@ -333,10 +333,11 @@
     "lastBoughtDate": "2026/12/15",
     "maker": "",
     "price": "",
-    "cookingTip": "3cm幅に切ってひき肉・なめこと炒め、甘辛の合わせ調味料でさっと煮込むとご飯が進む丼になります。",
+    "cookingTip": "チジミや、鍋、炒め料理などいろんな料理に入れてみると香りも彩りも良くなって美味しいです",
     "relatedRecipeIds": [
       "recipe-39"
-    ]
+    ],
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-19",
