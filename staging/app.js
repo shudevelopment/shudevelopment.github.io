@@ -1641,16 +1641,23 @@
           ? " ing-card--resting"
           : "";
 
+    const imgSrc = resolveImageSrc(item.image, "ingredients");
+    const thumbHtml = imgSrc
+      ? `<div class="ing-card-thumb"><img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.parentElement.style.display='none';"></div>`
+      : "";
+
     return `
       <article class="ing-card${cardFreqClass}${isDirty ? " ing-card--dirty" : ""}" data-ing-id="${escapeHtml(id)}">
         ${topBadgesHtml}
-        <div class="ing-card-head">
+        <div class="ing-card-head${imgSrc ? " ing-card-head--with-thumb" : ""}">
+          ${thumbHtml}
           <div class="ing-card-main">
             <h2 class="ing-card-title">${escapeHtml(title)}</h2>
             ${price ? `<div class="ing-card-price">${escapeHtml(price)}</div>` : ""}
+            ${imgSrc && summary ? `<p class="ing-card-summary ing-card-summary--inline">${escapeHtml(summary)}</p>` : ""}
           </div>
         </div>
-        ${summary ? `<p class="ing-card-summary">${escapeHtml(summary)}</p>` : ""}
+        ${!imgSrc && summary ? `<p class="ing-card-summary">${escapeHtml(summary)}</p>` : ""}
         ${cookingTipHtml}
         ${recipeChipsHtml}
         ${links.length > 0 ? `<div class="ing-card-actions ing-card-actions--bottom">${renderAffiliateButtons(links, true)}</div>` : ""}

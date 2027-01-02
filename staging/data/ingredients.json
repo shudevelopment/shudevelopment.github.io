@@ -68,7 +68,8 @@
       "recipe-18",
       "recipe-24",
       "recipe-20"
-    ]
+    ],
+    "edited": true
   },
   {
     "id": "ing-15",
@@ -303,10 +304,9 @@
     "lastBoughtDate": "2026/12/23",
     "maker": "",
     "price": "",
-    "cookingTip": "クーポンが出ていて安かったです。",
+    "cookingTip": "クーポンが出ていてお得だったため購入。パリッとした食感と海苔の風味がクセになります。",
     "relatedRecipeIds": [],
-    "edited": true,
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-35",
@@ -353,7 +353,8 @@
       "recipe-22",
       "recipe-34",
       "recipe-33"
-    ]
+    ],
+    "edited": true
   },
   {
     "id": "ing-44",
@@ -512,10 +513,9 @@
     "lastBoughtDate": "2026/12/23",
     "maker": "",
     "price": "",
-    "cookingTip": "クーポンが出ていて安かったです。",
+    "cookingTip": "クーポンが出ていてお得だったため購入。香ばしいえびの風味とサクサク食感で手が止まりません。",
     "relatedRecipeIds": [],
-    "edited": true,
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-71",
@@ -534,8 +534,7 @@
     "price": "",
     "cookingTip": "",
     "relatedRecipeIds": [],
-    "edited": true,
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-72",
@@ -762,10 +761,9 @@
     "lastBoughtDate": "2026/12/15",
     "maker": "",
     "price": "",
-    "cookingTip": "赤ちゃんのミルク用に買っています。\n我が家は2階で生活しているので、水を汲みに行くのがめんどうなためです。",
+    "cookingTip": "赤ちゃんのミルク作り用に常備しています。2階で生活しているため、水を汲みに行く手間を省けるケース買いが便利です。",
     "relatedRecipeIds": [],
-    "edited": true,
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-80",
@@ -802,7 +800,8 @@
     "maker": "",
     "price": "",
     "cookingTip": "",
-    "relatedRecipeIds": []
+    "relatedRecipeIds": [],
+    "edited": true
   },
   {
     "id": "ing-62",
@@ -839,7 +838,8 @@
     "maker": "",
     "price": "",
     "cookingTip": "",
-    "relatedRecipeIds": []
+    "relatedRecipeIds": [],
+    "edited": true
   },
   {
     "id": "ing-64",
@@ -923,7 +923,8 @@
       "recipe-22",
       "recipe-09",
       "recipe-02"
-    ]
+    ],
+    "edited": true
   },
   {
     "id": "ing-74",
@@ -978,10 +979,9 @@
     "lastBoughtDate": "2026/12/01",
     "maker": "",
     "price": "",
-    "cookingTip": "YouTuber(クロッサム森田)の森田さんが多様しているため我が家も購入しました。\n玉ねぎを炒める前に少量いれたり、ブライン液に少量いれて肉を柔らかくジューシーにしたりしています。",
+    "cookingTip": "YouTuber（クロッサム森田さん）の調理法を参考に導入。玉ねぎを炒める前に少量加えたり、ブライン液に混ぜてお肉を柔らかくジューシーに仕上げたりと重宝しています。",
     "relatedRecipeIds": [],
-    "edited": true,
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   },
   {
     "id": "ing-21",
@@ -1204,7 +1204,8 @@
       "recipe-22",
       "recipe-02"
     ],
-    "hidden": true
+    "hidden": true,
+    "edited": true
   },
   {
     "id": "ing-36",
@@ -1445,7 +1446,8 @@
     "price": "",
     "cookingTip": "",
     "relatedRecipeIds": [],
-    "hidden": true
+    "hidden": true,
+    "edited": true
   },
   {
     "id": "ing-48",
@@ -1474,7 +1476,8 @@
       "recipe-34",
       "recipe-33"
     ],
-    "hidden": true
+    "hidden": true,
+    "edited": true
   },
   {
     "id": "ing-54",
@@ -1549,7 +1552,9 @@
     "maker": "",
     "price": "",
     "cookingTip": "",
-    "relatedRecipeIds": []
+    "relatedRecipeIds": [],
+    "edited": true,
+    "image": "ing-01.jpg"
   },
   {
     "id": "ing-02",
@@ -1569,7 +1574,9 @@
     "cookingTip": "カプリ風サラダトーストにミニトマトと一緒にのせると、より本格的でリッチな味わいになります。",
     "relatedRecipeIds": [
       "recipe-22"
-    ]
+    ],
+    "edited": true,
+    "image": "ing-02.jpg"
   },
   {
     "id": "ing-03",
@@ -1590,7 +1597,8 @@
     "relatedRecipeIds": [
       "recipe-35",
       "recipe-22"
-    ]
+    ],
+    "edited": true
   },
   {
     "id": "ing-04",
@@ -1610,7 +1618,9 @@
     "cookingTip": "4号スポンジを2個使い、一番上の段だけ平らになるよう包丁で整えてのせると、きれいにデコレーションできます。",
     "relatedRecipeIds": [
       "recipe-46"
-    ]
+    ],
+    "edited": true,
+    "image": "ing-04.jpg"
   },
   {
     "id": "ing-05",
@@ -1630,7 +1640,9 @@
     "cookingTip": "マスカルポーネに少しずつ垂らして伸ばしてから残りを加え、泡立ちすぎないよう8分立てで止めるのがなめらかに仕上げるコツです。",
     "relatedRecipeIds": [
       "recipe-46"
-    ]
+    ],
+    "edited": true,
+    "image": "ing-05.jpg"
   },
   {
     "id": "ing-06",
@@ -1650,7 +1662,9 @@
     "cookingTip": "先にヘラで滑らかに伸ばしてから少量の生クリームで溶き、8分立てにするとコクのある本格ケーキクリームになります。",
     "relatedRecipeIds": [
       "recipe-46"
-    ]
+    ],
+    "edited": true,
+    "image": "ing-06.jpg"
   },
   {
     "id": "ing-07",
@@ -1671,7 +1685,9 @@
     "relatedRecipeIds": [
       "recipe-48",
       "recipe-24"
-    ]
+    ],
+    "edited": true,
+    "image": "ing-07.jpg"
   },
   {
     "id": "ing-08",
@@ -1689,7 +1705,9 @@
     "maker": "",
     "price": "",
     "cookingTip": "",
-    "relatedRecipeIds": []
+    "relatedRecipeIds": [],
+    "edited": true,
+    "image": "ing-08.jpg"
   },
   {
     "id": "ing-09",
@@ -1707,7 +1725,9 @@
     "maker": "",
     "price": "",
     "cookingTip": "",
-    "relatedRecipeIds": []
+    "relatedRecipeIds": [],
+    "edited": true,
+    "image": "ing-09.jpg"
   },
   {
     "id": "ing-10",
@@ -1725,7 +1745,8 @@
     "maker": "",
     "price": "",
     "cookingTip": "",
-    "relatedRecipeIds": []
+    "relatedRecipeIds": [],
+    "edited": true
   },
   {
     "id": "ing-11",
@@ -1743,7 +1764,9 @@
     "maker": "",
     "price": "",
     "cookingTip": "",
-    "relatedRecipeIds": []
+    "relatedRecipeIds": [],
+    "edited": true,
+    "image": "ing-11.jpg"
   },
   {
     "id": "ing-76",
@@ -1760,9 +1783,8 @@
     "lastBoughtDate": "2026/12/01",
     "maker": "",
     "price": "",
-    "cookingTip": "妻が大好きなお菓子です。沢山入っていて安いです。ダイエットのためお休み中",
+    "cookingTip": "妻のお気に入りのお菓子です。たっぷり入っていてコスパ抜群ですが、現在はダイエットのためお休み中です。",
     "relatedRecipeIds": [],
-    "edited": true,
-    "cookingTipManualFlag": "要AI要約"
+    "edited": true
   }
 ]
