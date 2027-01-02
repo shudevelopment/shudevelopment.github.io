@@ -226,7 +226,8 @@
       "recipe-37",
       "recipe-20"
     ],
-    "edited": true
+    "edited": true,
+    "image": "ing-37.jpg"
   },
   {
     "id": "ing-49",
@@ -587,7 +588,8 @@
     "price": "",
     "cookingTip": "",
     "relatedRecipeIds": [],
-    "edited": true
+    "edited": true,
+    "image": "ing-82.jpg"
   },
   {
     "id": "ing-17",
@@ -1011,7 +1013,8 @@
     "price": "",
     "cookingTip": "YouTuber（クロッサム森田さん）の調理法を参考に導入。玉ねぎを炒める前に少量加えたり、ブライン液に混ぜてお肉を柔らかくジューシーに仕上げたりと重宝しています。",
     "relatedRecipeIds": [],
-    "edited": true
+    "edited": true,
+    "image": "ing-81.jpg"
   },
   {
     "id": "ing-21",
@@ -1150,7 +1153,8 @@
     "price": "",
     "cookingTip": "",
     "relatedRecipeIds": [],
-    "edited": true
+    "edited": true,
+    "image": "ing-78.jpg"
   },
   {
     "id": "ing-23",
