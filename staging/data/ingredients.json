@@ -137,7 +137,8 @@
     "cookingTip": "ノンフライヤーや、トーストでの魚焼きによく使います。",
     "relatedRecipeIds": [],
     "edited": true,
-    "cookingTipManualFlag": "要AI要約"
+    "cookingTipManualFlag": "要AI要約",
+    "image": "ing-88.jpg"
   },
   {
     "id": "ing-12",
