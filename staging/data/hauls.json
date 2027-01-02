@@ -1,5 +1,247 @@
 [
   {
+    "id": "haul-20261231-big-aeon",
+    "date": "2026/12/31",
+    "title": "大晦日の買い出しまとめ（ザ・ビッグ＆イオン）",
+    "subtitle": "ザ・ビッグ2回＋イオン1回の全17品（合計 ¥5,350・オーナーズ対象）",
+    "store": "ザ・ビッグ / イオン",
+    "totalPrice": 5350,
+    "discountText": "内訳：ザ・ビッグ淀江（17:30）¥2,738 ／ ザ・ビッグ淀江（19:11）¥1,677 ／ イオン日吉津店（18:17）¥935（オーナーズカード3%キャッシュバック対象）",
+    "itemCount": 20,
+    "uniqueCount": 17,
+    "tags": [
+      "ザ・ビッグ",
+      "イオン",
+      "大晦日",
+      "買い出し"
+    ],
+    "intro": "2026年12月31日（木）大晦日の買い出し記録です。ザ・ビッグ淀江で定番食材・野菜・お刺身・国産豚肉を、イオン日吉津店で赤ちゃん用の歯ブラシセットを購入しました。",
+    "sections": [
+      {
+        "heading": "野菜・果物・豆腐・定番食材（ザ・ビッグ淀江）",
+        "note": "いつもの定番（にがり仕込み木綿豆腐・和日彩々 絹厚揚げ・朝のひかり食パン・ヨーグルト・みそ汁わかめ）に加え、ポンカン・春菊・エリンギ徳用・お菓子類を購入しました。",
+        "items": [
+          {
+            "id": "ing-83",
+            "brand": "",
+            "name": "ポンカン",
+            "quantity": "1袋",
+            "price": 497,
+            "unitPriceNote": "税抜¥497（税込目安¥536）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "ing-84",
+            "brand": "",
+            "name": "エリンギ徳用",
+            "quantity": "1パック",
+            "price": 197,
+            "unitPriceNote": "税抜¥197（税込目安¥212）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "ing-85",
+            "brand": "",
+            "name": "春菊",
+            "quantity": "1束",
+            "price": 197,
+            "unitPriceNote": "税抜¥197（税込目安¥212）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "ing-34",
+            "brand": "やまみ",
+            "name": "にがり仕込み 木綿豆腐",
+            "quantity": "1丁",
+            "price": 57,
+            "unitPriceNote": "税抜¥57（税込目安¥61）",
+            "image": "./assets/ingredients/ing-34.jpg",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "ing-33",
+            "brand": "トップバリュ 和日彩々",
+            "name": "和日彩々 絹厚揚げ",
+            "quantity": "2個",
+            "price": 154,
+            "unitPriceNote": "税抜¥77 × 2個（税込目安¥166）",
+            "image": "./assets/ingredients/ing-33.jpg",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "ing-62",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス みそ汁 わかめ",
+            "quantity": "1袋",
+            "price": 87,
+            "unitPriceNote": "税抜¥87（税込目安¥93）",
+            "image": "https://storage.topvalu.net/assets/contents/images/product/294341/4549414106343_PC_L.jpg",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "ing-86",
+            "brand": "",
+            "name": "みそ5食",
+            "quantity": "1袋",
+            "price": 197,
+            "unitPriceNote": "税抜¥197（税込目安¥212）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "ing-41",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス ヨーグルト",
+            "quantity": "1個",
+            "price": 127,
+            "unitPriceNote": "税抜¥127（税込目安¥137）",
+            "image": "https://storage.topvalu.net/assets/contents/images/product/294993/4901810768448_PC_L.jpg",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "ing-43",
+            "brand": "",
+            "name": "朝のひかり食パン",
+            "quantity": "2斤",
+            "price": 190,
+            "unitPriceNote": "税抜¥95 × 2個（税込目安¥205）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "ing-87",
+            "brand": "",
+            "name": "ミルク",
+            "quantity": "1本",
+            "price": 297,
+            "unitPriceNote": "税抜¥297（税込目安¥320）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "ing-73",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス ひとくちチョコレート",
+            "quantity": "1袋",
+            "price": 257,
+            "unitPriceNote": "税抜¥257（税込目安¥277）",
+            "image": "https://storage.topvalu.net/assets/contents/images/product/293223/4549414696424_PC_L.jpg",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "ing-89",
+            "brand": "トップバリュ ベストプライス",
+            "name": "トップバリュ ベストプライス ホワイトマシュマロ",
+            "quantity": "1袋",
+            "price": 97,
+            "unitPriceNote": "税抜¥97（税込目安¥104）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          }
+        ]
+      },
+      {
+        "heading": "お肉・お刺身（ザ・ビッグ淀江 19:11）",
+        "note": "大晦日の夕食・年越し用にお刺身2品と国産豚肉を追加購入しました。",
+        "items": [
+          {
+            "id": "ing-90",
+            "brand": "",
+            "name": "国産豚肉",
+            "quantity": "1パック",
+            "price": 356,
+            "unitPriceNote": "税抜¥356（税込目安¥384）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "ing-91",
+            "brand": "",
+            "name": "刺身用赤えび",
+            "quantity": "1パック",
+            "price": 797,
+            "unitPriceNote": "税抜¥797（税込目安¥860）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "ing-92",
+            "brand": "",
+            "name": "紋甲いかそうめん",
+            "quantity": "1パック",
+            "price": 397,
+            "unitPriceNote": "税抜¥397（税込目安¥428）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          }
+        ]
+      },
+      {
+        "heading": "日用品・ベビー用品（ザ・ビッグ＆イオン日吉津店）",
+        "note": "くっつかないホイル5mを2本と、イオン日吉津店で赤ちゃん用の乳歯ブラシセットを購入しました。",
+        "items": [
+          {
+            "id": "ing-88",
+            "brand": "",
+            "name": "くっつかないホイル 5m",
+            "quantity": "2本",
+            "price": 174,
+            "unitPriceNote": "税抜¥87 × 2個（税込目安¥191・10%対象）",
+            "image": "",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "id": "ing-93",
+            "brand": "コンビ",
+            "name": "テテオ はじめて歯みがき 乳歯ブラシセット",
+            "quantity": "1個",
+            "price": 850,
+            "unitPriceNote": "イオン日吉津店購入・税抜¥850（税込¥935）",
+            "image": "https://www.combi.co.jp/img/goods/L/115608.jpg",
+            "memo": "",
+            "link": "",
+            "linkLabel": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "haul-20261223-xmas",
     "date": "2026/12/23",
     "title": "クリスマスパーティー用に購入した食材まとめ",
