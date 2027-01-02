@@ -96,7 +96,7 @@
           {
             "id": "ing-86",
             "brand": "",
-            "name": "みそ5食",
+            "name": "いつもの味噌汁（5食）",
             "quantity": "1袋",
             "price": 197,
             "unitPriceNote": "税抜¥197（税込目安¥212）",
@@ -131,12 +131,12 @@
           },
           {
             "id": "ing-87",
-            "brand": "",
-            "name": "ミルク",
-            "quantity": "1本",
+            "brand": "Terry's",
+            "name": "テリーズ オレンジチョコレート ミルク",
+            "quantity": "1個",
             "price": 297,
             "unitPriceNote": "税抜¥297（税込目安¥320）",
-            "image": "",
+            "image": "./assets/ingredients/ing-87.jpg",
             "memo": "",
             "link": "",
             "linkLabel": ""
