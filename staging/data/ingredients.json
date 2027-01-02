@@ -1080,8 +1080,10 @@
     "lastBoughtDate": "2026/12/31",
     "maker": "",
     "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
+    "cookingTip": "小ぶりのエリンギだったので丸ごと天ぷらにしました。とてもジューシーで美味しかったです。",
+    "relatedRecipeIds": [],
+    "edited": true,
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-85",
@@ -1221,8 +1223,10 @@
     "lastBoughtDate": "2026/12/31",
     "maker": "",
     "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
+    "cookingTip": "8匹入っていたので4匹は天ぷら、4匹は刺身にしました。",
+    "relatedRecipeIds": [],
+    "edited": true,
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-92",
