@@ -44,8 +44,7 @@
       "recipe-27",
       "recipe-01"
     ],
-    "edited": true,
-    "image": "https://storage.topvalu.net/assets/contents/images/product/290741/4549414681536_PC_L.jpg"
+    "edited": true
   },
   {
     "id": "ing-14",
@@ -179,7 +178,8 @@
     "price": "",
     "cookingTip": "レンジで温めて大根おろし・刻みねぎ・麺つゆをかけるだけで絶品おかずに。お酒のおつまみにもぴったりの1品です。",
     "relatedRecipeIds": [],
-    "edited": true
+    "edited": true,
+    "image": "ing-33.jpg"
   },
   {
     "id": "ing-34",
@@ -202,7 +202,8 @@
       "recipe-47",
       "recipe-18"
     ],
-    "edited": true
+    "edited": true,
+    "image": "ing-34.jpg"
   },
   {
     "id": "ing-37",
@@ -268,7 +269,8 @@
     "price": "",
     "cookingTip": "",
     "relatedRecipeIds": [],
-    "edited": true
+    "edited": true,
+    "image": "ing-50.jpg"
   },
   {
     "id": "ing-51",
@@ -445,7 +447,7 @@
       "recipe-12"
     ],
     "edited": true,
-    "image": "https://storage.topvalu.net/assets/contents/images/product/276271/4549741668668_PC_L.jpg"
+    "image": "ing-58.jpg"
   },
   {
     "id": "ing-60",
@@ -715,7 +717,7 @@
     "cookingTip": "稲庭うどんのような細麺ながらコシがしっかりあって絶品。ゆで時間は12分とやや長めですが、それだけの美味しさがあります。",
     "relatedRecipeIds": [],
     "edited": true,
-    "image": "https://storage.topvalu.net/assets/contents/images/product/291053/4549741545945_PC_L.jpg"
+    "image": "ing-45.jpg"
   },
   {
     "id": "ing-46",
@@ -950,7 +952,7 @@
       "recipe-02"
     ],
     "edited": true,
-    "image": "https://storage.topvalu.net/assets/contents/images/product/279841/4549414622119_PC_L.jpg"
+    "image": "ing-67.jpg"
   },
   {
     "id": "ing-74",
@@ -989,7 +991,8 @@
     "price": "",
     "cookingTip": "",
     "relatedRecipeIds": [],
-    "edited": true
+    "edited": true,
+    "image": "ing-75.jpg"
   },
   {
     "id": "ing-81",
@@ -1076,7 +1079,8 @@
       "recipe-22",
       "recipe-02"
     ],
-    "edited": true
+    "edited": true,
+    "image": "ing-31.jpg"
   },
   {
     "id": "ing-38",
@@ -1253,8 +1257,7 @@
     "price": "",
     "cookingTip": "すき焼きや肉じゃがの定番具材として重宝しています。",
     "relatedRecipeIds": [],
-    "edited": true,
-    "image": "https://static.wixstatic.com/media/6fcfca_0c3789fbf31348a7839a4dd701563e6c~mv2.jpg/v1/fill/w_402,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/MKN-011_main.jpg"
+    "edited": true
   },
   {
     "id": "ing-39",
