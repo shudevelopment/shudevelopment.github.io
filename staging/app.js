@@ -43,6 +43,8 @@
     "その他"
   ];
 
+  const INGREDIENT_SCENE_CATEGORIES = ["クリスマス", "大晦日"];
+
   const state = {
     site: null,
     categories: [],
@@ -2317,25 +2319,30 @@
       })
       .join("");
 
-    const foodCatRowsHtml = orderedFoodCats
-      .map((fc) => {
-        const count = foodCatCounts.get(fc) || 0;
-        return `
-          <li class="category-list-item">
-            <a href="#/category/${encodeURIComponent(cat.id)}/food/${encodeURIComponent(fc)}" class="category-row">
-              <span class="category-row-left">
-                <span class="selvedge-dot" aria-hidden="true"></span>
-                <span class="category-name-ja">${escapeHtml(fc)}</span>
-              </span>
-              <span class="category-row-right">
-                <span>${count}件</span>
-                <span class="category-arrow" aria-hidden="true">→</span>
-              </span>
-            </a>
-          </li>
-        `;
-      })
-      .join("");
+    const sceneCatSet = new Set(INGREDIENT_SCENE_CATEGORIES);
+    const regularFoodCats = orderedFoodCats.filter((fc) => !sceneCatSet.has(fc));
+    const sceneFoodCats = orderedFoodCats.filter((fc) => sceneCatSet.has(fc));
+
+    const renderFoodCatRow = (fc) => {
+      const count = foodCatCounts.get(fc) || 0;
+      return `
+        <li class="category-list-item">
+          <a href="#/category/${encodeURIComponent(cat.id)}/food/${encodeURIComponent(fc)}" class="category-row">
+            <span class="category-row-left">
+              <span class="selvedge-dot" aria-hidden="true"></span>
+              <span class="category-name-ja">${escapeHtml(fc)}</span>
+            </span>
+            <span class="category-row-right">
+              <span>${count}件</span>
+              <span class="category-arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+      `;
+    };
+
+    const foodCatRowsHtml = regularFoodCats.map(renderFoodCatRow).join("");
+    const sceneCatRowsHtml = sceneFoodCats.map(renderFoodCatRow).join("");
 
     els.appMain.innerHTML = `
       <div class="page-topbar">
@@ -2361,11 +2368,22 @@
       </section>
 
       ${
-        visibleItems.length > 0
+        regularFoodCats.length > 0
           ? `
             <section aria-labelledby="ing-food-index-heading" style="margin-top: 28px;">
               <h2 id="ing-food-index-heading" class="section-heading">食材カテゴリー別・絞り込み検索</h2>
               <ul class="category-list">${foodCatRowsHtml}</ul>
+            </section>
+          `
+          : ""
+      }
+
+      ${
+        sceneFoodCats.length > 0
+          ? `
+            <section aria-labelledby="ing-scene-index-heading" style="margin-top: 28px;">
+              <h2 id="ing-scene-index-heading" class="section-heading">シーン別・絞り込み検索</h2>
+              <ul class="category-list">${sceneCatRowsHtml}</ul>
             </section>
           `
           : ""
