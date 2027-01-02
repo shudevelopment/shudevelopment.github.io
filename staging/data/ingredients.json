@@ -376,7 +376,7 @@
     "lastBoughtDate": "2026/12/23",
     "maker": "",
     "price": "",
-    "cookingTip": "チャーハンはご飯の上に卵を割り入れて軽く絡ませてから強火で炒めるとパラパラに。丼ものやオムライスにも活躍します。",
+    "cookingTip": "ビッグで1番安いお米ですが、普通に美味しいです。",
     "relatedRecipeIds": [
       "recipe-31",
       "recipe-41",
@@ -386,7 +386,8 @@
       "recipe-29",
       "recipe-28"
     ],
-    "edited": true
+    "edited": true,
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-59",
