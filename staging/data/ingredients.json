@@ -1,5 +1,125 @@
 [
   {
+    "id": "ing-33",
+    "title": "和日彩々 絹厚揚げ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "豆腐・納豆・練り物",
+    "summary": "トップバリュ 和日彩々｜税抜¥77（税込目安¥83）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/31",
+    "purchasedDates": [
+      "2026/12/31",
+      "2026/12/23",
+      "2026/12/15",
+      "2026/12/01"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/31",
+    "maker": "",
+    "price": "",
+    "cookingTip": "レンジで温めて大根おろし・刻みねぎ・麺つゆをかけるだけで絶品おかずに。お酒のおつまみにもぴったりの1品です。",
+    "relatedRecipeIds": [],
+    "edited": true,
+    "image": "ing-33.jpg"
+  },
+  {
+    "id": "ing-34",
+    "title": "にがり仕込み 木綿豆腐",
+    "store": "ザ・ビッグ",
+    "foodCategory": "豆腐・納豆・練り物",
+    "summary": "税抜¥57（税込目安¥61）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/31",
+    "purchasedDates": [
+      "2026/12/31",
+      "2026/12/23",
+      "2026/12/15"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/31",
+    "maker": "",
+    "price": "",
+    "cookingTip": "冷奴や鍋、すき焼きに活躍。すき焼きに入れる際は表面をさっと焼くと香ばしく、見た目もぐっと美味しく仕上がります。",
+    "relatedRecipeIds": [
+      "recipe-47",
+      "recipe-18"
+    ],
+    "edited": true,
+    "image": "ing-34.jpg"
+  },
+  {
+    "id": "ing-43",
+    "title": "朝のひかり食パン",
+    "store": "ザ・ビッグ",
+    "foodCategory": "パン・米・麺",
+    "summary": "税抜¥95（税込目安¥102）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/31",
+    "purchasedDates": [
+      "2026/12/31",
+      "2026/12/23"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/31",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": [
+      "recipe-48",
+      "recipe-44",
+      "recipe-40",
+      "recipe-23",
+      "recipe-38",
+      "recipe-36",
+      "recipe-22",
+      "recipe-34",
+      "recipe-33"
+    ],
+    "edited": true
+  },
+  {
+    "id": "ing-73",
+    "title": "トップバリュ ベストプライス ひとくちチョコレート",
+    "store": "ザ・ビッグ",
+    "foodCategory": "お菓子",
+    "summary": "トップバリュ ベストプライス｜税抜¥257（税込目安¥277）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/31",
+    "purchasedDates": [
+      "2026/12/31",
+      "2026/12/15"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/31",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": [],
+    "edited": true,
+    "image": "https://storage.topvalu.net/assets/contents/images/product/293223/4549414696424_PC_L.jpg"
+  },
+  {
+    "id": "ing-62",
+    "title": "トップバリュ ベストプライス みそ汁 わかめ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "トップバリュ ベストプライス｜税抜¥87（税込目安¥93）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/31",
+    "purchasedDates": [
+      "2026/12/31",
+      "2026/12/01"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/31",
+    "maker": "",
+    "price": "",
+    "cookingTip": "顆粒の和風だしを小さじ1/4ほど足すだけでぐっと本格的な味噌汁に。余った大根おろしを加えるアレンジもおすすめです。",
+    "relatedRecipeIds": [],
+    "edited": true,
+    "image": "https://storage.topvalu.net/assets/contents/images/product/294341/4549414106343_PC_L.jpg"
+  },
+  {
     "id": "ing-12",
     "title": "ベビーリーフ（大パック）",
     "store": "ザ・ビッグ",
@@ -160,54 +280,6 @@
     "edited": true
   },
   {
-    "id": "ing-33",
-    "title": "和日彩々 絹厚揚げ",
-    "store": "ザ・ビッグ",
-    "foodCategory": "豆腐・納豆・練り物",
-    "summary": "トップバリュ 和日彩々｜税抜¥77（税込目安¥83）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/31",
-    "purchasedDates": [
-      "2026/12/31",
-      "2026/12/23",
-      "2026/12/15",
-      "2026/12/01"
-    ],
-    "frequency": "★よく買う",
-    "lastBoughtDate": "2026/12/31",
-    "maker": "",
-    "price": "",
-    "cookingTip": "レンジで温めて大根おろし・刻みねぎ・麺つゆをかけるだけで絶品おかずに。お酒のおつまみにもぴったりの1品です。",
-    "relatedRecipeIds": [],
-    "edited": true,
-    "image": "ing-33.jpg"
-  },
-  {
-    "id": "ing-34",
-    "title": "にがり仕込み 木綿豆腐",
-    "store": "ザ・ビッグ",
-    "foodCategory": "豆腐・納豆・練り物",
-    "summary": "税抜¥57（税込目安¥61）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/31",
-    "purchasedDates": [
-      "2026/12/31",
-      "2026/12/23",
-      "2026/12/15"
-    ],
-    "frequency": "★よく買う",
-    "lastBoughtDate": "2026/12/31",
-    "maker": "",
-    "price": "",
-    "cookingTip": "冷奴や鍋、すき焼きに活躍。すき焼きに入れる際は表面をさっと焼くと香ばしく、見た目もぐっと美味しく仕上がります。",
-    "relatedRecipeIds": [
-      "recipe-47",
-      "recipe-18"
-    ],
-    "edited": true,
-    "image": "ing-34.jpg"
-  },
-  {
     "id": "ing-37",
     "title": "白バラ牛乳 200ml",
     "store": "ザ・ビッグ",
@@ -336,36 +408,6 @@
     "relatedRecipeIds": [],
     "edited": true,
     "image": "https://www.takanofoods.co.jp/assets_c/2025/09/hp_2509shisonori-thumb-750x750-2021.jpg"
-  },
-  {
-    "id": "ing-43",
-    "title": "朝のひかり食パン",
-    "store": "ザ・ビッグ",
-    "foodCategory": "パン・米・麺",
-    "summary": "税抜¥95（税込目安¥102）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/31",
-    "purchasedDates": [
-      "2026/12/31",
-      "2026/12/23"
-    ],
-    "frequency": "★よく買う",
-    "lastBoughtDate": "2026/12/31",
-    "maker": "",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": [
-      "recipe-48",
-      "recipe-44",
-      "recipe-40",
-      "recipe-23",
-      "recipe-38",
-      "recipe-36",
-      "recipe-22",
-      "recipe-34",
-      "recipe-33"
-    ],
-    "edited": true
   },
   {
     "id": "ing-44",
@@ -751,27 +793,6 @@
     "image": "https://storage.topvalu.net/assets/contents/images/product/290720/4902121239306_PC_L.jpg"
   },
   {
-    "id": "ing-73",
-    "title": "トップバリュ ベストプライス ひとくちチョコレート",
-    "store": "ザ・ビッグ",
-    "foodCategory": "お菓子",
-    "summary": "トップバリュ ベストプライス｜税抜¥257（税込目安¥277）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/31",
-    "purchasedDates": [
-      "2026/12/31",
-      "2026/12/15"
-    ],
-    "frequency": "★よく買う",
-    "lastBoughtDate": "2026/12/31",
-    "maker": "",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": [],
-    "edited": true,
-    "image": "https://storage.topvalu.net/assets/contents/images/product/293223/4549414696424_PC_L.jpg"
-  },
-  {
     "id": "ing-79",
     "title": "トップバリュ ベストプライス ラベルレス天然水（ケース）",
     "store": "ザ・ビッグ",
@@ -830,27 +851,6 @@
     "relatedRecipeIds": [],
     "edited": true,
     "image": "https://storage.topvalu.net/assets/contents/images/product/295705/4549414726053_PC_L.jpg"
-  },
-  {
-    "id": "ing-62",
-    "title": "トップバリュ ベストプライス みそ汁 わかめ",
-    "store": "ザ・ビッグ",
-    "foodCategory": "調味料・だし",
-    "summary": "トップバリュ ベストプライス｜税抜¥87（税込目安¥93）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/31",
-    "purchasedDates": [
-      "2026/12/31",
-      "2026/12/01"
-    ],
-    "frequency": "★よく買う",
-    "lastBoughtDate": "2026/12/31",
-    "maker": "",
-    "price": "",
-    "cookingTip": "顆粒の和風だしを小さじ1/4ほど足すだけでぐっと本格的な味噌汁に。余った大根おろしを加えるアレンジもおすすめです。",
-    "relatedRecipeIds": [],
-    "edited": true,
-    "image": "https://storage.topvalu.net/assets/contents/images/product/294341/4549414106343_PC_L.jpg"
   },
   {
     "id": "ing-63",
@@ -1020,6 +1020,247 @@
     "relatedRecipeIds": [],
     "edited": true,
     "image": "ing-81.jpg"
+  },
+  {
+    "id": "ing-41",
+    "title": "トップバリュ ベストプライス ヨーグルト",
+    "store": "ザ・ビッグ",
+    "foodCategory": "乳製品・卵",
+    "summary": "トップバリュ ベストプライス｜税抜¥127（税込目安¥137）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/31",
+    "purchasedDates": [
+      "2026/12/31",
+      "2026/12/01"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/31",
+    "maker": "",
+    "price": "",
+    "cookingTip": "グラニュー糖を混ぜてフルーツトーストに塗るのが定番。サラダトーストに合わせるのもさっぱりして美味しいです。",
+    "relatedRecipeIds": [
+      "recipe-40",
+      "recipe-23",
+      "recipe-38",
+      "recipe-22"
+    ],
+    "edited": true,
+    "image": "https://storage.topvalu.net/assets/contents/images/product/294993/4901810768448_PC_L.jpg"
+  },
+  {
+    "id": "ing-83",
+    "title": "ポンカン",
+    "store": "ザ・ビッグ",
+    "foodCategory": "果物",
+    "summary": "税抜¥497（税込目安¥536）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/31",
+    "purchasedDates": [
+      "2026/12/31"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/31",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-84",
+    "title": "エリンギ徳用",
+    "store": "ザ・ビッグ",
+    "foodCategory": "大晦日",
+    "summary": "税抜¥197（税込目安¥212）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/31",
+    "purchasedDates": [
+      "2026/12/31"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/31",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-85",
+    "title": "春菊",
+    "store": "ザ・ビッグ",
+    "foodCategory": "野菜",
+    "summary": "税抜¥197（税込目安¥212）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/31",
+    "purchasedDates": [
+      "2026/12/31"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/31",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": [
+      "recipe-02",
+      "recipe-18"
+    ]
+  },
+  {
+    "id": "ing-86",
+    "title": "いつもの味噌汁（5食）",
+    "store": "ザ・ビッグ",
+    "foodCategory": "調味料・だし",
+    "summary": "税抜¥197（税込目安¥212）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/31",
+    "purchasedDates": [
+      "2026/12/31"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/31",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-87",
+    "title": "テリーズ オレンジチョコレート ミルク",
+    "store": "ザ・ビッグ",
+    "foodCategory": "お菓子",
+    "summary": "Terry's｜税抜¥297（税込目安¥320）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/31",
+    "purchasedDates": [
+      "2026/12/31"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/31",
+    "maker": "Terry's",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": [],
+    "image": "ing-87.jpg"
+  },
+  {
+    "id": "ing-88",
+    "title": "くっつかないホイル 5m",
+    "store": "ザ・ビッグ",
+    "foodCategory": "日用品",
+    "summary": "税抜¥87（税込目安¥95）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/31",
+    "purchasedDates": [
+      "2026/12/31"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/31",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-89",
+    "title": "トップバリュ ベストプライス ホワイトマシュマロ",
+    "store": "ザ・ビッグ",
+    "foodCategory": "お菓子",
+    "summary": "トップバリュ ベストプライス｜税抜¥97（税込目安¥104）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/31",
+    "purchasedDates": [
+      "2026/12/31"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/31",
+    "maker": "トップバリュ ベストプライス",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-90",
+    "title": "国産豚肉",
+    "store": "ザ・ビッグ",
+    "foodCategory": "肉・加工肉",
+    "summary": "税抜¥356（税込目安¥384）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/31",
+    "purchasedDates": [
+      "2026/12/31"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/31",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": [
+      "recipe-27",
+      "recipe-31",
+      "recipe-47",
+      "recipe-35",
+      "recipe-09",
+      "recipe-07",
+      "recipe-19",
+      "recipe-18",
+      "recipe-10",
+      "recipe-06"
+    ]
+  },
+  {
+    "id": "ing-91",
+    "title": "刺身用赤えび",
+    "store": "ザ・ビッグ",
+    "foodCategory": "大晦日",
+    "summary": "税抜¥797（税込目安¥860）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/31",
+    "purchasedDates": [
+      "2026/12/31"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/31",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
+  },
+  {
+    "id": "ing-92",
+    "title": "紋甲いかそうめん",
+    "store": "ザ・ビッグ",
+    "foodCategory": "大晦日",
+    "summary": "税抜¥397（税込目安¥428）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/31",
+    "purchasedDates": [
+      "2026/12/31"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/31",
+    "maker": "",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": [],
+    "edited": true
+  },
+  {
+    "id": "ing-93",
+    "title": "テテオ はじめて歯みがき 乳歯ブラシセット",
+    "store": "イオン",
+    "foodCategory": "日用品",
+    "summary": "コンビ｜税抜¥850（税込¥935）",
+    "image": "https://www.combi.co.jp/img/goods/L/115608.jpg",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/31",
+    "purchasedDates": [
+      "2026/12/31"
+    ],
+    "frequency": "たまに買う",
+    "lastBoughtDate": "2026/12/31",
+    "maker": "コンビ",
+    "price": "",
+    "cookingTip": "",
+    "relatedRecipeIds": []
   },
   {
     "id": "ing-21",
@@ -1431,32 +1672,6 @@
     "edited": true
   },
   {
-    "id": "ing-41",
-    "title": "トップバリュ ベストプライス ヨーグルト",
-    "store": "ザ・ビッグ",
-    "foodCategory": "乳製品・卵",
-    "summary": "トップバリュ ベストプライス｜税抜¥127（税込目安¥137）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/31",
-    "purchasedDates": [
-      "2026/12/31",
-      "2026/12/01"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/31",
-    "maker": "",
-    "price": "",
-    "cookingTip": "グラニュー糖を混ぜてフルーツトーストに塗るのが定番。サラダトーストに合わせるのもさっぱりして美味しいです。",
-    "relatedRecipeIds": [
-      "recipe-40",
-      "recipe-23",
-      "recipe-38",
-      "recipe-22"
-    ],
-    "edited": true,
-    "image": "https://storage.topvalu.net/assets/contents/images/product/294993/4901810768448_PC_L.jpg"
-  },
-  {
     "id": "ing-42",
     "title": "トップバリュ ベストプライス バター風味クリーム",
     "store": "ザ・ビッグ",
@@ -1837,219 +2052,5 @@
     "relatedRecipeIds": [],
     "edited": true,
     "image": "https://storage.topvalu.net/assets/contents/images/product/295487/4549741649148_PC_L.jpg"
-  },
-  {
-    "id": "ing-83",
-    "title": "ポンカン",
-    "store": "ザ・ビッグ",
-    "foodCategory": "果物",
-    "summary": "税抜¥497（税込目安¥536）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/31",
-    "purchasedDates": [
-      "2026/12/31"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/31",
-    "maker": "",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
-  },
-  {
-    "id": "ing-84",
-    "title": "エリンギ徳用",
-    "store": "ザ・ビッグ",
-    "foodCategory": "大晦日",
-    "summary": "税抜¥197（税込目安¥212）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/31",
-    "purchasedDates": [
-      "2026/12/31"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/31",
-    "maker": "",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
-  },
-  {
-    "id": "ing-85",
-    "title": "春菊",
-    "store": "ザ・ビッグ",
-    "foodCategory": "野菜",
-    "summary": "税抜¥197（税込目安¥212）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/31",
-    "purchasedDates": [
-      "2026/12/31"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/31",
-    "maker": "",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": [
-      "recipe-02",
-      "recipe-18"
-    ]
-  },
-  {
-    "id": "ing-86",
-    "title": "いつもの味噌汁（5食）",
-    "store": "ザ・ビッグ",
-    "foodCategory": "調味料・だし",
-    "summary": "税抜¥197（税込目安¥212）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/31",
-    "purchasedDates": [
-      "2026/12/31"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/31",
-    "maker": "",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
-  },
-  {
-    "id": "ing-87",
-    "title": "テリーズ オレンジチョコレート ミルク",
-    "store": "ザ・ビッグ",
-    "foodCategory": "お菓子",
-    "summary": "Terry's｜税抜¥297（税込目安¥320）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/31",
-    "purchasedDates": [
-      "2026/12/31"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/31",
-    "maker": "Terry's",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": [],
-    "image": "ing-87.jpg"
-  },
-  {
-    "id": "ing-88",
-    "title": "くっつかないホイル 5m",
-    "store": "ザ・ビッグ",
-    "foodCategory": "日用品",
-    "summary": "税抜¥87（税込目安¥95）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/31",
-    "purchasedDates": [
-      "2026/12/31"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/31",
-    "maker": "",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
-  },
-  {
-    "id": "ing-89",
-    "title": "トップバリュ ベストプライス ホワイトマシュマロ",
-    "store": "ザ・ビッグ",
-    "foodCategory": "お菓子",
-    "summary": "トップバリュ ベストプライス｜税抜¥97（税込目安¥104）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/31",
-    "purchasedDates": [
-      "2026/12/31"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/31",
-    "maker": "トップバリュ ベストプライス",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
-  },
-  {
-    "id": "ing-90",
-    "title": "国産豚肉",
-    "store": "ザ・ビッグ",
-    "foodCategory": "肉・加工肉",
-    "summary": "税抜¥356（税込目安¥384）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/31",
-    "purchasedDates": [
-      "2026/12/31"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/31",
-    "maker": "",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": [
-      "recipe-27",
-      "recipe-31",
-      "recipe-47",
-      "recipe-35",
-      "recipe-09",
-      "recipe-07",
-      "recipe-19",
-      "recipe-18",
-      "recipe-10",
-      "recipe-06"
-    ]
-  },
-  {
-    "id": "ing-91",
-    "title": "刺身用赤えび",
-    "store": "ザ・ビッグ",
-    "foodCategory": "大晦日",
-    "summary": "税抜¥797（税込目安¥860）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/31",
-    "purchasedDates": [
-      "2026/12/31"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/31",
-    "maker": "",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
-  },
-  {
-    "id": "ing-92",
-    "title": "紋甲いかそうめん",
-    "store": "ザ・ビッグ",
-    "foodCategory": "大晦日",
-    "summary": "税抜¥397（税込目安¥428）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/31",
-    "purchasedDates": [
-      "2026/12/31"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/31",
-    "maker": "",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
-  },
-  {
-    "id": "ing-93",
-    "title": "テテオ はじめて歯みがき 乳歯ブラシセット",
-    "store": "イオン",
-    "foodCategory": "日用品",
-    "summary": "コンビ｜税抜¥850（税込¥935）",
-    "image": "https://www.combi.co.jp/img/goods/L/115608.jpg",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/31",
-    "purchasedDates": [
-      "2026/12/31"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/31",
-    "maker": "コンビ",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
   }
 ]
