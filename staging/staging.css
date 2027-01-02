@@ -833,8 +833,15 @@
 .ing-card-head--with-thumb {
   display: flex;
   flex-direction: row;
+  flex-wrap: nowrap;
   align-items: flex-start;
+  justify-content: flex-start;
   gap: 12px;
+}
+
+.ing-card-head--with-thumb .ing-card-main {
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .ing-card-thumb {
