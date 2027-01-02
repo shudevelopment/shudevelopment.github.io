@@ -120,6 +120,26 @@
     "image": "https://storage.topvalu.net/assets/contents/images/product/294341/4549414106343_PC_L.jpg"
   },
   {
+    "id": "ing-88",
+    "title": "くっつかないホイル 5m",
+    "store": "ザ・ビッグ",
+    "foodCategory": "日用品",
+    "summary": "税抜¥87（税込目安¥95）",
+    "affiliateLinks": [],
+    "lastPurchased": "2026/12/31",
+    "purchasedDates": [
+      "2026/12/31"
+    ],
+    "frequency": "★よく買う",
+    "lastBoughtDate": "2026/12/31",
+    "maker": "",
+    "price": "",
+    "cookingTip": "ノンフライヤーや、トーストでの魚焼きによく使います。",
+    "relatedRecipeIds": [],
+    "edited": true,
+    "cookingTipManualFlag": "要AI要約"
+  },
+  {
     "id": "ing-12",
     "title": "ベビーリーフ（大パック）",
     "store": "ザ・ビッグ",
@@ -1139,27 +1159,11 @@
     "lastBoughtDate": "2026/12/31",
     "maker": "Terry's",
     "price": "",
-    "cookingTip": "",
+    "cookingTip": "オレンジの味のするチョコです。本当に美味しいのに安売りしてたので買いました。",
     "relatedRecipeIds": [],
-    "image": "ing-87.jpg"
-  },
-  {
-    "id": "ing-88",
-    "title": "くっつかないホイル 5m",
-    "store": "ザ・ビッグ",
-    "foodCategory": "日用品",
-    "summary": "税抜¥87（税込目安¥95）",
-    "affiliateLinks": [],
-    "lastPurchased": "2026/12/31",
-    "purchasedDates": [
-      "2026/12/31"
-    ],
-    "frequency": "たまに買う",
-    "lastBoughtDate": "2026/12/31",
-    "maker": "",
-    "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
+    "image": "ing-87.jpg",
+    "edited": true,
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-89",
@@ -1176,8 +1180,12 @@
     "lastBoughtDate": "2026/12/31",
     "maker": "トップバリュ ベストプライス",
     "price": "",
-    "cookingTip": "",
-    "relatedRecipeIds": []
+    "cookingTip": "フルタのミルククッキーとあわせてスモアにします。",
+    "relatedRecipeIds": [
+      "recipe-42"
+    ],
+    "edited": true,
+    "cookingTipManualFlag": "要AI要約"
   },
   {
     "id": "ing-90",
