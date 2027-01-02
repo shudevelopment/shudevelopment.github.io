@@ -3742,3 +3742,1088 @@ button {
   color: var(--text);
   white-space: pre-line;
 }
+
+/* =========================================================
+   Saving：エコキュート vs ガス給湯器 35年比較 専用図解＆表スタイル
+   ========================================================= */
+.saving-viz-box {
+  margin: 0 0 18px;
+  padding: 15px 14px 14px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.saving-viz-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.saving-chart-point {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background-color: var(--bg);
+  border-left: 3px solid #C47236;
+  border-radius: 6px;
+}
+
+.saving-chart-point-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  color: #9A4E1A;
+  margin-bottom: 3px;
+}
+
+.saving-chart-point p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+/* 図解② タイムライン */
+.saving-tl-lane {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 11px;
+  margin-bottom: 10px;
+}
+
+.saving-tl-lane--base {
+  border: 1.5px dashed var(--selvedge);
+}
+
+.saving-tl-lane--gas {
+  border: 1.5px solid rgba(196, 114, 54, 0.55);
+  background-color: rgba(196, 114, 54, 0.08);
+}
+
+.saving-tl-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 8px;
+  font-size: 12px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.saving-tl-track {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.saving-tl-track--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.saving-tl-node {
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 6px 4px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.saving-tl-node span {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.saving-tl-node b {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.saving-tl-node--gas {
+  background-color: #FFFFFF;
+  border-color: rgba(196, 114, 54, 0.45);
+}
+
+.saving-tl-node--gas b {
+  color: #9A4E1A;
+}
+
+/* 図解③⑤ 積み上げ横棒グラフ */
+.saving-sb-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.saving-sb-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 4px;
+  vertical-align: -1px;
+}
+
+.sb-c1 { background-color: #9EA6AA; }
+.sb-c2 { background-color: #505456; }
+.sb-c3 { background-color: #7C8E96; }
+.sb-c4 { background-color: #C47236; }
+
+.saving-sb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.saving-sb-row {
+  padding: 7px 8px;
+  border-radius: 7px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.saving-sb-row--base {
+  border: 1.5px dashed #505456;
+  background-color: rgba(124, 142, 150, 0.14);
+}
+
+.saving-sb-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: clamp(11px, 3vw, 12.5px);
+  color: var(--text);
+  margin-bottom: 5px;
+}
+
+.saving-sb-name { font-weight: 700; }
+.saving-sb-total { font-weight: 800; white-space: nowrap; }
+
+.saving-sb-bar {
+  display: flex;
+  height: 20px;
+  width: 100%;
+  background-color: rgba(80, 84, 86, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.saving-sb-seg {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 9.5px;
+  font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* 図解④ 左右対称グラフ */
+.saving-dv-axis-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.saving-dv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.saving-dv-row {
+  padding: 7px 8px;
+  border-radius: 7px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.saving-dv-row--base {
+  border: 1.5px dashed #505456;
+  background-color: rgba(124, 142, 150, 0.14);
+}
+
+.saving-dv-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(11px, 3vw, 12.5px);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+
+.dv-pos-txt { color: #9A4E1A; }
+.dv-neg-txt { color: #8F3E36; }
+
+.saving-dv-track {
+  display: grid;
+  grid-template-columns: 1fr 2px 1fr;
+  align-items: center;
+  height: 16px;
+}
+
+.saving-dv-half {
+  display: flex;
+  height: 100%;
+}
+
+.saving-dv-half--left { justify-content: flex-end; }
+.saving-dv-half--right { justify-content: flex-start; }
+
+.saving-dv-zero {
+  width: 2px;
+  height: 100%;
+  background-color: #505456;
+}
+
+.saving-dv-bar { height: 100%; border-radius: 3px; }
+.saving-dv-bar--pos { background-color: #C47236; }
+.saving-dv-bar--neg { background-color: #A8544A; }
+
+/* 図解⑥ 単純 vs 運用 2段バー */
+.du-c1 { background-color: #7C8E96; }
+.du-c2 { background-color: #C47236; }
+
+.saving-du-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.saving-du-row {
+  padding: 8px 9px;
+  border-radius: 7px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.saving-du-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(11.5px, 3.1vw, 13px);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.du-accent-txt { color: #9A4E1A; font-weight: 800; }
+
+.saving-du-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.saving-du-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.saving-du-bar {
+  height: 12px;
+  border-radius: 3px;
+}
+
+.saving-du-bar--simple { background-color: #7C8E96; }
+.saving-du-bar--invest { background-color: #C47236; height: 15px; }
+.saving-du-num { font-size: 10.5px; font-weight: 700; color: var(--text); white-space: nowrap; }
+
+/* 図解⑦ 50万円×4回 複利成長2パネル */
+.saving-ls-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.saving-ls-panel {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 10px 8px;
+}
+
+.saving-ls-sub {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.saving-ls-bars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  align-items: end;
+}
+
+.saving-ls-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.saving-ls-val {
+  font-size: 11px;
+  font-weight: 800;
+  color: #9A4E1A;
+  white-space: nowrap;
+}
+
+.saving-ls-bar {
+  width: 100%;
+  max-width: 48px;
+  background: linear-gradient(180deg, #C47236 0%, #7C8E96 100%);
+  border-radius: 5px 5px 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 3px;
+}
+
+.saving-ls-bar span {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.saving-ls-lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* 図解⑨ おすすめ2択カード */
+.saving-rec-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+@media (min-width: 480px) {
+  .saving-rec-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.saving-rec-card {
+  background-color: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 13px 14px;
+}
+
+.saving-rec-card--gas {
+  background-color: rgba(196, 114, 54, 0.09);
+  border-color: rgba(196, 114, 54, 0.5);
+}
+
+.saving-rec-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: var(--selvedge);
+  color: #FFFFFF;
+  margin-bottom: 6px;
+}
+
+.saving-rec-badge--gas { background-color: #C47236; }
+
+.saving-rec-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.saving-rec-text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+/* 表の注釈・基準行ハイライト・横スクロール表 */
+.saving-subsec {
+  margin-top: 22px;
+}
+
+.saving-table-note {
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--text);
+  background-color: var(--surface);
+  border-left: 3px solid var(--selvedge);
+  padding: 9px 11px;
+  border-radius: 5px;
+  margin-bottom: 8px;
+  white-space: pre-line;
+}
+
+.saving-scroll-hint {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--selvedge-deep);
+  text-align: right;
+  margin-bottom: 4px;
+}
+
+.saving-table-wrap--scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.saving-table--wide6 {
+  min-width: 540px;
+  table-layout: auto;
+  font-size: 12px;
+}
+
+.saving-table--wide6 th,
+.saving-table--wide6 td {
+  padding: 9px 7px;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.saving-table--wide6 th:first-child,
+.saving-table--wide6 td:first-child {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  background-color: var(--bg);
+  z-index: 1;
+}
+
+.saving-table--wide6 thead th:first-child {
+  background-color: var(--surface);
+}
+
+.saving-table--comp4 {
+  table-layout: auto;
+  font-size: clamp(10px, 2.65vw, 12.5px);
+}
+
+.saving-table--comp4 th,
+.saving-table--comp4 td {
+  padding: 9px 4px;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.saving-table--comp4 th:first-child,
+.saving-table--comp4 td:first-child {
+  text-align: left;
+  padding-left: 7px;
+}
+
+.saving-table--comp4 th:last-child,
+.saving-table--comp4 td:last-child {
+  padding-right: 7px;
+}
+
+.saving-row--base td {
+  background-color: rgba(124, 142, 150, 0.16) !important;
+  border-top: 1.5px dashed #505456 !important;
+  border-bottom: 1.5px dashed #505456 !important;
+}
+
+/* 4列表・6列表が既存の3列用nth-child幅指定の影響を受けないよう明示上書き */
+.saving-table--wide6 th:nth-child(n),
+.saving-table--wide6 td:nth-child(n) {
+  width: auto !important;
+  white-space: nowrap;
+}
+
+.saving-table--wide6 .saving-em {
+  white-space: nowrap;
+}
+
+.saving-table--comp4 {
+  table-layout: fixed;
+  font-size: clamp(10px, 2.75vw, 12.5px);
+}
+
+.saving-table--comp4 th:nth-child(1),
+.saving-table--comp4 td:nth-child(1) {
+  width: 31% !important;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.saving-table--comp4 th:nth-child(2),
+.saving-table--comp4 td:nth-child(2) {
+  width: 20% !important;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.saving-table--comp4 th:nth-child(3),
+.saving-table--comp4 td:nth-child(3) {
+  width: 21% !important;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.saving-table--comp4 th:nth-child(4),
+.saving-table--comp4 td:nth-child(4) {
+  width: 28% !important;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.saving-table--comp4 .saving-em {
+  white-space: nowrap;
+}
+
+.saving-dv-axis-labels {
+  font-size: clamp(9.5px, 2.6vw, 11px);
+  white-space: nowrap;
+}
+
+/* Saving：グラフ内訳チップ・基準カード強調・1行収まり・横スクロール固定列の不透明背景 */
+.saving-sb-base-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: #505456;
+  color: #FFFFFF;
+  margin-bottom: 4px;
+}
+
+.saving-sb-row--base {
+  border: 2px dashed #505456;
+  background-color: rgba(124, 142, 150, 0.20);
+}
+
+.saving-sb-meta {
+  font-size: clamp(10px, 2.7vw, 12px);
+  gap: 6px;
+}
+
+.saving-sb-name {
+  white-space: nowrap;
+}
+
+.saving-sb-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.saving-sb-diff {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background-color: rgba(196, 114, 54, 0.14);
+  color: #9A4E1A;
+  white-space: nowrap;
+}
+
+.saving-sb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.saving-sb-chip i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.ls-c3 {
+  background-color: rgba(196, 114, 54, 0.32);
+  border: 1px solid rgba(196, 114, 54, 0.7);
+}
+
+.saving-du-base {
+  padding: 9px 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 2px dashed #505456;
+  background-color: rgba(124, 142, 150, 0.20);
+}
+
+.saving-du-base-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  font-size: clamp(10px, 2.7vw, 12px);
+  color: var(--text);
+}
+
+.saving-du-base-row strong,
+.saving-du-base-row span {
+  white-space: nowrap;
+}
+
+.saving-du-base-row span {
+  font-weight: 800;
+}
+
+.saving-du-meta,
+.saving-dv-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  font-size: clamp(10px, 2.75vw, 12.5px);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.saving-du-meta span,
+.saving-du-meta strong,
+.saving-dv-meta span,
+.saving-dv-meta strong {
+  white-space: nowrap;
+}
+
+.saving-row--base td:first-child {
+  background-color: #D2D6D8 !important;
+}
+
+/* 第2版改修：内部リンク・注記・高め差額バッジ・2章②補足・4章ミニカード・章末1行まとめ・アコーディオン */
+.saving-inline-link {
+  color: var(--selvedge-deep, #556972);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.saving-viz-note {
+  margin: 8px 2px 0;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.saving-sb-diff--high {
+  background-color: rgba(168, 84, 74, 0.14);
+  color: #8F3E36;
+}
+
+.saving-dv-sub {
+  margin-top: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.saving-du-row--top {
+  border-color: rgba(196, 114, 54, 0.55);
+  background-color: rgba(196, 114, 54, 0.06);
+}
+
+.saving-ls-cards-title {
+  margin: 12px 0 8px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text);
+  text-align: center;
+}
+
+.saving-ls-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.saving-ls-card {
+  background-color: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 9px 8px;
+  text-align: center;
+}
+
+.saving-ls-card--top {
+  border: 1.5px solid #C47236;
+  background-color: rgba(196, 114, 54, 0.09);
+}
+
+.saving-ls-card-age {
+  font-size: clamp(9.5px, 2.55vw, 11px);
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  margin-bottom: 4px;
+}
+
+.saving-ls-card-val {
+  font-size: clamp(11px, 3vw, 13px);
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.saving-ls-card-val strong {
+  color: #9A4E1A;
+  font-weight: 800;
+}
+
+.saving-ls-card-mult {
+  margin-top: 3px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.saving-ls-summary {
+  margin-top: 9px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background-color: rgba(80, 84, 86, 0.09);
+  text-align: center;
+  font-size: clamp(10.5px, 2.8vw, 12px);
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.saving-ls-summary strong {
+  color: #9A4E1A;
+  font-weight: 800;
+}
+
+.saving-chapter-summary {
+  margin-top: 16px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid #7C8E96;
+}
+
+.saving-chapter-summary-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  color: #FFFFFF;
+  background-color: #7C8E96;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.saving-chapter-summary-text {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.saving-accordion {
+  margin-top: 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background-color: var(--surface);
+  overflow: hidden;
+}
+
+.saving-accordion-summary {
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.saving-accordion-summary::-webkit-details-marker {
+  display: none;
+}
+
+.saving-accordion-summary::after {
+  content: "＋";
+  font-size: 14px;
+  font-weight: 800;
+  color: #7C8E96;
+  flex-shrink: 0;
+}
+
+.saving-accordion[open] .saving-accordion-summary::after {
+  content: "−";
+}
+
+.saving-accordion-body {
+  padding: 0 14px 14px;
+  border-top: 1px solid var(--border);
+}
+
+.saving-accordion-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* 第3版改修：基準ボックス1行化・棒横金額・背景縦目盛り線・運用アップ補足 */
+.saving-du-base-single {
+  font-size: clamp(9.5px, 2.5vw, 11.5px);
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.saving-dv-track--grid {
+  background-image: linear-gradient(
+    to right,
+    transparent calc(25% - 0.5px),
+    rgba(80, 84, 86, 0.14) calc(25% - 0.5px),
+    rgba(80, 84, 86, 0.14) calc(25% + 0.5px),
+    transparent calc(25% + 0.5px),
+    transparent calc(75% - 0.5px),
+    rgba(80, 84, 86, 0.14) calc(75% - 0.5px),
+    rgba(80, 84, 86, 0.14) calc(75% + 0.5px),
+    transparent calc(75% + 0.5px)
+  );
+}
+
+.saving-dv-half {
+  align-items: center;
+  gap: 4px;
+}
+
+.saving-dv-bar-lbl {
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.saving-du-axis {
+  position: relative;
+  height: 15px;
+  margin: 2px 10px 4px;
+}
+
+.saving-du-tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--text);
+  opacity: 0.72;
+  white-space: nowrap;
+}
+
+.saving-du-tick:first-child {
+  transform: translateX(0);
+}
+
+.saving-du-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.saving-du-name {
+  font-size: clamp(11.5px, 3.1vw, 13px);
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.saving-du-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background-color: #C47236;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+
+.saving-du-bars--grid {
+  position: relative;
+  padding: 2px 0;
+}
+
+.saving-du-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.saving-du-grid-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed rgba(80, 84, 86, 0.22);
+}
+
+.saving-du-bars--grid .saving-du-line {
+  position: relative;
+  z-index: 1;
+}
+
+.saving-du-num--invest {
+  font-size: 12px;
+  font-weight: 800;
+  color: #9A4E1A;
+}
+
+.saving-du-boost {
+  margin-top: 6px;
+  font-size: clamp(10.5px, 2.8vw, 12px);
+  font-weight: 800;
+  color: #9A4E1A;
+  white-space: nowrap;
+}
+
+/* 第6版改修：大見出し6箇所・小見出し7箇所のミニマル線画イラスト */
+.saving-hd-illust {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 12px 0 14px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background-color: rgba(219, 219, 218, 0.48);
+  border: 1px solid rgba(80, 84, 86, 0.12);
+}
+
+.saving-hd-svg {
+  width: 100%;
+  max-width: 280px;
+  height: 76px;
+  display: block;
+}
+
+.saving-table-subheading--with-icon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.saving-sub-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: rgba(219, 219, 218, 0.7);
+  border: 1px solid rgba(80, 84, 86, 0.14);
+  flex-shrink: 0;
+}
+
+.saving-sub-svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+
+.saving-accordion-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 目次（タップで各章へスムーズ移動） */
+.detail-subheading {
+  scroll-margin-top: 112px;
+}
+
+.saving-toc {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid #7C8E96;
+}
+
+.saving-toc-title {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #5E737D;
+  margin-bottom: 10px;
+}
+
+.saving-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.saving-toc-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(80, 84, 86, 0.14);
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.saving-toc-btn:hover,
+.saving-toc-btn:active {
+  background-color: rgba(124, 142, 150, 0.16);
+  border-color: #7C8E96;
+}
+
+.saving-toc-arrow {
+  color: #7C8E96;
+  font-weight: 800;
+  flex-shrink: 0;
+}

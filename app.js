@@ -2560,19 +2560,23 @@
     function renderTableBlock(t) {
       if (!t || !Array.isArray(t.headers) || !Array.isArray(t.rows)) return "";
       const vClass = t.variant ? ` saving-table--${escapeHtml(t.variant)}` : "";
+      const isWide = Boolean(t.wide);
       return `
         <div class="saving-table-block">
           ${t.subheading ? `<h3 class="saving-table-subheading">${escapeHtml(t.subheading)}</h3>` : ""}
-          <div class="saving-table-wrap">
+          ${t.note ? `<div class="saving-table-note">${formatInlineBold(t.note)}</div>` : ""}
+          ${isWide ? `<div class="saving-scroll-hint">← 表は横にスクロールできます →</div>` : ""}
+          <div class="saving-table-wrap ${isWide ? "saving-table-wrap--scroll" : ""}">
             <table class="saving-table${vClass}">
               <thead>
-                <tr>${t.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr>
+                <tr>${t.headers.map((h) => `<th>${formatInlineBold(h)}</th>`).join("")}</tr>
               </thead>
               <tbody>
                 ${t.rows
-                  .map(
-                    (row) => `<tr>${row.map((cell) => `<td>${formatInlineBold(cell)}</td>`).join("")}</tr>`
-                  )
+                  .map((row, rIdx) => {
+                    const isBase = typeof t.baseRowIndex === "number" && t.baseRowIndex === rIdx;
+                    return `<tr class="${isBase ? "saving-row--base" : ""}">${row.map((cell) => `<td>${formatInlineBold(cell)}</td>`).join("")}</tr>`;
+                  })
                   .join("")}
               </tbody>
             </table>
@@ -2708,6 +2712,190 @@
       `;
     }
 
+    function renderHeadingIllust(key) {
+      if (!key) return "";
+      const svgs = {
+        scale: `<svg viewBox="0 0 280 76" class="saving-hd-svg" aria-hidden="true">
+          <!-- 天秤の支柱と横木 -->
+          <line x1="120" y1="66" x2="120" y2="16" stroke="#505456" stroke-width="2" stroke-linecap="round"/>
+          <line x1="100" y1="66" x2="140" y2="66" stroke="#505456" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="56" y1="24" x2="184" y2="20" stroke="#505456" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="120" cy="22" r="3.5" fill="#7C8E96" stroke="#505456" stroke-width="1.5"/>
+          <!-- 左皿：エコキュート貯湯タンク -->
+          <line x1="56" y1="24" x2="42" y2="48" stroke="#505456" stroke-width="1.3"/>
+          <line x1="56" y1="24" x2="70" y2="48" stroke="#505456" stroke-width="1.3"/>
+          <path d="M36 48 Q56 56 76 48" fill="none" stroke="#505456" stroke-width="2" stroke-linecap="round"/>
+          <rect x="46" y="29" width="16" height="19" rx="2.5" fill="#DBDBDA" stroke="#505456" stroke-width="1.6"/>
+          <line x1="49" y1="34" x2="59" y2="34" stroke="#7C8E96" stroke-width="1.5"/>
+          <!-- 右皿：ガス給湯器＋コイン -->
+          <line x1="184" y1="20" x2="170" y2="44" stroke="#505456" stroke-width="1.3"/>
+          <line x1="184" y1="20" x2="198" y2="44" stroke="#505456" stroke-width="1.3"/>
+          <path d="M164 44 Q184 52 204 44" fill="none" stroke="#505456" stroke-width="2" stroke-linecap="round"/>
+          <rect x="172" y="27" width="13" height="16" rx="2" fill="#DBDBDA" stroke="#505456" stroke-width="1.6"/>
+          <circle cx="193" cy="37" r="6" fill="rgba(196,114,54,0.22)" stroke="#C47236" stroke-width="1.6"/>
+          <text x="193" y="40" text-anchor="middle" font-size="8" font-weight="800" fill="#C47236">¥</text>
+          <!-- 右端：電卓 -->
+          <rect x="220" y="24" width="28" height="38" rx="4" fill="#DBDBDA" stroke="#505456" stroke-width="1.8"/>
+          <rect x="224" y="29" width="20" height="8" rx="1.5" fill="#FFFFFF" stroke="#7C8E96" stroke-width="1.2"/>
+          <circle cx="227" cy="43" r="1.6" fill="#505456"/><circle cx="234" cy="43" r="1.6" fill="#505456"/><circle cx="241" cy="43" r="1.6" fill="#505456"/>
+          <circle cx="227" cy="49" r="1.6" fill="#505456"/><circle cx="234" cy="49" r="1.6" fill="#505456"/><circle cx="241" cy="49" r="1.6" fill="#C47236"/>
+          <circle cx="227" cy="55" r="1.6" fill="#505456"/><circle cx="234" cy="55" r="1.6" fill="#505456"/><circle cx="241" cy="55" r="1.6" fill="#C47236"/>
+        </svg>`,
+        bathtub: `<svg viewBox="0 0 280 76" class="saving-hd-svg" aria-hidden="true">
+          <!-- バスタブ -->
+          <path d="M56 38 L156 38 L150 58 Q148 64 140 64 L72 64 Q64 64 62 58 Z" fill="#DBDBDA" stroke="#505456" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="50" y1="38" x2="162" y2="38" stroke="#505456" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="72" y1="64" x2="68" y2="69" stroke="#505456" stroke-width="2" stroke-linecap="round"/>
+          <line x1="140" y1="64" x2="144" y2="69" stroke="#505456" stroke-width="2" stroke-linecap="round"/>
+          <!-- 湯気 -->
+          <path d="M84 31 Q80 24 85 18 Q89 13 85 8" fill="none" stroke="#7C8E96" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M106 31 Q102 23 107 16 Q111 11 107 6" fill="none" stroke="#C47236" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M128 31 Q124 24 129 18 Q133 13 129 8" fill="none" stroke="#7C8E96" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- カレンダー（35年） -->
+          <rect x="184" y="18" width="44" height="44" rx="5" fill="#FFFFFF" stroke="#505456" stroke-width="1.8"/>
+          <path d="M184 29 L228 29" stroke="#505456" stroke-width="1.6"/>
+          <rect x="185" y="19" width="42" height="10" rx="3" fill="rgba(124,142,150,0.28)"/>
+          <line x1="196" y1="14" x2="196" y2="22" stroke="#505456" stroke-width="2" stroke-linecap="round"/>
+          <line x1="216" y1="14" x2="216" y2="22" stroke="#505456" stroke-width="2" stroke-linecap="round"/>
+          <text x="206" y="51" text-anchor="middle" font-size="14" font-weight="800" fill="#505456">35年</text>
+        </svg>`,
+        "shower-heater": `<svg viewBox="0 0 280 76" class="saving-hd-svg" aria-hidden="true">
+          <!-- シャワーヘッド -->
+          <path d="M56 64 L56 22 Q56 12 68 12 L88 12 Q96 12 99 18" fill="none" stroke="#505456" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M90 18 L112 24 L106 31 L86 24 Z" fill="#DBDBDA" stroke="#505456" stroke-width="1.8" stroke-linejoin="round"/>
+          <!-- 温かい水滴 -->
+          <line x1="90" y1="33" x2="86" y2="44" stroke="#7C8E96" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3 4"/>
+          <line x1="98" y1="35" x2="95" y2="50" stroke="#7C8E96" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3 4"/>
+          <line x1="106" y1="37" x2="104" y2="48" stroke="#7C8E96" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3 4"/>
+          <!-- プラス記号 -->
+          <line x1="138" y1="38" x2="152" y2="38" stroke="#7C8E96" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="145" y1="31" x2="145" y2="45" stroke="#7C8E96" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- ガスファンヒーター -->
+          <rect x="172" y="24" width="52" height="38" rx="5" fill="#DBDBDA" stroke="#505456" stroke-width="2"/>
+          <rect x="178" y="34" width="40" height="20" rx="2" fill="#FFFFFF" stroke="#505456" stroke-width="1.4"/>
+          <line x1="181" y1="40" x2="215" y2="40" stroke="#505456" stroke-width="1.2"/>
+          <line x1="181" y1="46" x2="215" y2="46" stroke="#505456" stroke-width="1.2"/>
+          <line x1="181" y1="51" x2="215" y2="51" stroke="#505456" stroke-width="1.2"/>
+          <circle cx="212" cy="29" r="2.2" fill="#C47236"/>
+          <!-- オレンジ温風マーク -->
+          <path d="M230 34 Q236 31 232 26" fill="none" stroke="#C47236" stroke-width="2" stroke-linecap="round"/>
+          <path d="M232 45 Q240 42 235 37" fill="none" stroke="#C47236" stroke-width="2" stroke-linecap="round"/>
+          <path d="M230 56 Q236 53 232 48" fill="none" stroke="#C47236" stroke-width="2" stroke-linecap="round"/>
+        </svg>`,
+        "seed-growth": `<svg viewBox="0 0 280 76" class="saving-hd-svg" aria-hidden="true">
+          <!-- 砂時計（35年） -->
+          <line x1="48" y1="16" x2="76" y2="16" stroke="#505456" stroke-width="2" stroke-linecap="round"/>
+          <line x1="48" y1="62" x2="76" y2="62" stroke="#505456" stroke-width="2" stroke-linecap="round"/>
+          <path d="M52 16 L52 24 L62 39 L72 24 L72 16" fill="#DBDBDA" stroke="#505456" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M52 62 L52 54 L62 39 L72 54 L72 62" fill="rgba(196,114,54,0.22)" stroke="#505456" stroke-width="1.7" stroke-linejoin="round"/>
+          <!-- 50万円の種 -->
+          <circle cx="108" cy="54" r="12" fill="rgba(196,114,54,0.22)" stroke="#C47236" stroke-width="1.8"/>
+          <text x="108" y="57.5" text-anchor="middle" font-size="9" font-weight="800" fill="#9A4E1A">50万</text>
+          <!-- 複利成長カーブ -->
+          <path d="M124 54 Q158 50 186 24" fill="none" stroke="#C47236" stroke-width="2.4" stroke-linecap="round"/>
+          <polyline points="178,24 186,24 185,32" fill="none" stroke="#C47236" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- 大きく育った木 -->
+          <line x1="214" y1="64" x2="214" y2="42" stroke="#505456" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="214" cy="30" r="14" fill="rgba(124,142,150,0.28)" stroke="#505456" stroke-width="1.8"/>
+          <circle cx="202" cy="35" r="9" fill="rgba(124,142,150,0.24)" stroke="#505456" stroke-width="1.6"/>
+          <circle cx="226" cy="35" r="9" fill="rgba(196,114,54,0.24)" stroke="#C47236" stroke-width="1.6"/>
+          <line x1="196" y1="64" x2="232" y2="64" stroke="#505456" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>`,
+        "qa-check": `<svg viewBox="0 0 280 76" class="saving-hd-svg" aria-hidden="true">
+          <!-- 吹き出し「？」 -->
+          <path d="M68 16 L112 16 Q120 16 120 24 L120 44 Q120 52 112 52 L92 52 L82 61 L84 52 L68 52 Q60 52 60 44 L60 24 Q60 16 68 16 Z" fill="#DBDBDA" stroke="#505456" stroke-width="1.8" stroke-linejoin="round"/>
+          <text x="90" y="42" text-anchor="middle" font-size="22" font-weight="800" fill="#505456">?</text>
+          <!-- チェックリスト -->
+          <rect x="148" y="14" width="46" height="50" rx="5" fill="#FFFFFF" stroke="#505456" stroke-width="1.8"/>
+          <polyline points="156,28 159,31 165,24" fill="none" stroke="#C47236" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="170" y1="28" x2="186" y2="28" stroke="#505456" stroke-width="1.8" stroke-linecap="round"/>
+          <polyline points="156,40 159,43 165,36" fill="none" stroke="#7C8E96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="170" y1="40" x2="186" y2="40" stroke="#505456" stroke-width="1.8" stroke-linecap="round"/>
+          <polyline points="156,52 159,55 165,48" fill="none" stroke="#7C8E96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="170" y1="52" x2="186" y2="52" stroke="#505456" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- 虫眼鏡 -->
+          <circle cx="206" cy="44" r="11" fill="rgba(196,114,54,0.16)" stroke="#C47236" stroke-width="2"/>
+          <line x1="214" y1="52" x2="223" y2="61" stroke="#C47236" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>`,
+        "home-signpost": `<svg viewBox="0 0 280 76" class="saving-hd-svg" aria-hidden="true">
+          <!-- シンプルな家 -->
+          <polygon points="74,34 102,14 130,34" fill="#DBDBDA" stroke="#505456" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="82" y="34" width="40" height="28" fill="#FFFFFF" stroke="#505456" stroke-width="1.8"/>
+          <rect x="96" y="45" width="12" height="17" rx="1.5" fill="rgba(124,142,150,0.28)" stroke="#505456" stroke-width="1.4"/>
+          <!-- 道しるべ（左右2方向） -->
+          <line x1="184" y1="16" x2="184" y2="64" stroke="#505456" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="172" y1="64" x2="196" y2="64" stroke="#505456" stroke-width="2" stroke-linecap="round"/>
+          <!-- 左矢印（電気） -->
+          <path d="M184 22 L152 22 L144 29 L152 36 L184 36 Z" fill="rgba(124,142,150,0.26)" stroke="#505456" stroke-width="1.6" stroke-linejoin="round"/>
+          <polyline points="166,24 161,29 166,29 162,34" fill="none" stroke="#505456" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- 右矢印（炎・ガス） -->
+          <path d="M184 34 L216 34 L224 41 L216 48 L184 48 Z" fill="rgba(196,114,54,0.22)" stroke="#C47236" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M204 37 Q208 41 204 45 Q200 41 204 37 Z" fill="#C47236"/>
+        </svg>`
+      };
+      const svg = svgs[key];
+      if (!svg) return "";
+      return `<div class="saving-hd-illust">${svg}</div>`;
+    }
+
+    function renderSubIcon(key) {
+      if (!key) return "";
+      const icons = {
+        "blocks-receipt": `<svg viewBox="0 0 36 36" class="saving-sub-svg" aria-hidden="true">
+          <rect x="4" y="21" width="12" height="10" rx="2" fill="#DBDBDA" stroke="#505456" stroke-width="1.6"/>
+          <rect x="7" y="12" width="10" height="9" rx="2" fill="rgba(124,142,150,0.32)" stroke="#505456" stroke-width="1.6"/>
+          <path d="M21 7 L31 7 L31 29 L28 27 L26 29 L24 27 L21 29 Z" fill="#FFFFFF" stroke="#505456" stroke-width="1.5" stroke-linejoin="round"/>
+          <line x1="24" y1="13" x2="28" y2="13" stroke="#505456" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="24" y1="18" x2="28" y2="18" stroke="#C47236" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>`,
+        "sprout-arrow": `<svg viewBox="0 0 36 36" class="saving-sub-svg" aria-hidden="true">
+          <circle cx="14" cy="26" r="6" fill="rgba(196,114,54,0.22)" stroke="#C47236" stroke-width="1.6"/>
+          <path d="M14 20 L14 13" stroke="#505456" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M14 15 Q9 10 7 13 Q9 17 14 15 Z" fill="rgba(124,142,150,0.38)" stroke="#505456" stroke-width="1.4"/>
+          <path d="M14 13 Q19 8 21 11 Q19 15 14 13 Z" fill="rgba(124,142,150,0.38)" stroke="#505456" stroke-width="1.4"/>
+          <path d="M22 22 L30 11" stroke="#C47236" stroke-width="2" stroke-linecap="round"/>
+          <polyline points="25,11 30,11 30,16" fill="none" stroke="#C47236" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`,
+        "slim-bars": `<svg viewBox="0 0 36 36" class="saving-sub-svg" aria-hidden="true">
+          <line x1="6" y1="8" x2="6" y2="29" stroke="#505456" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="9" y="10" width="20" height="5" rx="2" fill="#DBDBDA" stroke="#505456" stroke-width="1.4"/>
+          <rect x="9" y="18" width="11" height="5" rx="2" fill="rgba(196,114,54,0.34)" stroke="#C47236" stroke-width="1.4"/>
+          <circle cx="27" cy="24" r="5" fill="rgba(196,114,54,0.22)" stroke="#C47236" stroke-width="1.5"/>
+          <text x="27" y="26.8" text-anchor="middle" font-size="7" font-weight="800" fill="#9A4E1A">¥</text>
+        </svg>`,
+        "tree-coin": `<svg viewBox="0 0 36 36" class="saving-sub-svg" aria-hidden="true">
+          <line x1="15" y1="30" x2="15" y2="19" stroke="#505456" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="15" cy="14" r="8" fill="rgba(124,142,150,0.32)" stroke="#505456" stroke-width="1.6"/>
+          <circle cx="26" cy="23" r="6" fill="rgba(196,114,54,0.25)" stroke="#C47236" stroke-width="1.6"/>
+          <text x="26" y="25.8" text-anchor="middle" font-size="8" font-weight="800" fill="#9A4E1A">¥</text>
+          <path d="M27 8 L28 11 L31 12 L28 13 L27 16 L26 13 L23 12 L26 11 Z" fill="#C47236"/>
+        </svg>`,
+        "wrench-badge": `<svg viewBox="0 0 36 36" class="saving-sub-svg" aria-hidden="true">
+          <path d="M23 8 A6 6 0 0 0 16 16 L8 24 A2.5 2.5 0 0 0 12 28 L20 20 A6 6 0 0 0 28 13 L24 15 L21 12 Z" fill="#DBDBDA" stroke="#505456" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle cx="26" cy="26" r="6" fill="rgba(196,114,54,0.22)" stroke="#C47236" stroke-width="1.6"/>
+          <polyline points="23.5,26 25.3,27.8 28.8,24" fill="none" stroke="#C47236" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`,
+        "contract-loupe": `<svg viewBox="0 0 36 36" class="saving-sub-svg" aria-hidden="true">
+          <rect x="6" y="6" width="18" height="24" rx="3" fill="#FFFFFF" stroke="#505456" stroke-width="1.6"/>
+          <line x1="10" y1="12" x2="20" y2="12" stroke="#505456" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="10" y1="17" x2="18" y2="17" stroke="#7C8E96" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="10" y1="22" x2="16" y2="22" stroke="#7C8E96" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="24" cy="23" r="6" fill="rgba(196,114,54,0.18)" stroke="#C47236" stroke-width="1.8"/>
+          <line x1="28.5" y1="27.5" x2="32" y2="31" stroke="#C47236" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`,
+        "calc-memo": `<svg viewBox="0 0 36 36" class="saving-sub-svg" aria-hidden="true">
+          <rect x="6" y="6" width="18" height="24" rx="3" fill="#DBDBDA" stroke="#505456" stroke-width="1.6"/>
+          <rect x="9.5" y="9.5" width="11" height="5" rx="1" fill="#FFFFFF" stroke="#7C8E96" stroke-width="1.2"/>
+          <circle cx="11" cy="19" r="1.2" fill="#505456"/><circle cx="15" cy="19" r="1.2" fill="#505456"/><circle cx="19" cy="19" r="1.2" fill="#C47236"/>
+          <circle cx="11" cy="24" r="1.2" fill="#505456"/><circle cx="15" cy="24" r="1.2" fill="#505456"/><circle cx="19" cy="24" r="1.2" fill="#C47236"/>
+          <path d="M26 11 L31 11 L31 28 L26 28" fill="none" stroke="#505456" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`
+      };
+      const svg = icons[key];
+      if (!svg) return "";
+      return `<span class="saving-sub-icon">${svg}</span>`;
+    }
+
     function renderCheckCards(cards) {
       if (!Array.isArray(cards) || cards.length === 0) return "";
       return `
@@ -2717,7 +2905,7 @@
               (c) => `
                 <div class="saving-check-card">
                   <div class="saving-check-head">
-                    <span class="saving-check-num">${escapeHtml(c.num || "")}</span>
+                    ${c.subIcon ? renderSubIcon(c.subIcon) : `<span class="saving-check-num">${escapeHtml(c.num || "")}</span>`}
                     <h3 class="saving-check-title">${escapeHtml(c.title || "")}</h3>
                   </div>
                   <p class="saving-check-text">${formatInlineBold(c.text || "")}</p>
@@ -2747,6 +2935,398 @@
       `;
     }
 
+
+    function renderChartPoint(text) {
+      if (!text) return "";
+      return `<div class="saving-chart-point"><span class="saving-chart-point-tag">この図のポイント</span><p>${formatInlineBold(text)}</p></div>`;
+    }
+
+    function renderTimeline35(tl) {
+      if (!tl) return "";
+      return `
+        <div class="saving-viz-box">
+          <div class="saving-viz-title">${escapeHtml(tl.title || "35年間の本体買い替え回数タイムライン")}</div>
+          <div class="saving-tl-lane saving-tl-lane--base">
+            <div class="saving-tl-head"><span>エコキュート（10年交換）</span><strong>計4回 ＝ 200万円</strong></div>
+            <div class="saving-tl-track">
+              <div class="saving-tl-node"><span>30歳</span><b>50万</b></div>
+              <div class="saving-tl-node"><span>40歳</span><b>50万</b></div>
+              <div class="saving-tl-node"><span>50歳</span><b>50万</b></div>
+              <div class="saving-tl-node"><span>60歳</span><b>50万</b></div>
+            </div>
+          </div>
+          <div class="saving-tl-lane saving-tl-lane--gas">
+            <div class="saving-tl-head"><span>ガス給湯器（15年交換）</span><strong>計3回 ＝ 45万円（無料なら0円）</strong></div>
+            <div class="saving-tl-track saving-tl-track--3">
+              <div class="saving-tl-node saving-tl-node--gas"><span>30歳</span><b>15万</b></div>
+              <div class="saving-tl-node saving-tl-node--gas"><span>45歳</span><b>15万</b></div>
+              <div class="saving-tl-node saving-tl-node--gas"><span>60歳</span><b>15万</b></div>
+            </div>
+          </div>
+          ${renderChartPoint(tl.point)}
+        </div>
+      `;
+    }
+
+    function renderStackedBar(sb) {
+      if (!sb || !Array.isArray(sb.rows)) return "";
+      const maxVal = Number(sb.max) || 450;
+      const energyShort = sb.energyShort || "お湯";
+      const clsNames = { c1: "初期", c2: "本体", c3: "基本", c4: energyShort };
+      return `
+        <div class="saving-viz-box">
+          <div class="saving-viz-title">${escapeHtml(sb.title || "")}</div>
+          <div class="saving-sb-legend">
+            <span><i class="sb-c1"></i>初期工事</span>
+            <span><i class="sb-c2"></i>本体・交換</span>
+            <span><i class="sb-c3"></i>基本料金</span>
+            <span><i class="sb-c4"></i>${escapeHtml(sb.energyLabel || "お湯張り代")}</span>
+          </div>
+          <div class="saving-sb-list">
+            ${sb.rows
+              .map((r) => {
+                const activeParts = (r.parts || []).filter((p) => p.val > 0);
+                const segs = activeParts
+                  .map(
+                    (p) =>
+                      `<div class="saving-sb-seg sb-${escapeHtml(p.cls)}" style="width:${((p.val / maxVal) * 100).toFixed(2)}%;" title="${escapeHtml(p.label || "")}">${p.val >= 65 ? `<span>${p.val}万</span>` : ""}</div>`
+                  )
+                  .join("");
+                const diffCls = r.diffTone === "high" ? "saving-sb-diff saving-sb-diff--high" : "saving-sb-diff";
+                const diffHtml = r.diffBadge
+                  ? `<span class="${diffCls}">${escapeHtml(r.diffBadge)}</span>`
+                  : "";
+                const breakdown = activeParts
+                  .map(
+                    (p) =>
+                      `<span class="saving-sb-chip"><i class="sb-${escapeHtml(p.cls)}"></i>${escapeHtml(p.short || clsNames[p.cls] || "")}${p.val}万</span>`
+                  )
+                  .join("");
+                return `
+                  <div class="saving-sb-row ${r.isBase ? "saving-sb-row--base" : ""}">
+                    ${r.baseBadge ? `<div class="saving-sb-base-tag">${escapeHtml(r.baseBadge)}</div>` : ""}
+                    <div class="saving-sb-meta">
+                      <span class="saving-sb-name">${escapeHtml(r.label)}</span>
+                      <strong class="saving-sb-total">${escapeHtml(r.totalText)}</strong>
+                    </div>
+                    <div class="saving-sb-bar">${segs}</div>
+                    ${diffHtml || breakdown ? `<div class="saving-sb-breakdown">${diffHtml}${breakdown}</div>` : ""}
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+          ${sb.note ? `<p class="saving-viz-note">${escapeHtml(sb.note)}</p>` : ""}
+          ${renderChartPoint(sb.point)}
+        </div>
+      `;
+    }
+
+    function renderDivergingBar(db) {
+      if (!db || !Array.isArray(db.rows)) return "";
+      const maxAbs = Number(db.maxAbs) || 340;
+      const baseHtml = db.baseText
+        ? `
+          <div class="saving-du-base">
+            <span class="saving-sb-base-tag">比較の基準</span>
+            <div class="saving-du-base-single">${escapeHtml(db.baseText)}</div>
+          </div>
+        `
+        : db.baseLabel
+          ? `
+            <div class="saving-du-base">
+              <span class="saving-sb-base-tag">比較の基準（±0円）</span>
+              <div class="saving-du-base-row">
+                <strong>${escapeHtml(db.baseLabel)}</strong>
+                <span>${escapeHtml(db.baseAmount || "")}</span>
+              </div>
+            </div>
+          `
+          : "";
+      return `
+        <div class="saving-viz-box">
+          <div class="saving-viz-title">${escapeHtml(db.title || "")}</div>
+          ${baseHtml}
+          <div class="saving-dv-axis-labels">
+            <span>← 高い（マイナス）</span>
+            <span>基準（±0）</span>
+            <span>お得（プラス） →</span>
+          </div>
+          <div class="saving-dv-list">
+            ${db.rows
+              .map((r) => {
+                const pct = Math.min(68, (Math.abs(r.val) / maxAbs) * 68).toFixed(1);
+                const barLabel = escapeHtml(r.barText || r.text || "");
+                const leftSide =
+                  r.val < 0
+                    ? `<span class="saving-dv-bar-lbl dv-neg-txt">${barLabel}</span><div class="saving-dv-bar saving-dv-bar--neg" style="width:${pct}%"></div>`
+                    : "";
+                const rightSide =
+                  r.val > 0
+                    ? `<div class="saving-dv-bar saving-dv-bar--pos" style="width:${pct}%"></div><span class="saving-dv-bar-lbl dv-pos-txt">${barLabel}</span>`
+                    : "";
+                return `
+                  <div class="saving-dv-row ${r.isBase ? "saving-dv-row--base" : ""}">
+                    <div class="saving-dv-meta">
+                      <span>${escapeHtml(r.label)}</span>
+                      <strong class="${r.val > 0 ? "dv-pos-txt" : r.val < 0 ? "dv-neg-txt" : ""}">${escapeHtml(r.text)}</strong>
+                    </div>
+                    <div class="saving-dv-track saving-dv-track--grid">
+                      <div class="saving-dv-half saving-dv-half--left">${leftSide}</div>
+                      <div class="saving-dv-zero"></div>
+                      <div class="saving-dv-half saving-dv-half--right">${rightSide}</div>
+                    </div>
+                    ${r.simpleText ? `<div class="saving-dv-sub">${escapeHtml(r.simpleText)}</div>` : ""}
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+          ${renderChartPoint(db.point)}
+        </div>
+      `;
+    }
+
+    function renderDualBar(du) {
+      if (!du || !Array.isArray(du.rows)) return "";
+      const scaleMax = Number(du.scaleMax) || 960;
+      const ticks = Array.isArray(du.ticks) ? du.ticks : [0, 200, 400, 600, 800];
+      const baseHtml = du.baseText
+        ? `
+          <div class="saving-du-base">
+            <span class="saving-sb-base-tag">比較の基準</span>
+            <div class="saving-du-base-single">${escapeHtml(du.baseText)}</div>
+          </div>
+        `
+        : du.baseLabel
+          ? `
+            <div class="saving-du-base">
+              <span class="saving-sb-base-tag">比較の基準（±0円）</span>
+              <div class="saving-du-base-row">
+                <strong>${escapeHtml(du.baseLabel)}</strong>
+                <span>${escapeHtml(du.baseAmount || "")}</span>
+              </div>
+            </div>
+          `
+          : "";
+      const gridLinesHtml = ticks
+        .map((t) => `<span class="saving-du-grid-line" style="left:${((t / scaleMax) * 100).toFixed(2)}%"></span>`)
+        .join("");
+      const axisTicksHtml = ticks
+        .map(
+          (t, i) =>
+            `<span class="saving-du-tick" style="left:${((t / scaleMax) * 100).toFixed(2)}%">${i === ticks.length - 1 ? `${t}万` : t}</span>`
+        )
+        .join("");
+      return `
+        <div class="saving-viz-box">
+          <div class="saving-viz-title">${escapeHtml(du.title || "")}</div>
+          ${baseHtml}
+          <div class="saving-sb-legend">
+            <span><i class="du-c1"></i>${escapeHtml(du.legendSimple || "そのまま貯金した場合")}</span>
+            <span><i class="du-c2"></i>${escapeHtml(du.legendInvest || "年利5%で運用した場合（65歳時点）")}</span>
+          </div>
+          <div class="saving-du-axis">${axisTicksHtml}</div>
+          <div class="saving-du-list">
+            ${du.rows
+              .map(
+                (r) => `
+                  <div class="saving-du-row ${r.isTop ? "saving-du-row--top" : ""}">
+                    <div class="saving-du-head">
+                      <span class="saving-du-name">${escapeHtml(r.label)}</span>
+                      ${r.badge ? `<span class="saving-du-badge">${escapeHtml(r.badge)}</span>` : ""}
+                    </div>
+                    <div class="saving-du-bars saving-du-bars--grid">
+                      <div class="saving-du-grid" aria-hidden="true">${gridLinesHtml}</div>
+                      <div class="saving-du-line">
+                        <div class="saving-du-bar saving-du-bar--simple" style="width:${((r.simple / scaleMax) * 100).toFixed(2)}%"></div>
+                        <span class="saving-du-num">${escapeHtml(r.simpleText)}</span>
+                      </div>
+                      <div class="saving-du-line">
+                        <div class="saving-du-bar saving-du-bar--invest" style="width:${((r.invest / scaleMax) * 100).toFixed(2)}%"></div>
+                        <span class="saving-du-num saving-du-num--invest">${escapeHtml(r.investText)}</span>
+                      </div>
+                    </div>
+                    ${r.boostText ? `<div class="saving-du-boost">${escapeHtml(r.boostText)}</div>` : ""}
+                  </div>
+                `
+              )
+              .join("")}
+          </div>
+          ${renderChartPoint(du.point)}
+        </div>
+      `;
+    }
+
+    function renderLumpSumChart(ls) {
+      if (!ls) return "";
+      return `
+        <div class="saving-viz-box">
+          <div class="saving-viz-title">${escapeHtml(ls.title || "")}</div>
+          <div class="saving-sb-legend">
+            <span><i class="du-c2"></i>年利5%で運用（約631万円）</span>
+            <span><i class="du-c1"></i>貯金のみ（元本200万円）</span>
+          </div>
+          <div class="saving-ls-panel">
+            <svg viewBox="0 0 340 218" class="saving-linechart-svg" role="img" aria-label="10年ごとの50万円を年利5%で運用した場合の累計推移：貯金のみ200万円に対し65歳時点で約631万円">
+              <!-- グリッド線（Y軸：0万=182, 660万=26, 0.236px/万） -->
+              <line x1="34" y1="182" x2="324" y2="182" stroke="rgba(80,84,86,0.32)" stroke-width="1.5" />
+              <line x1="34" y1="24" x2="34" y2="182" stroke="rgba(80,84,86,0.32)" stroke-width="1.5" />
+              <line x1="34" y1="135" x2="324" y2="135" stroke="rgba(80,84,86,0.12)" stroke-dasharray="3 3" />
+              <line x1="34" y1="87" x2="324" y2="87" stroke="rgba(80,84,86,0.12)" stroke-dasharray="3 3" />
+              <line x1="34" y1="40" x2="324" y2="40" stroke="rgba(80,84,86,0.12)" stroke-dasharray="3 3" />
+
+              <!-- Y軸目盛 -->
+              <text x="29" y="185" text-anchor="end" font-size="8.5" fill="#505456">0</text>
+              <text x="29" y="138" text-anchor="end" font-size="8.5" fill="#505456">200</text>
+              <text x="29" y="90" text-anchor="end" font-size="8.5" fill="#505456">400</text>
+              <text x="29" y="43" text-anchor="end" font-size="8.5" fill="#505456">600</text>
+              <text x="29" y="20" text-anchor="end" font-size="8" fill="#505456">万円</text>
+
+              <!-- 2本の線の間の塗りつぶし（運用で増えた分） -->
+              <path d="M 58 170 C 94 163, 114 157, 130 151 C 164 137, 184 128, 202 119 C 236 99, 256 82, 274 66 C 292 50, 304 41, 314 33 L 314 135 L 274 135 L 274 147 L 202 147 L 202 158 L 130 158 L 130 170 Z" fill="rgba(196,114,54,0.15)" />
+
+              <!-- 貯金のみ（階段点線：50->100->150->200万円） -->
+              <path d="M 58 170 L 130 170 L 130 158 L 202 158 L 202 147 L 274 147 L 274 135 L 314 135" fill="none" stroke="#7C8E96" stroke-width="2.4" stroke-dasharray="4 2.5" />
+              <circle cx="314" cy="135" r="3.5" fill="#7C8E96" />
+
+              <!-- 年利5%運用の累計実線（30歳50万 -> 40歳132万 -> 50歳268万 -> 60歳491万 -> 65歳約631万） -->
+              <path d="M 58 170 C 94 163, 114 157, 130 151 C 164 137, 184 128, 202 119 C 236 99, 256 82, 274 66 C 292 50, 304 41, 314 33" fill="none" stroke="#C47236" stroke-width="3.2" stroke-linecap="round" />
+              <circle cx="58" cy="170" r="3.2" fill="#C47236" />
+              <circle cx="130" cy="151" r="3.2" fill="#C47236" />
+              <circle cx="202" cy="119" r="3.2" fill="#C47236" />
+              <circle cx="274" cy="66" r="3.2" fill="#C47236" />
+              <circle cx="314" cy="33" r="5" fill="#C47236" />
+
+              <!-- ラベル類 -->
+              <rect x="166" y="10" width="144" height="21" rx="10.5" fill="#C47236" />
+              <text x="238" y="24" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">65歳合計 約631万円</text>
+
+              <text x="255" y="106" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9A4E1A" paint-order="stroke" stroke="#E7E7E5" stroke-width="3.5" stroke-linejoin="round">運用で増えた分</text>
+              <text x="255" y="119" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9A4E1A" paint-order="stroke" stroke="#E7E7E5" stroke-width="3.5" stroke-linejoin="round">＋約431万円</text>
+
+              <text x="314" y="158" text-anchor="end" font-size="9.5" font-weight="700" fill="#505456" paint-order="stroke" stroke="#E7E7E5" stroke-width="3.5" stroke-linejoin="round">貯金のみ 200万円</text>
+
+              <!-- X軸ラベル -->
+              <text x="58" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="#505456">30歳</text>
+              <text x="130" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="#505456">40歳</text>
+              <text x="202" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="#505456">50歳</text>
+              <text x="274" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="#505456">60歳</text>
+              <text x="314" y="198" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9A4E1A">65歳</text>
+            </svg>
+          </div>
+          <div class="saving-ls-cards-title">各回の50万円は、65歳時点でいくらに育つ？</div>
+          <div class="saving-ls-cards">
+            <div class="saving-ls-card saving-ls-card--top">
+              <div class="saving-ls-card-age">30歳（初回・35年運用）</div>
+              <div class="saving-ls-card-val">50万 → <strong>約287万円</strong></div>
+              <div class="saving-ls-card-mult">約5.7倍に成長</div>
+            </div>
+            <div class="saving-ls-card">
+              <div class="saving-ls-card-age">40歳（2回目・25年運用）</div>
+              <div class="saving-ls-card-val">50万 → <strong>約174万円</strong></div>
+              <div class="saving-ls-card-mult">約3.5倍に成長</div>
+            </div>
+            <div class="saving-ls-card">
+              <div class="saving-ls-card-age">50歳（3回目・15年運用）</div>
+              <div class="saving-ls-card-val">50万 → <strong>約106万円</strong></div>
+              <div class="saving-ls-card-mult">約2.1倍に成長</div>
+            </div>
+            <div class="saving-ls-card">
+              <div class="saving-ls-card-age">60歳（4回目・5年運用）</div>
+              <div class="saving-ls-card-val">50万 → <strong>約64万円</strong></div>
+              <div class="saving-ls-card-mult">約1.3倍に成長</div>
+            </div>
+          </div>
+          <div class="saving-ls-summary">4回分合計：元本 200万円 → 65歳時点で <strong>約631万円</strong></div>
+          ${renderChartPoint(ls.point)}
+        </div>
+      `;
+    }
+
+    function renderRecommendPair(rp) {
+      if (!rp || !rp.left || !rp.right) return "";
+      return `
+        <div class="saving-rec-grid">
+          <div class="saving-rec-card">
+            <div class="saving-rec-badge">${escapeHtml(rp.left.badge || "エコキュート向き")}</div>
+            <div class="saving-rec-title">${escapeHtml(rp.left.title || "")}</div>
+            <p class="saving-rec-text">${formatInlineBold(rp.left.text || "")}</p>
+          </div>
+          <div class="saving-rec-card saving-rec-card--gas">
+            <div class="saving-rec-badge saving-rec-badge--gas">${escapeHtml(rp.right.badge || "ガス給湯器向き")}</div>
+            <div class="saving-rec-title">${escapeHtml(rp.right.title || "")}</div>
+            <p class="saving-rec-text">${formatInlineBold(rp.right.text || "")}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderChapterSummary(cs) {
+      if (!cs) return "";
+      return `
+        <div class="saving-chapter-summary">
+          ${cs.label ? `<span class="saving-chapter-summary-label">${escapeHtml(cs.label)}</span>` : ""}
+          <p class="saving-chapter-summary-text">${formatInlineBold(cs.text || "")}</p>
+        </div>
+      `;
+    }
+
+    function renderSubSections(list) {
+      if (!Array.isArray(list) || list.length === 0) return "";
+      return list
+        .map(
+          (ss) => `
+            <div class="saving-subsec">
+              ${
+                ss.heading
+                  ? `<h3 class="saving-table-subheading ${ss.subIcon ? "saving-table-subheading--with-icon" : ""}">${ss.subIcon ? renderSubIcon(ss.subIcon) : ""}<span>${escapeHtml(ss.heading)}</span></h3>`
+                  : ""
+              }
+              ${renderParagraphs(ss.paragraphs)}
+              ${renderBullets(ss.bullets)}
+              ${renderCallout(ss.beforeCallout)}
+              ${ss.timeline35 ? renderTimeline35(ss.timeline35) : ""}
+              ${ss.stackedBar ? renderStackedBar(ss.stackedBar) : ""}
+              ${ss.divergingBar ? renderDivergingBar(ss.divergingBar) : ""}
+              ${ss.dualBar ? renderDualBar(ss.dualBar) : ""}
+              ${ss.lumpSumChart ? renderLumpSumChart(ss.lumpSumChart) : ""}
+              ${ss.table ? renderTableBlock(ss.table) : ""}
+              ${renderParagraphs(ss.afterParagraphs)}
+              ${renderCallout(ss.callout)}
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    const tocItems = blocks
+      .map((b, i) => (b && b.heading && b.type !== "intro" ? { id: `saving-blk-${i}`, title: b.heading } : null))
+      .filter(Boolean);
+
+    function renderToc() {
+      if (tocItems.length === 0) return "";
+      return `
+        <nav class="saving-toc" aria-label="目次">
+          <div class="saving-toc-title">目次（タップで移動）</div>
+          <ul class="saving-toc-list">
+            ${tocItems
+              .map(
+                (it) => `
+                  <li>
+                    <button type="button" class="saving-toc-btn" data-scroll-target="${escapeHtml(it.id)}">
+                      <span>${escapeHtml(it.title)}</span>
+                      <span class="saving-toc-arrow" aria-hidden="true">↓</span>
+                    </button>
+                  </li>
+                `
+              )
+              .join("")}
+          </ul>
+        </nav>
+      `;
+    }
+
     return blocks
       .map((blk, idx) => {
         const headingId = `saving-blk-${idx}`;
@@ -2762,32 +3342,56 @@
             : `<h2 id="${headingId}" class="detail-subheading">${escapeHtml(blk.heading)}</h2>`
           : "";
 
+        const subBoxHtml = blk.subBox
+          ? blk.subBox.accordion
+            ? `
+              <details class="saving-accordion">
+                <summary class="saving-accordion-summary">
+                  <span class="saving-accordion-label">${blk.subBox.subIcon ? renderSubIcon(blk.subBox.subIcon) : ""}<span>${escapeHtml(blk.subBox.heading || "くわしい計算条件を見る（タップで開く）")}</span></span>
+                </summary>
+                <div class="saving-accordion-body">
+                  ${renderBullets(blk.subBox.bullets)}
+                  ${blk.subBox.note ? `<p class="saving-accordion-note">${escapeHtml(blk.subBox.note)}</p>` : ""}
+                </div>
+              </details>
+            `
+            : `
+              <div class="saving-subbox">
+                ${blk.subBox.heading ? `<h3 class="saving-subbox-title">${escapeHtml(blk.subBox.heading)}</h3>` : ""}
+                ${renderBullets(blk.subBox.bullets)}
+              </div>
+            `
+          : "";
+
         const inner = `
           ${headingHtml}
+          ${blk.headingIllust ? renderHeadingIllust(blk.headingIllust) : ""}
           ${blk.figure ? renderSavingFigure(blk.figure) : ""}
           ${blk.barChart ? renderBarChart(blk.barChart) : ""}
           ${blk.lineChart35 ? renderLineChart35() : ""}
+          ${blk.timeline35 ? renderTimeline35(blk.timeline35) : ""}
+          ${blk.stackedBar ? renderStackedBar(blk.stackedBar) : ""}
+          ${blk.divergingBar ? renderDivergingBar(blk.divergingBar) : ""}
+          ${blk.dualBar ? renderDualBar(blk.dualBar) : ""}
+          ${blk.lumpSumChart ? renderLumpSumChart(blk.lumpSumChart) : ""}
+          ${blk.recommendPair ? renderRecommendPair(blk.recommendPair) : ""}
           ${blk.vsBanner ? renderVsBanner(blk.vsBanner) : ""}
           ${blk.gapPair ? renderGapPair(blk.gapPair) : ""}
           ${blk.costCards ? renderCostCards(blk.costCards) : ""}
           ${renderParagraphs(blk.paragraphs)}
           ${renderBullets(blk.bullets)}
+          ${renderCallout(blk.guideBox)}
           ${blk.table ? renderTableBlock(blk.table) : ""}
           ${Array.isArray(blk.tables) ? blk.tables.map(renderTableBlock).join("") : ""}
           ${renderProsCons(blk.prosCons)}
           ${renderCheckCards(blk.checkCards)}
+          ${renderSubSections(blk.subSections)}
+          ${renderCallout(blk.midCallout)}
           ${renderParagraphs(blk.afterParagraphs)}
           ${renderCallout(blk.callout)}
-          ${
-            blk.subBox
-              ? `
-                <div class="saving-subbox">
-                  ${blk.subBox.heading ? `<h3 class="saving-subbox-title">${escapeHtml(blk.subBox.heading)}</h3>` : ""}
-                  ${renderBullets(blk.subBox.bullets)}
-                </div>
-              `
-              : ""
-          }
+          ${subBoxHtml}
+          ${renderChapterSummary(blk.chapterSummary)}
+          ${blk.showToc ? renderToc() : ""}
         `;
         return `<section class="${secClass}" ${blk.heading ? `aria-labelledby="${headingId}"` : ""}>${inner}</section>`;
       })
